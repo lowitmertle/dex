@@ -16,8 +16,7 @@
       --ry: 0deg;
       --mx: 50%;
       --my: 50%;
-      --opacity: 0.35;
-      --holo-tint: rgba(255, 215, 0, 0.35);
+      --glare-opacity: 0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,78 +103,18 @@
       pointer-events: none;
     }
 
-    /* Reverse Holo Layer: Masks out the artwork window (top 11.5% to 47.5%, left/right 8%) so ONLY the border & text box foil! */
-    .reverse-holo {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      mix-blend-mode: color-dodge;
-      opacity: var(--opacity);
-      transition: opacity 0.25s ease;
-      background-image:
-        radial-gradient(circle at var(--mx) var(--my),
-          rgba(255, 255, 255, 0.85) 0%,
-          var(--holo-tint) 25%,
-          rgba(0, 240, 255, 0.35) 50%,
-          rgba(190, 90, 255, 0.35) 72%,
-          transparent 90%),
-        repeating-linear-gradient(115deg,
-          rgba(255, 255, 255, 0.14) 0px,
-          rgba(255, 255, 255, 0.14) 2px,
-          transparent 2px,
-          transparent 7px),
-        repeating-linear-gradient(-115deg,
-          rgba(255, 255, 255, 0.10) 0px,
-          rgba(255, 255, 255, 0.10) 2px,
-          transparent 2px,
-          transparent 7px);
-      /* Cutout mask keeping the illustration window matte like real Scarlet & Violet / 151 Reverse Holos */
-      -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-      -webkit-mask-position: 0 0, 8% 12.2%;
-      -webkit-mask-size: 100% 100%, 84% 35.8%;
-      -webkit-mask-repeat: no-repeat;
-      -webkit-mask-composite: xor;
-      mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-      mask-position: 0 0, 8% 12.2%;
-      mask-size: 100% 100%, 84% 35.8%;
-      mask-repeat: no-repeat;
-      mask-composite: exclude;
-    }
-
-    /* Special Friend Ball Holo Pattern for Rayquaza (#03) */
-    .card.friend-ball .reverse-holo {
-      background-image:
-        radial-gradient(circle at var(--mx) var(--my),
-          rgba(255, 255, 255, 0.9) 0%,
-          rgba(74, 222, 128, 0.45) 28%,
-          rgba(250, 204, 21, 0.35) 55%,
-          transparent 85%),
-        radial-gradient(circle at 50% 68%,
-          transparent 34px,
-          rgba(255, 255, 255, 0.28) 36px,
-          rgba(255, 255, 255, 0.28) 42px,
-          transparent 44px),
-        radial-gradient(circle at 50% 68%,
-          rgba(255, 255, 255, 0.35) 0px,
-          rgba(255, 255, 255, 0.35) 10px,
-          transparent 12px),
-        linear-gradient(to bottom,
-          transparent 48%,
-          rgba(255, 255, 255, 0.24) 49%,
-          rgba(255, 255, 255, 0.24) 51%,
-          transparent 52%);
-    }
-
-    /* Subtle surface gloss over the whole card */
+    /* Clean acrylic/card surface light reflection */
     .glare {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      mix-blend-mode: overlay;
-      opacity: calc(var(--opacity) * 0.85);
+      mix-blend-mode: soft-light;
+      opacity: var(--glare-opacity);
+      transition: opacity 0.2s ease;
       background: radial-gradient(circle at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.7) 0%,
-        transparent 58%);
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0.15) 35%,
+        transparent 65%);
     }
 
     .hint {
@@ -273,11 +212,10 @@
     <div class="stage" id="stage">
       <div class="card" id="card">
         <img id="card-img" src="images/01.png" alt="Pokemon Card" />
-        <div class="reverse-holo"></div>
         <div class="glare"></div>
       </div>
     </div>
-    <div class="hint">Drag or tilt across the card to inspect reverse holo finish</div>
+    <div class="hint">Drag across the card to tilt</div>
 
     <div class="panel">
       <div class="header-row">
@@ -307,7 +245,6 @@
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
         grade: "CERTIFIED<br>MENACE",
         img: "images/01.png",
-        tint: "rgba(74, 222, 128, 0.42)",
         habitat: "Field Observation • Forest Floors & Shaded Clearings",
         field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
         note: "I see the resemblance why Amoonguss is one of your favorites. Putting up a polite, harmless Poké Ball decoy for strangers, then completely dropping the facade the second you're around people you actually trust. Between wearing your emotions openly with the inner circle and picking a literal meme Pokémon as one of your favorites, the parallel couldn't be clearer. Glad to be on the uncamouflaged side of the clearing, Archie!"
@@ -319,7 +256,6 @@
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
         grade: "UP-TO-DATE",
         img: "images/02.png",
-        tint: "rgba(244, 114, 182, 0.42)",
         habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
         field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
         note: "Knowing Marill is one of your favorites already says a lot about you. Staying completely steady and locked into work while effortlessly riding every passing current and niche reference on the internet is a direct parallel to how quickly you pick up on every trend without ever losing focus. Keep riding the current, Luna!"
@@ -331,8 +267,6 @@
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
         grade: "SILENTLY<br>JUDGING",
         img: "images/03.png",
-        tint: "rgba(74, 222, 128, 0.45)",
-        friendBall: true,
         habitat: "Field Observation • The Ozone Layer",
         field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
         note: "Honestly, Rayquaza is a terrifyingly accurate match for you. Hovering silently in the upper stratosphere all day without saying a word, only to descend out of nowhere and drop the most unhinged, out-of-pocket reference that catches the entire room off guard. Finding one of your favorites with a Friend Ball holo pattern felt like the exact right tribute for someone whose three words a day are always legendary. Have an awesome holiday, Adrian!"
@@ -344,7 +278,6 @@
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
         grade: "LEGENDARY<br>PACK LEADER",
         img: "images/04.png",
-        tint: "rgba(251, 146, 60, 0.45)",
         habitat: "Field Observation • Open Grasslands & Highland Trails",
         field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
         note: "Can't think of a more direct parallel than our team head having Arcanine as one of his favorites, steadily leading the pack across chaotic terrain while guiding everyone along the way. Even better is how accurately it matches your patience: letting us endlessly pester you and responding with a laugh instead of ever actually blowing up. Thanks for always having our backs, Ryan!"
@@ -356,7 +289,6 @@
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
         grade: "UNFILTERED<br>DIVA",
         img: "images/05.png",
-        tint: "rgba(163, 230, 53, 0.42)",
         habitat: "Field Observation • Sunlit Meadows & Open Canopies",
         field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it sheds clouds of fine, stinging scales that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
         note: "I see the resemblance why it's one of your favorites. Your ability to be charismatic and outspoken while basking in the spotlight is a direct parallel. Though to those unknowing, your words hit like Butterfree's Poison Powder or Rage Powder, which might get some rooms annoyed, but such is the life of a diva. Keep flapping those wings, Ed!"
@@ -368,7 +300,6 @@
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
         grade: "SOCIAL<br>SPARK",
         img: "images/06.png",
-        tint: "rgba(251, 146, 60, 0.45)",
         habitat: "Field Observation • Rocky Crags & Warm Valleys",
         field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
         note: "Having an OG like Charmander as one of your favorites makes complete sense. That tail-flame energy is a direct parallel to how effortlessly you warm up a room the moment you walk in. Between your contagious laugh, jumping straight into every bit, and keeping the latest harmless tea circulating, you bring the exact same spark everywhere you go. Keep that flame burning bright, Bianca!"
@@ -380,7 +311,6 @@
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
         grade: "CHAOTIC<br>SLEEPWALKER",
         img: "images/07.png",
-        tint: "rgba(226, 232, 240, 0.45)",
         habitat: "Field Observation • Forest Clearings & Riverbanks",
         field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
         note: "Snorlax being one of your favorites is easily the most accurate self-read on the team. Swinging seamlessly between sudden bursts of hyperactive energy and drifting into our room half-asleep just for snacks, coffee, or a quick chat is a direct parallel to your completely unbothered, go-with-the-flow rhythm. Wishing you maximum rest and top-tier snacks this holiday, Erin!"
@@ -391,7 +321,6 @@
     const id = (params.get("id") || "01").padStart(2, "0");
     const data = CARDS[id] || CARDS["01"];
     const root = document.documentElement;
-    const cardEl = document.getElementById("card");
 
     document.title = `${data.title} | Cert Verification`;
     document.getElementById("cert-id").textContent = data.cert;
@@ -403,10 +332,8 @@
     document.getElementById("field-text").textContent = data.field;
     document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
     document.getElementById("note-text").textContent = data.note;
-    root.style.setProperty("--holo-tint", data.tint);
-    if (data.friendBall) cardEl.classList.add("friend-ball");
 
-    // 3D Tilt & Reverse Holo Interaction
+    // Smooth 3D Tilt & Subtle Gloss
     const stage = document.getElementById("stage");
 
     function updateTilt(clientX, clientY) {
@@ -420,13 +347,13 @@
       root.style.setProperty("--ry", `${ry}deg`);
       root.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
       root.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-      root.style.setProperty("--opacity", "0.95");
+      root.style.setProperty("--glare-opacity", "1");
     }
 
     function resetTilt() {
       root.style.setProperty("--rx", "0deg");
       root.style.setProperty("--ry", "0deg");
-      root.style.setProperty("--opacity", "0.35");
+      root.style.setProperty("--glare-opacity", "0");
     }
 
     stage.addEventListener("pointermove", (e) => updateTilt(e.clientX, e.clientY));
