@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team Stefan 2026 • Dex Hub</title>
+  <title>Team Stefan Pokédex</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -355,7 +355,15 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #60a5fa;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .dex-number {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 8px;
     }
 
     .field-text {
@@ -373,6 +381,7 @@
 
     .note-box .section-label {
       color: #fbbf24;
+      margin-bottom: 6px;
     }
 
     .note-text {
@@ -537,8 +546,8 @@
   <!-- HUB VIEW (Shown when opening /dex/ without ?id=) -->
   <div class="container hidden" id="hub-view">
     <div class="hub-header">
-      <div class="hub-badge"><span class="dot"></span> TEAM STEFAN 2026 • CERT REGISTRY</div>
-      <h1>Field Specimen Hub</h1>
+      <div class="hub-badge"><span class="dot"></span> TEAM STEFAN 2026 • POKÉDEX REGISTRY</div>
+      <h1>Team Stefan Pokédex</h1>
       <p>Select a specimen below to inspect its 3D card &amp; verification log</p>
     </div>
     <div class="hub-grid" id="hub-grid"></div>
@@ -588,6 +597,7 @@
       </div>
 
       <div class="section-label" id="habitat-label">Field Observation • Forest Floors & Shaded Clearings</div>
+      <div class="dex-number" id="dex-number">Pokédex Entry No. 001</div>
       <p class="field-text" id="field-text"></p>
 
       <div class="note-box">
@@ -605,7 +615,7 @@
   <div class="modal-backdrop" id="roster-modal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2>Team Stefan 2026 • Field Roster</h2>
+        <h2>Team Stefan Pokédex • Field Roster</h2>
         <button class="close-btn" id="close-roster" type="button">&times;</button>
       </div>
       <div class="roster-list" id="roster-list"></div>
@@ -616,6 +626,7 @@
     const CARDS = {
       "01": {
         cert: "CERT #2026-001",
+        dexNo: "001",
         recipient: "Archie",
         title: "ARCHIE'S AMOONGUSS",
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
@@ -629,6 +640,7 @@
       },
       "02": {
         cert: "CERT #2026-002",
+        dexNo: "002",
         recipient: "Luna",
         title: "LUNA'S MARILL",
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
@@ -642,6 +654,7 @@
       },
       "03": {
         cert: "CERT #2026-003",
+        dexNo: "003",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
@@ -655,6 +668,7 @@
       },
       "04": {
         cert: "CERT #2026-004",
+        dexNo: "004",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
@@ -668,6 +682,7 @@
       },
       "05": {
         cert: "CERT #2026-005",
+        dexNo: "005",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
@@ -681,6 +696,7 @@
       },
       "06": {
         cert: "CERT #2026-006",
+        dexNo: "006",
         recipient: "Bianca",
         title: "BIANCA'S CHARMANDER",
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
@@ -694,6 +710,7 @@
       },
       "07": {
         cert: "CERT #2026-007",
+        dexNo: "007",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
@@ -736,13 +753,14 @@
       document.getElementById("detail-view").classList.remove("hidden");
       const root = document.documentElement;
 
-      document.title = `${data.title} | Cert Verification`;
+      document.title = `${data.title} | Team Stefan Pokédex`;
       document.getElementById("cert-id").textContent = data.cert;
       document.getElementById("card-img").src = data.img;
       document.getElementById("card-title").textContent = data.title;
       document.getElementById("card-meta").textContent = data.meta;
       document.getElementById("grade-box").innerHTML = data.grade;
       document.getElementById("habitat-label").textContent = data.habitat;
+      document.getElementById("dex-number").textContent = `Pokédex Entry No. ${data.dexNo}`;
       document.getElementById("field-text").textContent = data.field;
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
@@ -794,7 +812,7 @@
           <img class="roster-thumb" src="${item.img}" alt="${item.title}" />
           <div class="roster-info">
             <div class="roster-top">
-              <span class="roster-name">#${key} • ${item.title}</span>
+              <span class="roster-name">No. ${item.dexNo} • ${item.title}</span>
               <span class="roster-tag">${item.gradeSingle}</span>
             </div>
             <p class="roster-brief">${item.brief}</p>
