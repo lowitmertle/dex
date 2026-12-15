@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Cert Verification</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #181c26;
+      --border: #2a3040;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 50%;
+      --opacity: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2234 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .verified-badge {
+      color: #4ade80;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    /* 3D Interactive Card */
+    .stage {
+      perspective: 1000px;
+      width: 270px;
+      height: 377px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .stage:active { cursor: grabbing; }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 14px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.12s ease-out;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      background: #1e2433;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Reverse Holo + Glare Overlays */
+    .holo {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: color-dodge;
+      opacity: var(--opacity);
+      transition: opacity 0.25s ease;
+      background:
+        radial-gradient(circle at var(--mx) var(--my),
+          rgba(255, 255, 255, 0.55) 0%,
+          rgba(255, 215, 0, 0.25) 22%,
+          rgba(0, 255, 200, 0.25) 45%,
+          rgba(180, 90, 255, 0.25) 68%,
+          transparent 85%),
+        repeating-linear-gradient(125deg,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 2px,
+          transparent 2px,
+          transparent 6px);
+    }
+
+    .glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: var(--opacity);
+      background: radial-gradient(circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.75) 0%,
+        transparent 60%);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -10px;
+    }
+
+    /* Info Panels */
+    .panel {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .grade-box {
+      border: 2px solid var(--accent);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      margin-bottom: 6px;
+    }
+
+    .field-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .note-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-box .section-label {
+      color: #fbbf24;
+    }
+
+    .note-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span id="cert-id">CERT #2026-001</span>
+      <span class="verified-badge"><span class="dot"></span> VERIFIED ORIGINAL</span>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="card" id="card">
+        <img id="card-img" src="images/01.png" alt="Pokemon Card" />
+        <div class="holo"></div>
+        <div class="glare"></div>
+      </div>
+    </div>
+    <div class="hint">Drag or tilt across the card to inspect holo finish</div>
+
+    <div class="panel">
+      <div class="header-row">
+        <div class="title-group">
+          <h1 id="card-title">ARCHIE'S AMOONGUSS</h1>
+          <p id="card-meta">2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO</p>
+        </div>
+        <div class="grade-box" id="grade-box">CERTIFIED<br>MENACE</div>
+      </div>
+
+      <div class="section-label" id="habitat-label">Field Observation • Forest Floors & Shaded Clearings</div>
+      <p class="field-text" id="field-text"></p>
+
+      <div class="note-box">
+        <div class="section-label" id="note-label">Personal Note for Archie</div>
+        <p class="note-text" id="note-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS = {
+      "01": {
+        cert: "CERT #2026-001",
+        recipient: "Archie",
+        title: "ARCHIE'S AMOONGUSS",
+        meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
+        grade: "CERTIFIED<br>MENACE",
+        img: "images/01.png",
+        habitat: "Field Observation • Forest Floors & Shaded Clearings",
+        field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
+        note: "I see the resemblance why Amoonguss is one of your favorites. Putting up a polite, harmless Poké Ball decoy for strangers, then completely dropping the facade the second you're around people you actually trust. Between wearing your emotions openly with the inner circle and picking a literal meme Pokémon as one of your favorites, the parallel couldn't be clearer. Glad to be on the uncamouflaged side of the clearing, Archie!"
+      },
+      "02": {
+        cert: "CERT #2026-002",
+        recipient: "Luna",
+        title: "LUNA'S MARILL",
+        meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
+        grade: "UP-TO-DATE",
+        img: "images/02.png",
+        habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
+        field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
+        note: "Knowing Marill is one of your favorites already says a lot about you. Staying completely steady and locked into work while effortlessly riding every passing current and niche reference on the internet is a direct parallel to how quickly you pick up on every trend without ever losing focus. Keep riding the current, Luna!"
+      },
+      "03": {
+        cert: "CERT #2026-003",
+        recipient: "Adrian",
+        title: "ADRIAN'S RAYQUAZA",
+        meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
+        grade: "SILENTLY<br>JUDGING",
+        img: "images/03.png",
+        habitat: "Field Observation • The Ozone Layer",
+        field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
+        note: "Honestly, Rayquaza is a terrifyingly accurate match for you. Hovering silently in the upper stratosphere all day without saying a word, only to descend out of nowhere and drop the most unhinged, out-of-pocket reference that catches the entire room off guard. Finding one of your favorites with a Friend Ball holo pattern felt like the exact right tribute for someone whose three words a day are always legendary. Have an awesome holiday, Adrian!"
+      },
+      "04": {
+        cert: "CERT #2026-004",
+        recipient: "Ryan",
+        title: "RYAN'S ARCANINE",
+        meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
+        grade: "LEGENDARY<br>PACK LEADER",
+        img: "images/04.png",
+        habitat: "Field Observation • Open Grasslands & Highland Trails",
+        field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
+        note: "Can't think of a more direct parallel than our team head having Arcanine as one of his favorites, steadily leading the pack across chaotic terrain while guiding everyone along the way. Even better is how accurately it matches your patience: letting us endlessly pester you and responding with a laugh instead of ever actually blowing up. Thanks for always having our backs, Ryan!"
+      },
+      "05": {
+        cert: "CERT #2026-005",
+        recipient: "Ed",
+        title: "ED'S BUTTERFREE",
+        meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
+        grade: "UNFILTERED<br>DIVA",
+        img: "images/05.png",
+        habitat: "Field Observation • Sunlit Meadows & Open Canopies",
+        field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it sheds clouds of fine, stinging scales that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
+        note: "I see the resemblance why it's one of your favorites. Your ability to be charismatic and outspoken while basking in the spotlight is a direct parallel. Though to those unknowing, your words hit like Butterfree's Poison Powder or Rage Powder, which might get some rooms annoyed, but such is the life of a diva. Keep flapping those wings, Ed!"
+      },
+      "06": {
+        cert: "CERT #2026-006",
+        recipient: "Bianca",
+        title: "BIANCA'S CHARMANDER",
+        meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
+        grade: "SOCIAL<br>SPARK",
+        img: "images/06.png",
+        habitat: "Field Observation • Rocky Crags & Warm Valleys",
+        field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
+        note: "Having an OG like Charmander as one of your favorites makes complete sense. That tail-flame energy is a direct parallel to how effortlessly you warm up a room the moment you walk in. Between your contagious laugh, jumping straight into every bit, and keeping the latest harmless tea circulating, you bring the exact same spark everywhere you go. Keep that flame burning bright, Bianca!"
+      },
+      "07": {
+        cert: "CERT #2026-007",
+        recipient: "Erin",
+        title: "ERIN'S SNORLAX",
+        meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
+        grade: "CHAOTIC<br>SLEEPWALKER",
+        img: "images/07.png",
+        habitat: "Field Observation • Forest Clearings & Riverbanks",
+        field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
+        note: "Snorlax being one of your favorites is easily the most accurate self-read on the team. Swinging seamlessly between sudden bursts of hyperactive energy and drifting into our room half-asleep just for snacks, coffee, or a quick chat is a direct parallel to your completely unbothered, go-with-the-flow rhythm. Wishing you maximum rest and top-tier snacks this holiday, Erin!"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = (params.get("id") || "01").padStart(2, "0");
+    const data = CARDS[id] || CARDS["01"];
+
+    document.title = `${data.title} | Cert Verification`;
+    document.getElementById("cert-id").textContent = data.cert;
+    document.getElementById("card-img").src = data.img;
+    document.getElementById("card-title").textContent = data.title;
+    document.getElementById("card-meta").textContent = data.meta;
+    document.getElementById("grade-box").innerHTML = data.grade;
+    document.getElementById("habitat-label").textContent = data.habitat;
+    document.getElementById("field-text").textContent = data.field;
+    document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
+    document.getElementById("note-text").textContent = data.note;
+
+    // 3D Tilt & Holo Interaction
+    const stage = document.getElementById("stage");
+    const root = document.documentElement;
+
+    function updateTilt(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      const rx = ((0.5 - y) * 26).toFixed(2);
+      const ry = ((x - 0.5) * 26).toFixed(2);
+
+      root.style.setProperty("--rx", `${rx}deg`);
+      root.style.setProperty("--ry", `${ry}deg`);
+      root.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      root.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      root.style.setProperty("--opacity", "0.85");
+    }
+
+    function resetTilt() {
+      root.style.setProperty("--rx", "0deg");
+      root.style.setProperty("--ry", "0deg");
+      root.style.setProperty("--opacity", "0");
+    }
+
+    stage.addEventListener("pointermove", (e) => updateTilt(e.clientX, e.clientY));
+    stage.addEventListener("pointerleave", resetTilt);
+    stage.addEventListener("pointerup", resetTilt);
+  </script>
+</body>
+</html>
