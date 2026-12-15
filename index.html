@@ -14,6 +14,7 @@
       --accent: #ef4444;
       --rx: 0deg;
       --ry: 0deg;
+      --flip: 0deg;
       --mx: 50%;
       --my: 50%;
       --glare-opacity: 0;
@@ -173,9 +174,9 @@
       box-shadow: 0 0 8px #4ade80;
     }
 
-    /* 3D Interactive Card */
+    /* 3D Interactive Double-Sided Card */
     .stage {
-      perspective: 1000px;
+      perspective: 1100px;
       width: 270px;
       height: 377px;
       touch-action: none;
@@ -184,24 +185,63 @@
 
     .stage:active { cursor: grabbing; }
 
-    .card {
+    /* Outer tilt wrapper handles drag/gyro angles; inner flipper handles 180deg Y-spin */
+    .card-tilt {
       width: 100%;
       height: 100%;
-      position: relative;
-      border-radius: 14px;
       transform-style: preserve-3d;
       transform: rotateX(var(--rx)) rotateY(var(--ry));
       transition: transform 0.1s ease-out;
-      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-flipper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(var(--flip));
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
       overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
       background: #1e2433;
     }
 
-    .card img {
+    .card-back {
+      transform: rotateY(180deg);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .card-face img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
+    }
+
+    .back-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(to top, rgba(10, 12, 18, 0.88), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
       pointer-events: none;
     }
 
@@ -220,9 +260,10 @@
 
     .controls-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: -8px;
     }
 
@@ -231,23 +272,33 @@
       color: var(--muted);
     }
 
-    .gyro-btn {
+    .pill-btn {
       background: rgba(96, 165, 250, 0.12);
       border: 1px solid rgba(96, 165, 250, 0.35);
       color: #93c5fd;
       font-size: 11px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .gyro-btn:hover {
+    .pill-btn:hover {
       background: rgba(96, 165, 250, 0.22);
     }
 
-    .gyro-btn.active {
+    .pill-btn.flip-btn {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .pill-btn.flip-btn:hover {
+      background: rgba(251, 191, 36, 0.24);
+    }
+
+    .pill-btn.active {
       background: rgba(74, 222, 128, 0.15);
       border-color: rgba(74, 222, 128, 0.4);
       color: #86efac;
@@ -502,15 +553,30 @@
     </div>
 
     <div class="stage" id="stage">
-      <div class="card" id="card">
-        <img id="card-img" src="images/01.png" alt="Pokemon Card" />
-        <div class="glare"></div>
+      <div class="card-tilt">
+        <div class="card-flipper">
+          <!-- Front: Official Pokemon Card -->
+          <div class="card-face card-front">
+            <img id="card-img" src="images/01.png" alt="Pokemon Card" />
+            <div class="glare"></div>
+          </div>
+          <!-- Back: Custom Trainer + Partner Portrait -->
+          <div class="card-face card-back">
+            <img id="back-img" src="" alt="Trainer Portrait" />
+            <div class="back-caption">
+              <span id="back-label">TRAINER &amp; PARTNER</span>
+              <span>TEAM STEFAN '26</span>
+            </div>
+            <div class="glare"></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="controls-row">
-      <span class="hint" id="tilt-hint">Drag card to tilt</span>
-      <button class="gyro-btn" id="gyro-btn" type="button">Enable Gyro Tilt</button>
+      <span class="hint" id="tilt-hint">Drag to tilt</span>
+      <button class="pill-btn flip-btn hidden" id="flip-btn" type="button">Flip to Trainer Photo</button>
+      <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
     </div>
 
     <div class="panel">
@@ -536,7 +602,7 @@
     </button>
   </div>
 
-  <!-- Roster Preview Modal (Read-only preview; no personal notes shown) -->
+  <!-- Roster Preview Modal (Read-only preview; no personal notes or trainer photos shown) -->
   <div class="modal-backdrop" id="roster-modal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -557,6 +623,7 @@
         grade: "CERTIFIED<br>MENACE",
         gradeSingle: "CERTIFIED MENACE",
         img: "images/01.png",
+        backImg: "images/01 Back.jpeg",
         brief: "Amoonguss, the Mushroom Pokémon. Camouflaged to strangers, theatrical and expressive among trusted company.",
         habitat: "Field Observation • Forest Floors & Shaded Clearings",
         field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
@@ -570,6 +637,7 @@
         grade: "UP-TO-DATE",
         gradeSingle: "UP-TO-DATE",
         img: "images/02.png",
+        backImg: null,
         brief: "Marill, the Aqua Mouse Pokémon. Reads subtle shifts in fast currents while staying completely steady on course.",
         habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
         field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
@@ -583,6 +651,7 @@
         grade: "SILENTLY<br>JUDGING",
         gradeSingle: "SILENTLY JUDGING",
         img: "images/03.png",
+        backImg: "images/03 Back.jpeg",
         brief: "Rayquaza, the Sky High Pokémon. Silent in the upper stratosphere until a rare, unforgettable descent.",
         habitat: "Field Observation • The Ozone Layer",
         field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
@@ -596,6 +665,7 @@
         grade: "LEGENDARY<br>PACK LEADER",
         gradeSingle: "LEGENDARY PACK LEADER",
         img: "images/04.png",
+        backImg: "images/04 Back.jpeg",
         brief: "Arcanine, the Legendary Pokémon. Leads the pack across unfamiliar terrain with unshakable patience.",
         habitat: "Field Observation • Open Grasslands & Highland Trails",
         field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
@@ -609,6 +679,7 @@
         grade: "UNFILTERED<br>DIVA",
         gradeSingle: "UNFILTERED DIVA",
         img: "images/05.png",
+        backImg: "images/05 Back.jpeg",
         brief: "Butterfree, the Butterfly Pokémon. Bold in flight, scattering clouds of stinging powders along its path.",
         habitat: "Field Observation • Sunlit Meadows & Open Canopies",
         field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it releases clouds of fine, stinging powders that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
@@ -622,6 +693,7 @@
         grade: "SOCIAL<br>SPARK",
         gradeSingle: "SOCIAL SPARK",
         img: "images/06.png",
+        backImg: "images/06 Back.jpeg",
         brief: "Charmander, the Lizard Pokémon. Its tail flame flares brightly in lively company and warms the clearing.",
         habitat: "Field Observation • Rocky Crags & Warm Valleys",
         field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
@@ -635,6 +707,7 @@
         grade: "CHAOTIC<br>SLEEPWALKER",
         gradeSingle: "CHAOTIC SLEEPWALKER",
         img: "images/07.png",
+        backImg: "images/07 Back.jpeg",
         brief: "Snorlax, the Sleeping Pokémon. Alternates between unbothered rest and brisk bursts of snack-seeking energy.",
         habitat: "Field Observation • Forest Clearings & Riverbanks",
         field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
@@ -682,6 +755,24 @@
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
+      // Setup Flip Side if backImg exists
+      const flipBtn = document.getElementById("flip-btn");
+      let isFlipped = false;
+
+      function toggleFlip() {
+        if (!data.backImg) return;
+        isFlipped = !isFlipped;
+        root.style.setProperty("--flip", isFlipped ? "180deg" : "0deg");
+        flipBtn.textContent = isFlipped ? "Flip to Card" : "Flip to Trainer Photo";
+      }
+
+      if (data.backImg) {
+        document.getElementById("back-img").src = data.backImg;
+        document.getElementById("back-label").textContent = data.title;
+        flipBtn.classList.remove("hidden");
+        flipBtn.addEventListener("click", toggleFlip);
+      }
+
       // Populate Read-Only Roster Preview Modal
       const rosterList = document.getElementById("roster-list");
       Object.entries(CARDS).forEach(([key, item]) => {
@@ -707,11 +798,14 @@
         if (e.target === modal) modal.classList.remove("open");
       });
 
-      // 3D Tilt (Pointer Drag + Optional Gyroscope)
+      // 3D Tilt (Pointer Drag + Optional Gyroscope) + Tap-to-Flip
       const stage = document.getElementById("stage");
       const gyroBtn = document.getElementById("gyro-btn");
       const tiltHint = document.getElementById("tilt-hint");
       let isDragging = false;
+      let downX = 0;
+      let downY = 0;
+      let moved = false;
       let gyroEnabled = false;
       let baseBeta = null;
       let baseGamma = null;
@@ -747,15 +841,26 @@
 
       stage.addEventListener("pointerdown", (e) => {
         isDragging = true;
+        moved = false;
+        downX = e.clientX;
+        downY = e.clientY;
         updatePointerTilt(e.clientX, e.clientY);
       });
       stage.addEventListener("pointermove", (e) => {
+        if (isDragging && (Math.abs(e.clientX - downX) > 6 || Math.abs(e.clientY - downY) > 6)) {
+          moved = true;
+        }
         if (e.pointerType === "mouse" || isDragging) {
           updatePointerTilt(e.clientX, e.clientY);
         }
       });
+      stage.addEventListener("pointerup", () => {
+        if (isDragging && !moved && data.backImg) {
+          toggleFlip();
+        }
+        resetTilt();
+      });
       stage.addEventListener("pointerleave", resetTilt);
-      stage.addEventListener("pointerup", resetTilt);
       stage.addEventListener("pointercancel", resetTilt);
 
       function handleOrientation(e) {
@@ -775,7 +880,7 @@
           baseBeta = null;
           baseGamma = null;
           window.removeEventListener("deviceorientation", handleOrientation);
-          gyroBtn.textContent = "Enable Gyro Tilt";
+          gyroBtn.textContent = "Enable Gyro";
           gyroBtn.classList.remove("active");
           resetTilt();
           return;
@@ -785,11 +890,11 @@
           try {
             const response = await DeviceOrientationEvent.requestPermission();
             if (response !== "granted") {
-              tiltHint.textContent = "Motion permission denied — drag to tilt";
+              tiltHint.textContent = "Motion denied — drag to tilt";
               return;
             }
           } catch (err) {
-            tiltHint.textContent = "Drag card to tilt";
+            tiltHint.textContent = "Drag to tilt";
             return;
           }
         }
