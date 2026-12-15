@@ -38,7 +38,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
     }
 
     .top-bar {
@@ -89,7 +89,7 @@
       border-radius: 14px;
       transform-style: preserve-3d;
       transform: rotateX(var(--rx)) rotateY(var(--ry));
-      transition: transform 0.12s ease-out;
+      transition: transform 0.1s ease-out;
       box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       background: #1e2433;
@@ -103,7 +103,6 @@
       pointer-events: none;
     }
 
-    /* Clean acrylic/card surface light reflection */
     .glare {
       position: absolute;
       inset: 0;
@@ -117,10 +116,39 @@
         transparent 65%);
     }
 
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: -8px;
+    }
+
     .hint {
       font-size: 12px;
       color: var(--muted);
-      margin-top: -10px;
+    }
+
+    .gyro-btn {
+      background: rgba(96, 165, 250, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gyro-btn:hover {
+      background: rgba(96, 165, 250, 0.22);
+    }
+
+    .gyro-btn.active {
+      background: rgba(74, 222, 128, 0.15);
+      border-color: rgba(74, 222, 128, 0.4);
+      color: #86efac;
     }
 
     /* Info Panels */
@@ -200,6 +228,157 @@
       line-height: 1.65;
       color: var(--text);
     }
+
+    /* Roster Preview Trigger */
+    .roster-trigger {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .roster-trigger:hover {
+      border-color: #60a5fa;
+      color: var(--text);
+      background: rgba(24, 28, 38, 0.6);
+    }
+
+    /* Modal Overlay for Roster Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 11, 16, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 82vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: none;
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .roster-list {
+      padding: 12px 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 17, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .roster-item.current {
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+
+    .roster-thumb {
+      width: 44px;
+      height: 61px;
+      border-radius: 5px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #1e2433;
+    }
+
+    .roster-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .roster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .roster-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .roster-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .roster-brief {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -215,7 +394,11 @@
         <div class="glare"></div>
       </div>
     </div>
-    <div class="hint">Drag across the card to tilt</div>
+
+    <div class="controls-row">
+      <span class="hint" id="tilt-hint">Drag card to tilt</span>
+      <button class="gyro-btn" id="gyro-btn" type="button">Enable Gyro Tilt</button>
+    </div>
 
     <div class="panel">
       <div class="header-row">
@@ -234,6 +417,21 @@
         <p class="note-text" id="note-text"></p>
       </div>
     </div>
+
+    <button class="roster-trigger" id="open-roster" type="button">
+      View Team Stefan 2026 Roster (01–07)
+    </button>
+  </div>
+
+  <!-- Roster Preview Modal (No personal notes shown) -->
+  <div class="modal-backdrop" id="roster-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Team Stefan 2026 • Field Roster</h2>
+        <button class="close-btn" id="close-roster" type="button">&times;</button>
+      </div>
+      <div class="roster-list" id="roster-list"></div>
+    </div>
   </div>
 
   <script>
@@ -244,10 +442,12 @@
         title: "ARCHIE'S AMOONGUSS",
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
         grade: "CERTIFIED<br>MENACE",
+        gradeSingle: "CERTIFIED MENACE",
         img: "images/01.png",
+        brief: "Amoonguss, the Mushroom Pokémon. Camouflaged to strangers, theatrical and expressive among trusted company.",
         habitat: "Field Observation • Forest Floors & Shaded Clearings",
         field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
-        note: "I see the resemblance why Amoonguss is one of your favorites. Putting up a polite, harmless Poké Ball decoy for strangers, then completely dropping the facade the second you're around people you actually trust. Between wearing your emotions openly with the inner circle and picking a literal meme Pokémon as one of your favorites, the parallel couldn't be clearer. Glad to be on the uncamouflaged side of the clearing, Archie!"
+        note: "I see the resemblance why Amoonguss is one of your favorites. Putting up a polite, harmless Poké Ball decoy for strangers, then completely dropping the facade the second you're around people you actually trust. Between wearing your emotions openly with the inner circle and picking a literal meme Pokémon as one of your favorites, the parallel couldn't be clearer. Glad to be on the uncamouflaged side of the clearing, Archie! Happy Holidays!"
       },
       "02": {
         cert: "CERT #2026-002",
@@ -255,10 +455,12 @@
         title: "LUNA'S MARILL",
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
         grade: "UP-TO-DATE",
+        gradeSingle: "UP-TO-DATE",
         img: "images/02.png",
+        brief: "Marill, the Aqua Mouse Pokémon. Reads subtle shifts in fast currents while staying completely steady on course.",
         habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
         field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
-        note: "Knowing Marill is one of your favorites already says a lot about you. Staying completely steady and locked into work while effortlessly riding every passing current and niche reference on the internet is a direct parallel to how quickly you pick up on every trend without ever losing focus. Keep riding the current, Luna!"
+        note: "Knowing Marill is one of your favorites already says a lot about you. Staying completely steady and locked into work while effortlessly riding every passing current and niche reference on the internet is a direct parallel to how quickly you pick up on every trend without ever losing focus. Keep riding the current, Luna! Happy Holidays!"
       },
       "03": {
         cert: "CERT #2026-003",
@@ -266,21 +468,25 @@
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
         grade: "SILENTLY<br>JUDGING",
+        gradeSingle: "SILENTLY JUDGING",
         img: "images/03.png",
+        brief: "Rayquaza, the Sky High Pokémon. Silent in the upper stratosphere until a rare, unforgettable descent.",
         habitat: "Field Observation • The Ozone Layer",
         field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
-        note: "Honestly, Rayquaza is a terrifyingly accurate match for you. Hovering silently in the upper stratosphere all day without saying a word, only to descend out of nowhere and drop the most unhinged, out-of-pocket reference that catches the entire room off guard. Finding one of your favorites with a Friend Ball holo pattern felt like the exact right tribute for someone whose three words a day are always legendary. Have an awesome holiday, Adrian!"
+        note: "Honestly, Rayquaza is a terrifyingly accurate match for you. Hovering silently in the upper stratosphere all day without saying a word, only to descend out of nowhere and drop the most unhinged, out-of-pocket reference that catches the entire room off guard. Finding one of your favorites with a Friend Ball holo pattern felt like the exact right tribute for someone whose three words a day are always legendary. Have an awesome holiday, Adrian! Happy Holidays!"
       },
       "04": {
         cert: "CERT #2026-004",
-        recipient: "Ryan",
+        recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
         grade: "LEGENDARY<br>PACK LEADER",
+        gradeSingle: "LEGENDARY PACK LEADER",
         img: "images/04.png",
+        brief: "Arcanine, the Legendary Pokémon. Leads the pack across unfamiliar terrain with unshakable patience.",
         habitat: "Field Observation • Open Grasslands & Highland Trails",
         field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
-        note: "Can't think of a more direct parallel than our team head having Arcanine as one of his favorites, steadily leading the pack across chaotic terrain while guiding everyone along the way. Even better is how accurately it matches your patience: letting us endlessly pester you and responding with a laugh instead of ever actually blowing up. Thanks for always having our backs, Ryan!"
+        note: "Can't think of a more direct parallel than our team head having Arcanine as one of his favorites, steadily leading the pack across chaotic terrain while guiding everyone along the way. Even better is how accurately it matches your patience: letting us endlessly pester you and responding with a laugh instead of ever actually blowing up. Thanks for always having our backs, Sir Ryan! Happy Holidays!"
       },
       "05": {
         cert: "CERT #2026-005",
@@ -288,10 +494,12 @@
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
         grade: "UNFILTERED<br>DIVA",
+        gradeSingle: "UNFILTERED DIVA",
         img: "images/05.png",
+        brief: "Butterfree, the Butterfly Pokémon. Bold in flight, scattering clouds of stinging powders along its path.",
         habitat: "Field Observation • Sunlit Meadows & Open Canopies",
-        field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it sheds clouds of fine, stinging scales that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
-        note: "I see the resemblance why it's one of your favorites. Your ability to be charismatic and outspoken while basking in the spotlight is a direct parallel. Though to those unknowing, your words hit like Butterfree's Poison Powder or Rage Powder, which might get some rooms annoyed, but such is the life of a diva. Keep flapping those wings, Ed!"
+        field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it releases clouds of fine, stinging powders that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
+        note: "I see the resemblance why it's one of your favorites. Your ability to be charismatic and outspoken while basking in the spotlight is a direct parallel. Though to those unknowing, your words hit like Butterfree's Poison Powder or Rage Powder, which might get some rooms annoyed, but such is the life of a diva. Keep flapping those wings, Ed! Happy Holidays!"
       },
       "06": {
         cert: "CERT #2026-006",
@@ -299,10 +507,12 @@
         title: "BIANCA'S CHARMANDER",
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
         grade: "SOCIAL<br>SPARK",
+        gradeSingle: "SOCIAL SPARK",
         img: "images/06.png",
+        brief: "Charmander, the Lizard Pokémon. Its tail flame flares brightly in lively company and warms the clearing.",
         habitat: "Field Observation • Rocky Crags & Warm Valleys",
         field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
-        note: "Having an OG like Charmander as one of your favorites makes complete sense. That tail-flame energy is a direct parallel to how effortlessly you warm up a room the moment you walk in. Between your contagious laugh, jumping straight into every bit, and keeping the latest harmless tea circulating, you bring the exact same spark everywhere you go. Keep that flame burning bright, Bianca!"
+        note: "Yep, it's Charmander. It makes perfect sense. That tail-flame energy is a direct parallel to how effortlessly you warm up a room the moment you walk in. Between every contagious laugh, jumping straight into every bit, and keeping the latest harmless tea circulating, you bring the exact same spark everywhere you go. Keep that flame burning bright, Bianca! Happy Holidays!"
       },
       "07": {
         cert: "CERT #2026-007",
@@ -310,10 +520,12 @@
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
         grade: "CHAOTIC<br>SLEEPWALKER",
+        gradeSingle: "CHAOTIC SLEEPWALKER",
         img: "images/07.png",
+        brief: "Snorlax, the Sleeping Pokémon. Alternates between unbothered rest and brisk bursts of snack-seeking energy.",
         habitat: "Field Observation • Forest Clearings & Riverbanks",
         field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
-        note: "Snorlax being one of your favorites is easily the most accurate self-read on the team. Swinging seamlessly between sudden bursts of hyperactive energy and drifting into our room half-asleep just for snacks, coffee, or a quick chat is a direct parallel to your completely unbothered, go-with-the-flow rhythm. Wishing you maximum rest and top-tier snacks this holiday, Erin!"
+        note: "Snorlax being one of your favorites is easily the most accurate self-read on the team. Swinging seamlessly between sudden bursts of hyperactive energy and drifting into our room half-asleep just for snacks, coffee, or a quick chat is a direct parallel to your completely unbothered, go-with-the-flow rhythm. Wishing you maximum rest and top-tier snacks this holiday, Erin! Happy Holidays!"
       }
     };
 
@@ -333,32 +545,131 @@
     document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
     document.getElementById("note-text").textContent = data.note;
 
-    // Smooth 3D Tilt & Subtle Gloss
-    const stage = document.getElementById("stage");
+    // Populate Roster Preview Modal (No links to other personal notes)
+    const rosterList = document.getElementById("roster-list");
+    Object.entries(CARDS).forEach(([key, item]) => {
+      const row = document.createElement("div");
+      row.className = "roster-item" + (key === id ? " current" : "");
+      row.innerHTML = `
+        <img class="roster-thumb" src="${item.img}" alt="${item.title}" />
+        <div class="roster-info">
+          <div class="roster-top">
+            <span class="roster-name">#${key} • ${item.title}</span>
+            <span class="roster-tag">${item.gradeSingle}</span>
+          </div>
+          <p class="roster-brief">${item.brief}</p>
+        </div>
+      `;
+      rosterList.appendChild(row);
+    });
 
-    function updateTilt(clientX, clientY) {
+    const modal = document.getElementById("roster-modal");
+    document.getElementById("open-roster").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-roster").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // 3D Tilt (Pointer Drag + Optional Gyroscope)
+    const stage = document.getElementById("stage");
+    const gyroBtn = document.getElementById("gyro-btn");
+    const tiltHint = document.getElementById("tilt-hint");
+    let isDragging = false;
+    let gyroEnabled = false;
+    let baseBeta = null;
+    let baseGamma = null;
+
+    function applyAngles(rx, ry, glareOpacity) {
+      const clampedRx = Math.max(-22, Math.min(22, rx));
+      const clampedRy = Math.max(-22, Math.min(22, ry));
+      const mx = 50 + (clampedRy / 22) * 40;
+      const my = 50 - (clampedRx / 22) * 40;
+
+      root.style.setProperty("--rx", `${clampedRx.toFixed(2)}deg`);
+      root.style.setProperty("--ry", `${clampedRy.toFixed(2)}deg`);
+      root.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+      root.style.setProperty("--my", `${my.toFixed(1)}%`);
+      root.style.setProperty("--glare-opacity", String(glareOpacity));
+    }
+
+    function updatePointerTilt(clientX, clientY) {
       const rect = stage.getBoundingClientRect();
       const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-      const rx = ((0.5 - y) * 26).toFixed(2);
-      const ry = ((x - 0.5) * 26).toFixed(2);
-
-      root.style.setProperty("--rx", `${rx}deg`);
-      root.style.setProperty("--ry", `${ry}deg`);
-      root.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-      root.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-      root.style.setProperty("--glare-opacity", "1");
+      applyAngles((0.5 - y) * 32, (x - 0.5) * 32, 1);
     }
 
     function resetTilt() {
-      root.style.setProperty("--rx", "0deg");
-      root.style.setProperty("--ry", "0deg");
-      root.style.setProperty("--glare-opacity", "0");
+      isDragging = false;
+      if (!gyroEnabled) {
+        root.style.setProperty("--rx", "0deg");
+        root.style.setProperty("--ry", "0deg");
+        root.style.setProperty("--glare-opacity", "0");
+      }
     }
 
-    stage.addEventListener("pointermove", (e) => updateTilt(e.clientX, e.clientY));
+    stage.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      updatePointerTilt(e.clientX, e.clientY);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" || isDragging) {
+        updatePointerTilt(e.clientX, e.clientY);
+      }
+    });
     stage.addEventListener("pointerleave", resetTilt);
     stage.addEventListener("pointerup", resetTilt);
+    stage.addEventListener("pointercancel", resetTilt);
+
+    function handleOrientation(e) {
+      if (isDragging || e.beta === null || e.gamma === null) return;
+      if (baseBeta === null) {
+        baseBeta = e.beta;
+        baseGamma = e.gamma;
+      }
+      const dBeta = e.beta - baseBeta;
+      const dGamma = e.gamma - baseGamma;
+      applyAngles(-dBeta * 0.65, dGamma * 0.65, 0.85);
+    }
+
+    async function enableGyro() {
+      if (gyroEnabled) {
+        gyroEnabled = false;
+        baseBeta = null;
+        baseGamma = null;
+        window.removeEventListener("deviceorientation", handleOrientation);
+        gyroBtn.textContent = "Enable Gyro Tilt";
+        gyroBtn.classList.remove("active");
+        resetTilt();
+        return;
+      }
+
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const response = await DeviceOrientationEvent.requestPermission();
+          if (response !== "granted") {
+            tiltHint.textContent = "Motion permission denied — drag to tilt";
+            return;
+          }
+        } catch (err) {
+          tiltHint.textContent = "Drag card to tilt";
+          return;
+        }
+      }
+
+      gyroEnabled = true;
+      baseBeta = null;
+      baseGamma = null;
+      window.addEventListener("deviceorientation", handleOrientation);
+      gyroBtn.textContent = "Gyro Active";
+      gyroBtn.classList.add("active");
+    }
+
+    if (typeof DeviceOrientationEvent === "undefined") {
+      gyroBtn.style.display = "none";
+    } else {
+      gyroBtn.addEventListener("click", enableGyro);
+    }
   </script>
 </body>
 </html>
