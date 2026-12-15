@@ -185,7 +185,6 @@
 
     .stage:active { cursor: grabbing; }
 
-    /* Outer tilt wrapper handles drag/gyro angles; inner flipper handles 180deg Y-spin */
     .card-tilt {
       width: 100%;
       height: 100%;
@@ -623,7 +622,6 @@
         grade: "CERTIFIED<br>MENACE",
         gradeSingle: "CERTIFIED MENACE",
         img: "images/01.png",
-        backImg: "images/01 Back.jpeg",
         brief: "Amoonguss, the Mushroom Pokémon. Camouflaged to strangers, theatrical and expressive among trusted company.",
         habitat: "Field Observation • Forest Floors & Shaded Clearings",
         field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
@@ -637,7 +635,6 @@
         grade: "UP-TO-DATE",
         gradeSingle: "UP-TO-DATE",
         img: "images/02.png",
-        backImg: null,
         brief: "Marill, the Aqua Mouse Pokémon. Reads subtle shifts in fast currents while staying completely steady on course.",
         habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
         field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
@@ -651,7 +648,6 @@
         grade: "SILENTLY<br>JUDGING",
         gradeSingle: "SILENTLY JUDGING",
         img: "images/03.png",
-        backImg: "images/03 Back.jpeg",
         brief: "Rayquaza, the Sky High Pokémon. Silent in the upper stratosphere until a rare, unforgettable descent.",
         habitat: "Field Observation • The Ozone Layer",
         field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
@@ -665,7 +661,6 @@
         grade: "LEGENDARY<br>PACK LEADER",
         gradeSingle: "LEGENDARY PACK LEADER",
         img: "images/04.png",
-        backImg: "images/04 Back.jpeg",
         brief: "Arcanine, the Legendary Pokémon. Leads the pack across unfamiliar terrain with unshakable patience.",
         habitat: "Field Observation • Open Grasslands & Highland Trails",
         field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
@@ -679,7 +674,6 @@
         grade: "UNFILTERED<br>DIVA",
         gradeSingle: "UNFILTERED DIVA",
         img: "images/05.png",
-        backImg: "images/05 Back.jpeg",
         brief: "Butterfree, the Butterfly Pokémon. Bold in flight, scattering clouds of stinging powders along its path.",
         habitat: "Field Observation • Sunlit Meadows & Open Canopies",
         field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it releases clouds of fine, stinging powders that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
@@ -693,7 +687,6 @@
         grade: "SOCIAL<br>SPARK",
         gradeSingle: "SOCIAL SPARK",
         img: "images/06.png",
-        backImg: "images/06 Back.jpeg",
         brief: "Charmander, the Lizard Pokémon. Its tail flame flares brightly in lively company and warms the clearing.",
         habitat: "Field Observation • Rocky Crags & Warm Valleys",
         field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
@@ -707,7 +700,6 @@
         grade: "CHAOTIC<br>SLEEPWALKER",
         gradeSingle: "CHAOTIC SLEEPWALKER",
         img: "images/07.png",
-        backImg: "images/07 Back.jpeg",
         brief: "Snorlax, the Sleeping Pokémon. Alternates between unbothered rest and brisk bursts of snack-seeking energy.",
         habitat: "Field Observation • Forest Clearings & Riverbanks",
         field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
@@ -721,7 +713,7 @@
     const data = id && CARDS[id] ? CARDS[id] : null;
 
     if (!data) {
-      // HUB MODE: No ?id= parameter provided -> Show visual 2-column grid of all specimens
+      // HUB MODE
       document.getElementById("hub-view").classList.remove("hidden");
       const hubGrid = document.getElementById("hub-grid");
 
@@ -740,7 +732,7 @@
         hubGrid.appendChild(cardLink);
       });
     } else {
-      // DETAIL MODE: Specific ?id=XX provided -> Show single card + private note
+      // DETAIL MODE
       document.getElementById("detail-view").classList.remove("hidden");
       const root = document.documentElement;
 
@@ -755,23 +747,43 @@
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
-      // Setup Flip Side if backImg exists
+      // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
       const flipBtn = document.getElementById("flip-btn");
+      let hasBackImg = false;
       let isFlipped = false;
 
       function toggleFlip() {
-        if (!data.backImg) return;
+        if (!hasBackImg) return;
         isFlipped = !isFlipped;
         root.style.setProperty("--flip", isFlipped ? "180deg" : "0deg");
         flipBtn.textContent = isFlipped ? "Flip to Card" : "Flip to Trainer Photo";
       }
 
-      if (data.backImg) {
-        document.getElementById("back-img").src = data.backImg;
-        document.getElementById("back-label").textContent = data.title;
-        flipBtn.classList.remove("hidden");
-        flipBtn.addEventListener("click", toggleFlip);
+      const backCandidates = [
+        `images/${id} Back.jpeg`,
+        `images/${id} Back.jpg`,
+        `images/${id} Back.png`,
+        `images/${id} Back.JPEG`,
+        `images/${id} Back.JPG`,
+        `images/${id} Back.PNG`
+      ];
+
+      function probeBackImage(index) {
+        if (index >= backCandidates.length) return;
+        const candidate = backCandidates[index];
+        const tester = new Image();
+        tester.onload = () => {
+          hasBackImg = true;
+          document.getElementById("back-img").src = candidate;
+          document.getElementById("back-label").textContent = data.title;
+          flipBtn.classList.remove("hidden");
+          flipBtn.addEventListener("click", toggleFlip);
+        };
+        tester.onerror = () => probeBackImage(index + 1);
+        tester.src = candidate;
       }
+
+      probeBackImage(0);
 
       // Populate Read-Only Roster Preview Modal
       const rosterList = document.getElementById("roster-list");
@@ -855,7 +867,7 @@
         }
       });
       stage.addEventListener("pointerup", () => {
-        if (isDragging && !moved && data.backImg) {
+        if (isDragging && !moved && hasBackImg) {
           toggleFlip();
         }
         resetTilt();
