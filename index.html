@@ -500,7 +500,7 @@
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (CUSTOM SCALES, BACKGROUNDS & MINI-GAME)
+       COMPANION SPRITE STAGE (CUSTOM SCALES, BACKGROUNDS & CATCH GAME)
        ============================================================ */
     .companion-card {
       width: 100%;
@@ -646,25 +646,132 @@
       z-index: 2;
     }
 
-    /* Mini-Game Overlay Mode */
-    .companion-stage.game-active .sprite-pair {
+    /* Let's Go / Messenger Throw Catch Mode */
+    .companion-stage.game-active {
+      min-height: 320px;
+      padding: 14px 14px 18px;
+      align-items: stretch;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .companion-stage.game-active::after {
+      display: none;
+    }
+
+    .companion-stage.game-active .sprite-pair,
+    .companion-stage.game-active .trainer-sprite,
+    .companion-stage.game-active .sprite-status {
+      display: none;
+    }
+
+    .catch-arena {
+      position: relative;
       width: 100%;
-      height: 256px;
+      height: 292px;
+      z-index: 2;
     }
 
-    .companion-stage.game-active .trainer-sprite {
-      left: 24px;
-      transform: none;
-      height: calc(var(--trainer-h) * 0.85);
+    .catch-target {
+      position: absolute;
+      left: var(--tx, 50%);
+      top: var(--ty, 42%);
+      transform: translate(-50%, -50%) scale(var(--tscale, 1));
+      width: 86px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
     }
 
-    .companion-stage.game-active .pokemon-sprite {
-      left: var(--gx, 62%);
-      bottom: var(--gy, 24px);
-      transform: translate(-50%, 0);
-      cursor: pointer;
+    .catch-target.popping {
+      opacity: 0;
+    }
+
+    .catch-ring {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2.5px solid #4ade80;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+      transform: scale(var(--ring, 1));
+      pointer-events: none;
+    }
+
+    .catch-sprite {
+      max-width: 74px;
+      max-height: 74px;
+      width: auto;
+      height: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+    }
+
+    .aim-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .poke-ball {
+      position: absolute;
+      left: var(--bx, 50%);
+      top: var(--by, 84%);
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border-radius: 50%;
+      background: linear-gradient(
+        to bottom,
+        #ef4444 0% 45%,
+        #111827 45% 55%,
+        #f8fafc 55% 100%
+      );
+      border: 2px solid #0f172a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
       z-index: 4;
-      transition: left 0.22s ease-out, bottom 0.22s ease-out, transform 0.14s ease;
+      pointer-events: none;
+      transform: scale(var(--bscale, 1)) rotate(var(--brot, 0deg));
+    }
+
+    .poke-ball::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #111827;
+    }
+
+    .catch-callout {
+      position: absolute;
+      left: var(--cx, 50%);
+      top: var(--cy, 38%);
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde047;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
     }
 
     .game-hud {
@@ -676,12 +783,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      z-index: 5;
+      z-index: 6;
       pointer-events: none;
     }
 
     .game-pill {
-      background: rgba(11, 14, 23, 0.78);
+      background: rgba(11, 14, 23, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f8fafc;
       font-size: 10.5px;
@@ -692,10 +799,24 @@
       border-radius: 999px;
     }
 
+    .throw-tip {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(248, 250, 252, 0.78);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 5;
+    }
+
     .game-banner {
       position: absolute;
       inset: 0;
-      background: rgba(9, 12, 20, 0.72);
+      background: rgba(9, 12, 20, 0.76);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -703,7 +824,7 @@
       gap: 8px;
       padding: 16px;
       text-align: center;
-      z-index: 6;
+      z-index: 7;
     }
 
     .game-banner strong {
@@ -714,6 +835,7 @@
     .game-banner span {
       font-size: 12px;
       color: #cbd5e1;
+      max-width: 280px;
     }
 
     .game-banner-actions {
@@ -1068,15 +1190,15 @@
       <span class="hint" id="tilt-hint">Drag to tilt</span>
       <button class="pill-btn flip-btn hidden" id="flip-btn" type="button">Flip to Trainer Photo</button>
       <button class="pill-btn cry-btn" id="cry-btn" type="button">🔊 Pokédex Cry</button>
-      <button class="pill-btn game-btn" id="game-btn" type="button">🎮 Tap Game</button>
+      <button class="pill-btn game-btn" id="game-btn" type="button">⚾ Catch Game</button>
       <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
     </div>
 
     <div class="companion-card">
       <div class="companion-stage layout-side" id="companion-stage">
         <div class="game-hud hidden" id="game-hud">
-          <span class="game-pill" id="game-score">SCORE: 0</span>
-          <span class="game-pill" id="game-time">TIME: 12S</span>
+          <span class="game-pill" id="game-score">CAUGHT: 0</span>
+          <span class="game-pill" id="game-time">TIME: 15S</span>
         </div>
 
         <div class="sprite-pair">
@@ -1087,9 +1209,22 @@
           </div>
         </div>
 
+        <div class="catch-arena hidden" id="catch-arena">
+          <svg class="aim-line" id="aim-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line id="aim-line-seg" x1="50" y1="84" x2="50" y2="84" stroke="rgba(255,255,255,0.65)" stroke-width="0.9" stroke-dasharray="2,2" />
+          </svg>
+          <div class="catch-target" id="catch-target">
+            <div class="catch-ring" id="catch-ring"></div>
+            <img id="catch-sprite" class="catch-sprite" src="" alt="Catch Target" />
+          </div>
+          <div class="poke-ball" id="poke-ball"></div>
+          <div class="catch-callout hidden" id="catch-callout">GREAT!</div>
+          <div class="throw-tip" id="throw-tip">Flick up from the Poké Ball or tap where to throw</div>
+        </div>
+
         <div class="game-banner hidden" id="game-banner">
-          <strong id="game-banner-title">PARTNER REFLEX TAP</strong>
-          <span id="game-banner-sub">Tap the darting Pokémon before the timer runs out!</span>
+          <strong id="game-banner-title">LET'S GO CATCH</strong>
+          <span id="game-banner-sub">Pokémon pop up in different sizes &amp; spots—flick or tap a Poké Ball to catch as many as you can!</span>
           <div class="game-banner-actions">
             <button class="pill-btn active" id="game-start-btn" type="button">Start Round</button>
             <button class="pill-btn" id="game-exit-btn" type="button">Exit Game</button>
@@ -1372,6 +1507,7 @@
       // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
       const trainerSpriteEl = document.getElementById("trainer-sprite");
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
+      const catchSpriteEl = document.getElementById("catch-sprite");
       const pokemonFallbackEl = document.getElementById("pokemon-fallback");
       const pokemonFallbackNameEl = document.getElementById("pokemon-fallback-name");
       const spriteStatusEl = document.getElementById("sprite-status");
@@ -1420,6 +1556,7 @@
         pokemonSpriteEl.classList.remove("hidden");
         pokemonSpriteEl.onload = () => {
           spriteStatusEl.textContent = candidate.label;
+          catchSpriteEl.src = candidate.src;
         };
         pokemonSpriteEl.onerror = () => loadPokemonSprite(idx + 1);
         pokemonSpriteEl.src = candidate.src;
@@ -1465,12 +1602,19 @@
         osc.stop(startTime + duration + 0.02);
       }
 
+      function playThrowSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        playTone(ctx, { type: "triangle", startFreq: 260, endFreq: 540, startTime: now, duration: 0.12, gain: 0.07 });
+      }
+
       function playCatchSound() {
         const ctx = getAudioContext();
         if (!ctx) return;
         const now = ctx.currentTime;
-        playTone(ctx, { type: "triangle", startFreq: 520, endFreq: 880, startTime: now, duration: 0.09, gain: 0.09 });
-        playTone(ctx, { type: "sine", startFreq: 1046, endFreq: 1318, startTime: now + 0.07, duration: 0.12, gain: 0.08 });
+        playTone(ctx, { type: "triangle", startFreq: 587, endFreq: 880, startTime: now, duration: 0.08, gain: 0.085 });
+        playTone(ctx, { type: "sine", startFreq: 1174, endFreq: 1568, startTime: now + 0.06, duration: 0.14, gain: 0.08 });
       }
 
       function playPokedexCry(pattern) {
@@ -1478,7 +1622,6 @@
         if (!ctx) return;
         const now = ctx.currentTime;
 
-        // Short Pokédex scan chirp first
         playTone(ctx, { type: "sine", startFreq: 1200, endFreq: 1550, startTime: now, duration: 0.06, gain: 0.05 });
 
         const t0 = now + 0.08;
@@ -1525,12 +1668,18 @@
       });
 
       // ============================================================
-      // MINI-GAME: PARTNER REFLEX TAP INSIDE COMPANION STAGE
+      // LET'S GO / MESSENGER-STYLE POP-UP CATCH GAME
       // ============================================================
       const gameBtn = document.getElementById("game-btn");
       const gameHud = document.getElementById("game-hud");
       const gameScoreEl = document.getElementById("game-score");
       const gameTimeEl = document.getElementById("game-time");
+      const catchArena = document.getElementById("catch-arena");
+      const catchTarget = document.getElementById("catch-target");
+      const catchRing = document.getElementById("catch-ring");
+      const pokeBall = document.getElementById("poke-ball");
+      const aimLineSeg = document.getElementById("aim-line-seg");
+      const catchCallout = document.getElementById("catch-callout");
       const gameBanner = document.getElementById("game-banner");
       const gameBannerTitle = document.getElementById("game-banner-title");
       const gameBannerSub = document.getElementById("game-banner-sub");
@@ -1539,36 +1688,161 @@
 
       let inGameMode = false;
       let roundRunning = false;
-      let score = 0;
-      let timeLeft = 12;
-      let moveTimer = null;
+      let caughtCount = 0;
+      let timeLeft = 15;
+      let spawnTimer = null;
       let clockTimer = null;
+      let ringRaf = null;
+      let ballRaf = null;
+      let calloutTimer = null;
 
-      function moveTargetRandomly() {
-        const randX = Math.floor(42 + Math.random() * 44); // 42% to 86%
-        const randY = Math.floor(14 + Math.random() * 95); // 14px to 109px
-        companionStageEl.style.setProperty("--gx", `${randX}%`);
-        companionStageEl.style.setProperty("--gy", `${randY}px`);
+      // Target state in normalized arena coordinates (x: 0..100, y: 0..100)
+      let targetX = 50;
+      let targetY = 38;
+      let targetScale = 1.0;
+      let ringPhase = 0;
+
+      // Drag / flick state
+      let isAiming = false;
+      let aimStartX = 50;
+      let aimStartY = 85;
+      let ballInFlight = false;
+
+      const BALL_HOME_X = 50;
+      const BALL_HOME_Y = 85;
+
+      function setBallPosition(xPct, yPct, scale = 1, rotDeg = 0) {
+        pokeBall.style.setProperty("--bx", `${xPct}%`);
+        pokeBall.style.setProperty("--by", `${yPct}%`);
+        pokeBall.style.setProperty("--bscale", scale.toFixed(2));
+        pokeBall.style.setProperty("--brot", `${rotDeg.toFixed(0)}deg`);
       }
 
-      function stopTimers() {
-        if (moveTimer) clearInterval(moveTimer);
+      function showCallout(text, xPct, yPct) {
+        catchCallout.textContent = text;
+        catchCallout.style.setProperty("--cx", `${xPct}%`);
+        catchCallout.style.setProperty("--cy", `${yPct}%`);
+        catchCallout.classList.remove("hidden");
+        if (calloutTimer) clearTimeout(calloutTimer);
+        calloutTimer = setTimeout(() => {
+          catchCallout.classList.add("hidden");
+        }, 620);
+      }
+
+      function spawnPopupPokemon() {
+        if (!roundRunning) return;
+        const sizes = [0.72, 0.95, 1.22, 1.45];
+        targetScale = sizes[Math.floor(Math.random() * sizes.length)];
+        targetX = Math.floor(20 + Math.random() * 60);
+        targetY = Math.floor(22 + Math.random() * 38);
+        ringPhase = 0;
+
+        catchTarget.classList.add("popping");
+        setTimeout(() => {
+          catchTarget.style.setProperty("--tx", `${targetX}%`);
+          catchTarget.style.setProperty("--ty", `${targetY}%`);
+          catchTarget.style.setProperty("--tscale", targetScale.toFixed(2));
+          catchTarget.classList.remove("popping");
+        }, 90);
+
+        if (spawnTimer) clearTimeout(spawnTimer);
+        spawnTimer = setTimeout(spawnPopupPokemon, 2600);
+      }
+
+      function startRingLoop() {
+        if (ringRaf) cancelAnimationFrame(ringRaf);
+        let last = performance.now();
+        function step(now) {
+          if (!inGameMode) return;
+          const dt = (now - last) / 1000;
+          last = now;
+          if (roundRunning) {
+            ringPhase = (ringPhase + dt * 0.9) % 1;
+            const ringScale = 1.45 - ringPhase * 0.95;
+            catchRing.style.setProperty("--ring", ringScale.toFixed(2));
+          }
+          ringRaf = requestAnimationFrame(step);
+        }
+        ringRaf = requestAnimationFrame(step);
+      }
+
+      function launchBallToward(destX, destY) {
+        if (!roundRunning || ballInFlight) return;
+        ballInFlight = true;
+        playThrowSound();
+
+        const startX = BALL_HOME_X;
+        const startY = BALL_HOME_Y;
+        const duration = 340;
+        const tStart = performance.now();
+
+        function animateBall(now) {
+          const p = Math.min(1, (now - tStart) / duration);
+          // Arc slightly upward in the middle of the flight
+          const arcLift = Math.sin(p * Math.PI) * 14;
+          const curX = startX + (destX - startX) * p;
+          const curY = startY + (destY - startY) * p - arcLift;
+          const scale = 1 - p * 0.22;
+          const rot = p * 540;
+
+          setBallPosition(curX, curY, scale, rot);
+
+          if (p < 1) {
+            ballRaf = requestAnimationFrame(animateBall);
+          } else {
+            // Hit detection against active pop-up Pokémon
+            const hitRadius = 15 * Math.sqrt(targetScale);
+            const dist = Math.hypot(destX - targetX, destY - targetY);
+
+            if (dist <= hitRadius) {
+              caughtCount += 1;
+              gameScoreEl.textContent = `CAUGHT: ${caughtCount}`;
+              playCatchSound();
+              const label = dist < hitRadius * 0.42 ? "EXCELLENT! +1" : "CAUGHT! +1";
+              showCallout(label, targetX, Math.max(14, targetY - 12));
+              spawnPopupPokemon();
+            } else {
+              showCallout("MISSED!", destX, Math.max(14, destY - 8));
+            }
+
+            setTimeout(() => {
+              setBallPosition(BALL_HOME_X, BALL_HOME_Y, 1, 0);
+              ballInFlight = false;
+            }, 140);
+          }
+        }
+
+        ballRaf = requestAnimationFrame(animateBall);
+      }
+
+      function stopGameLoops() {
+        if (spawnTimer) clearTimeout(spawnTimer);
         if (clockTimer) clearInterval(clockTimer);
-        moveTimer = null;
+        if (ringRaf) cancelAnimationFrame(ringRaf);
+        if (ballRaf) cancelAnimationFrame(ballRaf);
+        spawnTimer = null;
         clockTimer = null;
+        ringRaf = null;
+        ballRaf = null;
+        ballInFlight = false;
+        isAiming = false;
       }
 
       function enterGameMode() {
         inGameMode = true;
         roundRunning = false;
-        stopTimers();
+        stopGameLoops();
         companionStageEl.classList.add("game-active");
-        companionStageEl.style.setProperty("--gx", "64%");
-        companionStageEl.style.setProperty("--gy", "28px");
+        catchArena.classList.remove("hidden");
         gameHud.classList.remove("hidden");
         gameBanner.classList.remove("hidden");
-        gameBannerTitle.textContent = `${data.pokemonLabel} REFLEX TAP`;
-        gameBannerSub.textContent = "Tap the darting Pokémon as many times as you can in 12s!";
+        setBallPosition(BALL_HOME_X, BALL_HOME_Y, 1, 0);
+        aimLineSeg.setAttribute("x1", BALL_HOME_X);
+        aimLineSeg.setAttribute("y1", BALL_HOME_Y);
+        aimLineSeg.setAttribute("x2", BALL_HOME_X);
+        aimLineSeg.setAttribute("y2", BALL_HOME_Y);
+        gameBannerTitle.textContent = `${data.pokemonLabel} CATCH`;
+        gameBannerSub.textContent = "Pokémon pop up in different sizes & spots—flick or tap a Poké Ball to catch as many as you can!";
         gameStartBtn.textContent = "Start Round";
         gameBtn.classList.add("active");
       }
@@ -1576,39 +1850,96 @@
       function exitGameMode() {
         inGameMode = false;
         roundRunning = false;
-        stopTimers();
+        stopGameLoops();
         companionStageEl.classList.remove("game-active");
-        companionStageEl.style.removeProperty("--gx");
-        companionStageEl.style.removeProperty("--gy");
+        catchArena.classList.add("hidden");
         gameHud.classList.add("hidden");
         gameBanner.classList.add("hidden");
+        catchCallout.classList.add("hidden");
         gameBtn.classList.remove("active");
       }
 
       function startRound() {
-        score = 0;
-        timeLeft = 12;
+        caughtCount = 0;
+        timeLeft = 15;
         roundRunning = true;
-        gameScoreEl.textContent = "SCORE: 0";
-        gameTimeEl.textContent = "TIME: 12S";
+        ballInFlight = false;
+        gameScoreEl.textContent = "CAUGHT: 0";
+        gameTimeEl.textContent = "TIME: 15S";
         gameBanner.classList.add("hidden");
-        moveTargetRandomly();
+        setBallPosition(BALL_HOME_X, BALL_HOME_Y, 1, 0);
         playPokedexCry(data.cryPattern);
 
-        moveTimer = setInterval(moveTargetRandomly, 760);
+        spawnPopupPokemon();
+        startRingLoop();
+
         clockTimer = setInterval(() => {
           timeLeft -= 1;
           gameTimeEl.textContent = `TIME: ${Math.max(0, timeLeft)}S`;
           if (timeLeft <= 0) {
             roundRunning = false;
-            stopTimers();
-            gameBannerTitle.textContent = `FINAL SCORE: ${score}`;
-            gameBannerSub.textContent = score >= 8 ? "Wild reflexes! Partner impressed." : "Nice warm-up—want another round?";
+            if (spawnTimer) clearTimeout(spawnTimer);
+            if (clockTimer) clearInterval(clockTimer);
+            gameBannerTitle.textContent = `CAUGHT: ${caughtCount}`;
+            gameBannerSub.textContent = caughtCount >= 5
+              ? `Awesome throw! You caught ${caughtCount} ${data.pokemonLabel.toLowerCase()} in 15s.`
+              : `Round over! You caught ${caughtCount}—ready for another try?`;
             gameStartBtn.textContent = "Play Again";
             gameBanner.classList.remove("hidden");
           }
         }, 1000);
       }
+
+      function arenaCoords(clientX, clientY) {
+        const rect = catchArena.getBoundingClientRect();
+        const x = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(12, Math.min(90, ((clientY - rect.top) / rect.height) * 100));
+        return { x, y };
+      }
+
+      catchArena.addEventListener("pointerdown", (e) => {
+        if (!inGameMode || !roundRunning || ballInFlight) return;
+        isAiming = true;
+        const pt = arenaCoords(e.clientX, e.clientY);
+        aimStartX = pt.x;
+        aimStartY = pt.y;
+        aimLineSeg.setAttribute("x1", BALL_HOME_X);
+        aimLineSeg.setAttribute("y1", BALL_HOME_Y);
+        aimLineSeg.setAttribute("x2", pt.x);
+        aimLineSeg.setAttribute("y2", pt.y);
+      });
+
+      catchArena.addEventListener("pointermove", (e) => {
+        if (!isAiming || !inGameMode || !roundRunning || ballInFlight) return;
+        const pt = arenaCoords(e.clientX, e.clientY);
+        aimLineSeg.setAttribute("x2", pt.x);
+        aimLineSeg.setAttribute("y2", pt.y);
+      });
+
+      catchArena.addEventListener("pointerup", (e) => {
+        if (!isAiming || !inGameMode || !roundRunning || ballInFlight) return;
+        isAiming = false;
+        const pt = arenaCoords(e.clientX, e.clientY);
+        aimLineSeg.setAttribute("x2", BALL_HOME_X);
+        aimLineSeg.setAttribute("y2", BALL_HOME_Y);
+
+        // If user dragged/flicked upward, project trajectory; if quick tap, aim directly at tap spot
+        const dx = pt.x - aimStartX;
+        const dy = pt.y - aimStartY;
+        if (Math.hypot(dx, dy) > 8 && dy < -4) {
+          const destX = Math.max(12, Math.min(88, BALL_HOME_X + dx * 1.35));
+          const destY = Math.max(16, Math.min(72, pt.y));
+          launchBallToward(destX, destY);
+        } else {
+          launchBallToward(pt.x, pt.y);
+        }
+      });
+
+      catchArena.addEventListener("pointercancel", () => {
+        isAiming = false;
+        aimLineSeg.setAttribute("x2", BALL_HOME_X);
+        aimLineSeg.setAttribute("y2", BALL_HOME_Y);
+      });
 
       gameBtn.addEventListener("click", () => {
         if (inGameMode) {
@@ -1620,18 +1951,6 @@
 
       gameStartBtn.addEventListener("click", startRound);
       gameExitBtn.addEventListener("click", exitGameMode);
-
-      pokemonSpriteEl.addEventListener("click", () => {
-        if (!inGameMode || !roundRunning) return;
-        score += 1;
-        gameScoreEl.textContent = `SCORE: ${score}`;
-        playCatchSound();
-        pokemonSpriteEl.classList.remove("cry-bounce");
-        void pokemonSpriteEl.offsetWidth;
-        pokemonSpriteEl.classList.add("cry-bounce");
-        setTimeout(() => pokemonSpriteEl.classList.remove("cry-bounce"), 160);
-        moveTargetRandomly();
-      });
 
       // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
       const flipBtn = document.getElementById("flip-btn");
