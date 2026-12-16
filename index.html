@@ -478,11 +478,11 @@
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (TIGHT CENTER OVERLAP + CUSTOM SCALE)
+       COMPANION SPRITE STAGE (CUSTOM SCALES + SPACING)
        ============================================================ */
     .companion-stage {
       width: 100%;
-      min-height: 236px;
+      min-height: 286px;
       background:
         linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
@@ -490,7 +490,7 @@
       background-size: 16px 16px, 16px 16px, 100% 100%;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px 28px;
+      padding: 20px 20px 28px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -514,8 +514,8 @@
 
     .sprite-pair {
       position: relative;
-      width: 240px;
-      height: 210px;
+      width: 260px;
+      height: 274px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -545,32 +545,56 @@
       left: 50%;
     }
 
-    /* Small Pokémon (Marill, Charmander): 25% of trainer height, centered right in front */
+    /* Small Pokémon (Marill, Charmander): 0.40x (40%) of trainer height, centered right in front */
     .companion-stage.layout-small .pokemon-sprite {
-      height: calc(var(--trainer-h) * 0.25);
+      height: calc(var(--trainer-h) * 0.40);
       transform: translateX(-34%);
       z-index: 3;
     }
 
-    /* Big Pokémon (Rayquaza, Arcanine, Snorlax): 1.35x trainer height, centered right behind */
-    .companion-stage.layout-big .pokemon-sprite {
-      height: calc(var(--trainer-h) * 1.35);
+    /* Rayquaza: 1.75x of trainer height, behind trainer */
+    .companion-stage.layout-rayquaza .pokemon-sprite {
+      height: calc(var(--trainer-h) * 1.75);
       transform: translateX(-46%);
       bottom: 4px;
       z-index: 1;
       opacity: 0.94;
     }
 
-    /* Medium Pokémon (Butterfree): 1.0x trainer height, centered right behind */
+    /* Arcanine: 1.25x of trainer height, behind trainer */
+    .companion-stage.layout-arcanine .pokemon-sprite {
+      height: calc(var(--trainer-h) * 1.25);
+      transform: translateX(-45%);
+      bottom: 4px;
+      z-index: 1;
+      opacity: 0.94;
+    }
+
+    /* Snorlax: 1.35x of trainer height, slightly wider gap from trainer */
+    .companion-stage.layout-snorlax .trainer-sprite {
+      transform: translateX(-60%);
+    }
+    .companion-stage.layout-snorlax .pokemon-sprite {
+      height: calc(var(--trainer-h) * 1.35);
+      transform: translateX(-34%);
+      bottom: 4px;
+      z-index: 1;
+      opacity: 0.94;
+    }
+
+    /* Medium Pokémon (Butterfree): 1.0x trainer height, slightly wider gap from trainer */
+    .companion-stage.layout-medium .trainer-sprite {
+      transform: translateX(-61%);
+    }
     .companion-stage.layout-medium .pokemon-sprite {
       height: calc(var(--trainer-h) * 1.0);
-      transform: translateX(-45%);
+      transform: translateX(-33%);
       bottom: 2px;
       z-index: 1;
       opacity: 0.95;
     }
 
-    /* Amoonguss: 75% of trainer height, closely overlapping side-by-side */
+    /* Amoonguss: 0.75x of trainer height, closely overlapping side-by-side */
     .companion-stage.layout-side .trainer-sprite {
       transform: translateX(-66%);
     }
@@ -999,7 +1023,7 @@
         cert: "CERT #2026-003",
         dexNo: "003",
         holoStyle: "galaxy",
-        spriteLayout: "big",
+        spriteLayout: "rayquaza",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
@@ -1018,7 +1042,7 @@
         cert: "CERT #2026-004",
         dexNo: "004",
         holoStyle: "reverse",
-        spriteLayout: "big",
+        spriteLayout: "arcanine",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
@@ -1075,7 +1099,7 @@
         cert: "CERT #2026-007",
         dexNo: "007",
         holoStyle: "reverse",
-        spriteLayout: "big",
+        spriteLayout: "snorlax",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
@@ -1133,9 +1157,16 @@
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
-      // Apply layout class (small = 25% in front, medium = 1.0x behind, big = 1.35x behind, side = 75% closely overlapping)
+      // Apply layout class
       const companionStageEl = document.getElementById("companion-stage");
-      companionStageEl.classList.remove("layout-small", "layout-medium", "layout-big", "layout-side");
+      companionStageEl.classList.remove(
+        "layout-small",
+        "layout-medium",
+        "layout-rayquaza",
+        "layout-arcanine",
+        "layout-snorlax",
+        "layout-side"
+      );
       companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
 
       // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
