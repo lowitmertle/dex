@@ -25,6 +25,8 @@
       --foil-opacity: 0.25;
       --glare-opacity: 0;
       --trainer-h: 156px;
+      --stage-bg: linear-gradient(180deg, rgba(28, 36, 54, 0.85) 0%, rgba(12, 18, 32, 0.98) 100%);
+      --stage-glow: rgba(74, 222, 128, 0.32);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -471,6 +473,26 @@
       background: rgba(251, 191, 36, 0.24);
     }
 
+    .pill-btn.cry-btn {
+      background: rgba(244, 114, 182, 0.14);
+      border-color: rgba(244, 114, 182, 0.42);
+      color: #f9a8d4;
+    }
+
+    .pill-btn.cry-btn:hover {
+      background: rgba(244, 114, 182, 0.24);
+    }
+
+    .pill-btn.game-btn {
+      background: rgba(168, 85, 247, 0.15);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #d8b4fe;
+    }
+
+    .pill-btn.game-btn:hover {
+      background: rgba(168, 85, 247, 0.25);
+    }
+
     .pill-btn.active {
       background: rgba(74, 222, 128, 0.15);
       border-color: rgba(74, 222, 128, 0.4);
@@ -478,25 +500,40 @@
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (CUSTOM SCALES + SPACING)
+       COMPANION SPRITE STAGE (CUSTOM SCALES, BACKGROUNDS & MINI-GAME)
        ============================================================ */
+    .companion-card {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
     .companion-stage {
       width: 100%;
       min-height: 286px;
-      background:
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(28, 36, 54, 0.85) 0%, rgba(12, 18, 32, 0.98) 100%);
-      background-size: 16px 16px, 16px 16px, 100% 100%;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 20px 28px;
+      background: var(--stage-bg);
+      padding: 20px 20px 30px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 30px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+
+    .companion-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .companion-stage::after {
@@ -507,7 +544,7 @@
       bottom: 22px;
       height: 14px;
       border-radius: 999px;
-      background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.32) 0%, rgba(56, 189, 248, 0.12) 55%, transparent 75%);
+      background: radial-gradient(ellipse at center, var(--stage-glow) 0%, transparent 75%);
       pointer-events: none;
       z-index: 0;
     }
@@ -528,6 +565,11 @@
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      transition: transform 0.16s ease;
+    }
+
+    .sprite-img.cry-bounce {
+      transform: translateY(-8px) scale(1.06);
     }
 
     .trainer-sprite {
@@ -604,6 +646,82 @@
       z-index: 2;
     }
 
+    /* Mini-Game Overlay Mode */
+    .companion-stage.game-active .sprite-pair {
+      width: 100%;
+      height: 256px;
+    }
+
+    .companion-stage.game-active .trainer-sprite {
+      left: 24px;
+      transform: none;
+      height: calc(var(--trainer-h) * 0.85);
+    }
+
+    .companion-stage.game-active .pokemon-sprite {
+      left: var(--gx, 62%);
+      bottom: var(--gy, 24px);
+      transform: translate(-50%, 0);
+      cursor: pointer;
+      z-index: 4;
+      transition: left 0.22s ease-out, bottom 0.22s ease-out, transform 0.14s ease;
+    }
+
+    .game-hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .game-pill {
+      background: rgba(11, 14, 23, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .game-banner {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 12, 20, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      z-index: 6;
+    }
+
+    .game-banner strong {
+      font-size: 15px;
+      letter-spacing: 0.03em;
+    }
+
+    .game-banner span {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .game-banner-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     .pokemon-fallback {
       position: absolute;
       bottom: 8px;
@@ -636,6 +754,28 @@
       text-transform: uppercase;
       color: var(--muted);
       z-index: 4;
+    }
+
+    /* Dedicated Sprite Field Note Strip */
+    .sprite-field-box {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(12, 16, 26, 0.65);
+    }
+
+    .sprite-field-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .sprite-field-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
     }
 
     /* Info Panels */
@@ -927,18 +1067,42 @@
     <div class="controls-row">
       <span class="hint" id="tilt-hint">Drag to tilt</span>
       <button class="pill-btn flip-btn hidden" id="flip-btn" type="button">Flip to Trainer Photo</button>
+      <button class="pill-btn cry-btn" id="cry-btn" type="button">🔊 Pokédex Cry</button>
+      <button class="pill-btn game-btn" id="game-btn" type="button">🎮 Tap Game</button>
       <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
     </div>
 
-    <div class="companion-stage layout-side" id="companion-stage">
-      <div class="sprite-pair">
-        <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
-        <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
-        <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
-          <span id="pokemon-fallback-name">POKÉMON</span>
+    <div class="companion-card">
+      <div class="companion-stage layout-side" id="companion-stage">
+        <div class="game-hud hidden" id="game-hud">
+          <span class="game-pill" id="game-score">SCORE: 0</span>
+          <span class="game-pill" id="game-time">TIME: 12S</span>
         </div>
+
+        <div class="sprite-pair">
+          <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
+          <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
+          <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
+            <span id="pokemon-fallback-name">POKÉMON</span>
+          </div>
+        </div>
+
+        <div class="game-banner hidden" id="game-banner">
+          <strong id="game-banner-title">PARTNER REFLEX TAP</strong>
+          <span id="game-banner-sub">Tap the darting Pokémon before the timer runs out!</span>
+          <div class="game-banner-actions">
+            <button class="pill-btn active" id="game-start-btn" type="button">Start Round</button>
+            <button class="pill-btn" id="game-exit-btn" type="button">Exit Game</button>
+          </div>
+        </div>
+
+        <span class="sprite-status" id="sprite-status">LOCAL BW2 GIF</span>
       </div>
-      <span class="sprite-status" id="sprite-status">LOCAL BW2 GIF</span>
+
+      <div class="sprite-field-box">
+        <div class="sprite-field-label" id="sprite-field-label">Sprite Field • Partner Formation</div>
+        <p class="sprite-field-text" id="sprite-field-text"></p>
+      </div>
     </div>
 
     <div class="panel">
@@ -986,6 +1150,10 @@
         dexNo: "001",
         holoStyle: "reverse",
         spriteLayout: "side",
+        cryPattern: "wobble",
+        stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.16), transparent 55%), linear-gradient(180deg, rgba(20, 42, 34, 0.9) 0%, rgba(11, 22, 19, 0.98) 100%)",
+        stageGlow: "rgba(74, 222, 128, 0.36)",
+        spriteField: "0.75× scale standing right beside Archie—close enough to trade theatrical spore-sways without losing sight of the decoy.",
         recipient: "Archie",
         title: "ARCHIE'S AMOONGUSS",
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
@@ -1005,6 +1173,10 @@
         dexNo: "002",
         holoStyle: "reverse",
         spriteLayout: "small",
+        cryPattern: "chirp",
+        stageBg: "radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.22), transparent 58%), linear-gradient(180deg, rgba(16, 40, 62, 0.92) 0%, rgba(9, 20, 34, 0.98) 100%)",
+        stageGlow: "rgba(56, 189, 248, 0.38)",
+        spriteField: "0.40× compact forward stance right in front of Luna—quick on its tail-rudder whenever a fresh stream or trend shifts.",
         recipient: "Luna",
         title: "LUNA'S MARILL",
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
@@ -1024,6 +1196,10 @@
         dexNo: "003",
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
+        cryPattern: "sky",
+        stageBg: "radial-gradient(circle at 55% 15%, rgba(52, 211, 153, 0.2), transparent 52%), radial-gradient(circle at 25% 30%, rgba(99, 102, 241, 0.18), transparent 55%), linear-gradient(180deg, rgba(16, 29, 52, 0.94) 0%, rgba(8, 12, 24, 0.99) 100%)",
+        stageGlow: "rgba(52, 211, 153, 0.36)",
+        spriteField: "1.75× towering background presence behind Adrian—looming quietly from the upper air until a sudden drop.",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
@@ -1043,6 +1219,10 @@
         dexNo: "004",
         holoStyle: "reverse",
         spriteLayout: "arcanine",
+        cryPattern: "roar",
+        stageBg: "radial-gradient(circle at 60% 25%, rgba(251, 146, 60, 0.2), transparent 56%), linear-gradient(180deg, rgba(46, 27, 20, 0.92) 0%, rgba(18, 13, 18, 0.98) 100%)",
+        stageGlow: "rgba(251, 146, 60, 0.38)",
+        spriteField: "1.25× sturdy guardian backdrop behind Sir Ryan—steady pack anchor ready to laugh off any pestering.",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
@@ -1062,6 +1242,10 @@
         dexNo: "005",
         holoStyle: "reverse",
         spriteLayout: "medium",
+        cryPattern: "flutter",
+        stageBg: "radial-gradient(circle at 60% 22%, rgba(192, 132, 252, 0.2), transparent 56%), linear-gradient(180deg, rgba(36, 24, 54, 0.92) 0%, rgba(15, 13, 28, 0.98) 100%)",
+        stageGlow: "rgba(192, 132, 252, 0.36)",
+        spriteField: "1.0× equal-height wing-span just behind Ed with a slight gap—giving room to beat wings and scatter diva sparkle.",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
@@ -1081,6 +1265,10 @@
         dexNo: "006",
         holoStyle: "reverse",
         spriteLayout: "small",
+        cryPattern: "spark",
+        stageBg: "radial-gradient(circle at 55% 25%, rgba(251, 113, 133, 0.2), transparent 56%), linear-gradient(180deg, rgba(50, 22, 28, 0.92) 0%, rgba(19, 11, 18, 0.98) 100%)",
+        stageGlow: "rgba(251, 113, 133, 0.38)",
+        spriteField: "0.40× lively forward stance right in front of Bianca—tail flame warm and ready to match the room's energy.",
         recipient: "Bianca",
         title: "BIANCA'S CHARMANDER",
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
@@ -1100,6 +1288,10 @@
         dexNo: "007",
         holoStyle: "reverse",
         spriteLayout: "snorlax",
+        cryPattern: "snore",
+        stageBg: "radial-gradient(circle at 60% 25%, rgba(125, 211, 252, 0.18), transparent 56%), linear-gradient(180deg, rgba(22, 34, 52, 0.92) 0%, rgba(11, 16, 26, 0.98) 100%)",
+        stageGlow: "rgba(125, 211, 252, 0.35)",
+        spriteField: "1.35× heavy backdrop behind Erin with a slightly wider gap—plenty of room for sudden snack bursts and nap resets.",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
@@ -1145,6 +1337,13 @@
       document.getElementById("detail-view").classList.remove("hidden");
       const root = document.documentElement;
 
+      if (data.stageBg) {
+        root.style.setProperty("--stage-bg", data.stageBg);
+      }
+      if (data.stageGlow) {
+        root.style.setProperty("--stage-glow", data.stageGlow);
+      }
+
       document.title = `${data.title} | Team Stefan Pokédex`;
       document.getElementById("cert-id").textContent = data.cert;
       document.getElementById("card-img").src = data.img;
@@ -1154,6 +1353,7 @@
       document.getElementById("habitat-label").textContent = data.habitat;
       document.getElementById("dex-number").textContent = `Pokédex Entry No. ${data.dexNo}`;
       document.getElementById("field-text").textContent = data.field;
+      document.getElementById("sprite-field-text").textContent = data.spriteField || data.brief;
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
@@ -1231,6 +1431,207 @@
       if (data.holoStyle === "galaxy") {
         document.getElementById("card-front").classList.add("holo-galaxy");
       }
+
+      // ============================================================
+      // WEB AUDIO POKÉDEX CRY & SOUND EFFECTS
+      // ============================================================
+      let audioCtx = null;
+      function getAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playTone(ctx, { type = "square", startFreq, endFreq, startTime, duration, gain = 0.08 }) {
+        const osc = ctx.createOscillator();
+        const amp = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(startFreq, startTime);
+        if (endFreq && endFreq !== startFreq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), startTime + duration);
+        }
+        amp.gain.setValueAtTime(0.0001, startTime);
+        amp.gain.linearRampToValueAtTime(gain, startTime + 0.015);
+        amp.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(amp);
+        amp.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      function playCatchSound() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        playTone(ctx, { type: "triangle", startFreq: 520, endFreq: 880, startTime: now, duration: 0.09, gain: 0.09 });
+        playTone(ctx, { type: "sine", startFreq: 1046, endFreq: 1318, startTime: now + 0.07, duration: 0.12, gain: 0.08 });
+      }
+
+      function playPokedexCry(pattern) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Short Pokédex scan chirp first
+        playTone(ctx, { type: "sine", startFreq: 1200, endFreq: 1550, startTime: now, duration: 0.06, gain: 0.05 });
+
+        const t0 = now + 0.08;
+        switch (pattern) {
+          case "chirp":
+            playTone(ctx, { type: "square", startFreq: 540, endFreq: 860, startTime: t0, duration: 0.12, gain: 0.06 });
+            playTone(ctx, { type: "triangle", startFreq: 780, endFreq: 980, startTime: t0 + 0.13, duration: 0.14, gain: 0.06 });
+            break;
+          case "sky":
+            playTone(ctx, { type: "sawtooth", startFreq: 920, endFreq: 210, startTime: t0, duration: 0.36, gain: 0.06 });
+            playTone(ctx, { type: "triangle", startFreq: 310, endFreq: 640, startTime: t0 + 0.22, duration: 0.26, gain: 0.06 });
+            break;
+          case "roar":
+            playTone(ctx, { type: "sawtooth", startFreq: 240, endFreq: 130, startTime: t0, duration: 0.28, gain: 0.075 });
+            playTone(ctx, { type: "square", startFreq: 190, endFreq: 290, startTime: t0 + 0.18, duration: 0.2, gain: 0.06 });
+            break;
+          case "flutter":
+            playTone(ctx, { type: "triangle", startFreq: 620, endFreq: 940, startTime: t0, duration: 0.11, gain: 0.06 });
+            playTone(ctx, { type: "triangle", startFreq: 740, endFreq: 1120, startTime: t0 + 0.12, duration: 0.14, gain: 0.06 });
+            break;
+          case "spark":
+            playTone(ctx, { type: "square", startFreq: 420, endFreq: 760, startTime: t0, duration: 0.1, gain: 0.065 });
+            playTone(ctx, { type: "square", startFreq: 620, endFreq: 920, startTime: t0 + 0.11, duration: 0.15, gain: 0.065 });
+            break;
+          case "snore":
+            playTone(ctx, { type: "sawtooth", startFreq: 155, endFreq: 95, startTime: t0, duration: 0.34, gain: 0.075 });
+            playTone(ctx, { type: "sine", startFreq: 120, endFreq: 165, startTime: t0 + 0.24, duration: 0.22, gain: 0.06 });
+            break;
+          case "wobble":
+          default:
+            playTone(ctx, { type: "square", startFreq: 320, endFreq: 480, startTime: t0, duration: 0.14, gain: 0.065 });
+            playTone(ctx, { type: "square", startFreq: 480, endFreq: 270, startTime: t0 + 0.15, duration: 0.2, gain: 0.065 });
+            break;
+        }
+      }
+
+      const cryBtn = document.getElementById("cry-btn");
+      cryBtn.addEventListener("click", () => {
+        playPokedexCry(data.cryPattern);
+        pokemonSpriteEl.classList.remove("cry-bounce");
+        void pokemonSpriteEl.offsetWidth;
+        pokemonSpriteEl.classList.add("cry-bounce");
+        setTimeout(() => pokemonSpriteEl.classList.remove("cry-bounce"), 260);
+      });
+
+      // ============================================================
+      // MINI-GAME: PARTNER REFLEX TAP INSIDE COMPANION STAGE
+      // ============================================================
+      const gameBtn = document.getElementById("game-btn");
+      const gameHud = document.getElementById("game-hud");
+      const gameScoreEl = document.getElementById("game-score");
+      const gameTimeEl = document.getElementById("game-time");
+      const gameBanner = document.getElementById("game-banner");
+      const gameBannerTitle = document.getElementById("game-banner-title");
+      const gameBannerSub = document.getElementById("game-banner-sub");
+      const gameStartBtn = document.getElementById("game-start-btn");
+      const gameExitBtn = document.getElementById("game-exit-btn");
+
+      let inGameMode = false;
+      let roundRunning = false;
+      let score = 0;
+      let timeLeft = 12;
+      let moveTimer = null;
+      let clockTimer = null;
+
+      function moveTargetRandomly() {
+        const randX = Math.floor(42 + Math.random() * 44); // 42% to 86%
+        const randY = Math.floor(14 + Math.random() * 95); // 14px to 109px
+        companionStageEl.style.setProperty("--gx", `${randX}%`);
+        companionStageEl.style.setProperty("--gy", `${randY}px`);
+      }
+
+      function stopTimers() {
+        if (moveTimer) clearInterval(moveTimer);
+        if (clockTimer) clearInterval(clockTimer);
+        moveTimer = null;
+        clockTimer = null;
+      }
+
+      function enterGameMode() {
+        inGameMode = true;
+        roundRunning = false;
+        stopTimers();
+        companionStageEl.classList.add("game-active");
+        companionStageEl.style.setProperty("--gx", "64%");
+        companionStageEl.style.setProperty("--gy", "28px");
+        gameHud.classList.remove("hidden");
+        gameBanner.classList.remove("hidden");
+        gameBannerTitle.textContent = `${data.pokemonLabel} REFLEX TAP`;
+        gameBannerSub.textContent = "Tap the darting Pokémon as many times as you can in 12s!";
+        gameStartBtn.textContent = "Start Round";
+        gameBtn.classList.add("active");
+      }
+
+      function exitGameMode() {
+        inGameMode = false;
+        roundRunning = false;
+        stopTimers();
+        companionStageEl.classList.remove("game-active");
+        companionStageEl.style.removeProperty("--gx");
+        companionStageEl.style.removeProperty("--gy");
+        gameHud.classList.add("hidden");
+        gameBanner.classList.add("hidden");
+        gameBtn.classList.remove("active");
+      }
+
+      function startRound() {
+        score = 0;
+        timeLeft = 12;
+        roundRunning = true;
+        gameScoreEl.textContent = "SCORE: 0";
+        gameTimeEl.textContent = "TIME: 12S";
+        gameBanner.classList.add("hidden");
+        moveTargetRandomly();
+        playPokedexCry(data.cryPattern);
+
+        moveTimer = setInterval(moveTargetRandomly, 760);
+        clockTimer = setInterval(() => {
+          timeLeft -= 1;
+          gameTimeEl.textContent = `TIME: ${Math.max(0, timeLeft)}S`;
+          if (timeLeft <= 0) {
+            roundRunning = false;
+            stopTimers();
+            gameBannerTitle.textContent = `FINAL SCORE: ${score}`;
+            gameBannerSub.textContent = score >= 8 ? "Wild reflexes! Partner impressed." : "Nice warm-up—want another round?";
+            gameStartBtn.textContent = "Play Again";
+            gameBanner.classList.remove("hidden");
+          }
+        }, 1000);
+      }
+
+      gameBtn.addEventListener("click", () => {
+        if (inGameMode) {
+          exitGameMode();
+        } else {
+          enterGameMode();
+        }
+      });
+
+      gameStartBtn.addEventListener("click", startRound);
+      gameExitBtn.addEventListener("click", exitGameMode);
+
+      pokemonSpriteEl.addEventListener("click", () => {
+        if (!inGameMode || !roundRunning) return;
+        score += 1;
+        gameScoreEl.textContent = `SCORE: ${score}`;
+        playCatchSound();
+        pokemonSpriteEl.classList.remove("cry-bounce");
+        void pokemonSpriteEl.offsetWidth;
+        pokemonSpriteEl.classList.add("cry-bounce");
+        setTimeout(() => pokemonSpriteEl.classList.remove("cry-bounce"), 160);
+        moveTargetRandomly();
+      });
 
       // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
       const flipBtn = document.getElementById("flip-btn");
