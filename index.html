@@ -37,6 +37,7 @@
       --foil-opacity: 0.25;
       --glare-opacity: 0;
       --trainer-h: 156px;
+      --sprite-scale: 1;
       --stage-tint: rgba(74, 222, 128, 0.16);
       --pad-top: #9ec4a3;
       --pad-edge: #5d8765;
@@ -682,17 +683,16 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
-    /* Inspect / Fullscreen Card Overlay */
+    /* Inspect / Fullscreen Card Overlay (50% Black Offset + Always Fit-to-Screen) */
     .inspect-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(10, 15, 24, 0.86);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .inspect-backdrop.open {
@@ -701,14 +701,14 @@
 
     .inspect-close-btn {
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       z-index: 95;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 2px solid #f8fafc;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(0, 0, 0, 0.65);
       color: #f8fafc;
       font-size: 20px;
       line-height: 1;
@@ -724,19 +724,26 @@
     }
 
     .stage.is-inspecting {
-      width: min(440px, 90vw);
-      max-height: 86vh;
+      width: auto;
+      height: min(84dvh, calc(90vw * 377 / 270));
+      max-width: 90vw;
+      max-height: 84dvh;
+      aspect-ratio: 270 / 377;
       z-index: 92;
     }
 
     body.native-fullscreen .stage:fullscreen {
-      width: min(460px, 90vw);
-      max-height: 88vh;
+      width: auto;
+      height: min(86dvh, calc(90vw * 377 / 270));
+      max-width: 90vw;
+      max-height: 86dvh;
+      aspect-ratio: 270 / 377;
       margin: auto;
       display: flex;
       align-items: center;
       justify-content: center;
       background: transparent;
+      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5);
     }
 
     /* ============================================================
@@ -804,7 +811,10 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      transform: scale(var(--sprite-scale));
+      transform-origin: bottom center;
       z-index: 1;
+      cursor: pointer;
     }
 
     .sprite-img {
@@ -1335,7 +1345,7 @@
 
     <div class="companion-card lcd-frame">
       <div class="companion-stage layout-side" id="companion-stage">
-        <div class="sprite-pair" id="sprite-pair">
+        <div class="sprite-pair" id="sprite-pair" title="Tap to replay trainer throw animation">
           <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
           <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
           <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
@@ -1343,7 +1353,7 @@
           </div>
         </div>
 
-        <!-- Gen 3 Pokédex Cry Synth Visualizer (swaps in when cry plays) -->
+        <!-- Gen 3 Reflective LCD Cry Synth Visualizer (swaps in when cry plays) -->
         <div class="cry-screen hidden" id="cry-screen">
           <div class="cry-screen-top">
             <span id="cry-species-tag">CRY MONITOR</span>
@@ -1385,7 +1395,7 @@
     </button>
   </div>
 
-  <!-- Fullscreen / Enlarged Card Inspect Overlay -->
+  <!-- Fullscreen / Fit-to-Screen Card Inspect Overlay -->
   <div class="inspect-backdrop" id="inspect-backdrop">
     <button class="inspect-close-btn" id="close-inspect" type="button" aria-label="Exit Inspect">&times;</button>
   </div>
@@ -1402,12 +1412,19 @@
   </div>
 
   <script>
+    const IMAGES_DIR = "images/";
+    const POKEMON_SPRITES_DIR = "pokemon sprites/";
+    const TRAINER_SETS_DIR = "trainer sets/";
+    const MP3_DIR = "mp3s/";
     const GEN5_ANI = "https://play.pokemonshowdown.com/sprites/gen5ani/";
     const GEN5_STATIC = "https://play.pokemonshowdown.com/sprites/gen5/";
-    const MP3_DIR = "mp3s/";
+
+    function assetUrl(folder, filename) {
+      return `${encodeURI(folder)}${encodeURIComponent(filename)}`;
+    }
 
     function mp3Url(filename) {
-      return `${MP3_DIR}${encodeURIComponent(filename)}`;
+      return assetUrl(MP3_DIR, filename);
     }
 
     const CARDS = {
@@ -1416,6 +1433,7 @@
         dexNo: "001",
         holoStyle: "reverse",
         spriteLayout: "side",
+        spriteScale: 1.18,
         normalMp3: "Amoongus.mp3",
         rareMp3: "Amoonguss Rare.mp3",
         stageTint: "rgba(74, 222, 128, 0.22)",
@@ -1427,7 +1445,8 @@
         grade: "CERTIFIED<br>MENACE",
         gradeSingle: "CERTIFIED MENACE",
         img: "images/01.png",
-        trainerImg: "images/ARCHIE-TRAINER.PNG",
+        backFile: "01 Back.png",
+        trainerPrefix: "ARCHIE-TRAINER",
         pokemonSlug: "amoonguss",
         pokemonLabel: "AMOONGUSS",
         brief: "Amoonguss, the Mushroom Pokémon. Camouflaged to strangers, theatrical and expressive among trusted company.",
@@ -1440,6 +1459,7 @@
         dexNo: "002",
         holoStyle: "reverse",
         spriteLayout: "small",
+        spriteScale: 1.32,
         normalMp3: "Marill.mp3",
         rareMp3: "Marill Rare.mp3",
         stageTint: "rgba(56, 189, 248, 0.2)",
@@ -1451,7 +1471,8 @@
         grade: "UP-TO-DATE",
         gradeSingle: "UP-TO-DATE",
         img: "images/02.png",
-        trainerImg: "images/LUNA-TRAINER.PNG",
+        backFile: "02 Back.jpeg",
+        trainerPrefix: "LUNA-TRAINER",
         pokemonSlug: "marill",
         pokemonLabel: "MARILL",
         brief: "Marill, the Aqua Mouse Pokémon. Reads subtle shifts in fast currents while staying completely steady on course.",
@@ -1464,6 +1485,7 @@
         dexNo: "003",
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
+        spriteScale: 1.0,
         normalMp3: "Rayquaza.mp3",
         rareMp3: "Rayquaza Rare.mp3",
         stageTint: "rgba(52, 211, 153, 0.22)",
@@ -1475,7 +1497,8 @@
         grade: "SILENTLY<br>JUDGING",
         gradeSingle: "SILENTLY JUDGING",
         img: "images/03.png",
-        trainerImg: "images/ADRIAN-TRAINER.PNG",
+        backFile: "03 Back.jpeg",
+        trainerPrefix: "ADRIAN-TRAINER",
         pokemonSlug: "rayquaza",
         pokemonLabel: "RAYQUAZA",
         brief: "Rayquaza, the Sky High Pokémon. Silent in the upper stratosphere until a rare, unforgettable descent.",
@@ -1488,6 +1511,7 @@
         dexNo: "004",
         holoStyle: "reverse",
         spriteLayout: "arcanine",
+        spriteScale: 1.08,
         normalMp3: "Arcanine.mp3",
         rareMp3: "Arcanine Rare.mp3",
         stageTint: "rgba(251, 191, 36, 0.2)",
@@ -1499,7 +1523,8 @@
         grade: "LEGENDARY<br>PACK LEADER",
         gradeSingle: "LEGENDARY PACK LEADER",
         img: "images/04.png",
-        trainerImg: "images/RYAN-TRAINER.PNG",
+        backFile: "04 Back.jpeg",
+        trainerPrefix: "RYAN-TRAINER",
         pokemonSlug: "arcanine",
         pokemonLabel: "ARCANINE",
         brief: "Arcanine, the Legendary Pokémon. Leads the pack across unfamiliar terrain with unshakable patience.",
@@ -1512,6 +1537,7 @@
         dexNo: "005",
         holoStyle: "reverse",
         spriteLayout: "medium",
+        spriteScale: 1.24,
         normalMp3: "Butterfree.mp3",
         rareMp3: "Butterfree Rare.mp3",
         stageTint: "rgba(192, 132, 252, 0.16)",
@@ -1523,7 +1549,8 @@
         grade: "UNFILTERED<br>DIVA",
         gradeSingle: "UNFILTERED DIVA",
         img: "images/05.png",
-        trainerImg: "images/ED-TRAINER.PNG",
+        backFile: "05 Back.jpeg",
+        trainerPrefix: "ED-TRAINER",
         pokemonSlug: "butterfree",
         pokemonLabel: "BUTTERFREE",
         brief: "Butterfree, the Butterfly Pokémon. Bold in flight, scattering clouds of stinging powders along its path.",
@@ -1536,6 +1563,7 @@
         dexNo: "006",
         holoStyle: "reverse",
         spriteLayout: "small",
+        spriteScale: 1.32,
         normalMp3: "Charmander.mp3",
         rareMp3: "Charmander Rare.mp3",
         stageTint: "rgba(251, 113, 133, 0.16)",
@@ -1547,7 +1575,8 @@
         grade: "SOCIAL<br>SPARK",
         gradeSingle: "SOCIAL SPARK",
         img: "images/06.png",
-        trainerImg: "images/BIANCA-TRAINER.PNG",
+        backFile: "06 Back.jpeg",
+        trainerPrefix: "BIANCA-TRAINER",
         pokemonSlug: "charmander",
         pokemonLabel: "CHARMANDER",
         brief: "Charmander, the Lizard Pokémon. Its tail flame flares brightly in lively company and warms the clearing.",
@@ -1560,6 +1589,7 @@
         dexNo: "007",
         holoStyle: "reverse",
         spriteLayout: "snorlax",
+        spriteScale: 1.12,
         normalMp3: "Snorlax.mp3",
         rareMp3: "Snorlax Rare.mp3",
         stageTint: "rgba(110, 231, 183, 0.2)",
@@ -1571,7 +1601,8 @@
         grade: "CHAOTIC<br>SLEEPWALKER",
         gradeSingle: "CHAOTIC SLEEPWALKER",
         img: "images/07.png",
-        trainerImg: "images/ERIN-TRAINER.PNG",
+        backFile: "07 Back.jpeg",
+        trainerPrefix: "ERIN-TRAINER",
         pokemonSlug: "snorlax",
         pokemonLabel: "SNORLAX",
         brief: "Snorlax, the Sleeping Pokémon. Alternates between unbothered rest and brisk bursts of snack-seeking energy.",
@@ -1613,6 +1644,7 @@
       if (data.stageTint) root.style.setProperty("--stage-tint", data.stageTint);
       if (data.padTop) root.style.setProperty("--pad-top", data.padTop);
       if (data.padEdge) root.style.setProperty("--pad-edge", data.padEdge);
+      if (data.spriteScale) root.style.setProperty("--sprite-scale", String(data.spriteScale));
 
       document.title = `${data.title} | Team Stefan Pokédex`;
       document.getElementById("cert-id").textContent = data.cert;
@@ -1639,42 +1671,84 @@
       );
       companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
 
-      // Static Trainer + Pokémon Sprite with reliable fallbacks
+      // ============================================================
+      // 5-FRAME TRAINER SPRITE FRAME TIMER ("trainer sets/")
+      // ============================================================
       const trainerSpriteEl = document.getElementById("trainer-sprite");
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
       const pokemonFallbackEl = document.getElementById("pokemon-fallback");
       const pokemonFallbackNameEl = document.getElementById("pokemon-fallback-name");
+      const spritePairEl = document.getElementById("sprite-pair");
 
-      const baseTrainerPath = data.trainerImg.replace(/\.(png|jpg|jpeg)$/i, "");
-      const trainerCandidates = [
-        data.trainerImg,
-        `${baseTrainerPath}.png`,
-        `${baseTrainerPath}.jpg`,
-        `${baseTrainerPath}.jpeg`
-      ];
-
-      function loadTrainerSprite(idx) {
-        if (idx >= trainerCandidates.length) {
-          trainerSpriteEl.classList.add("hidden");
-          return;
-        }
-        trainerSpriteEl.classList.remove("hidden");
-        trainerSpriteEl.onerror = () => loadTrainerSprite(idx + 1);
-        trainerSpriteEl.src = trainerCandidates[idx];
-      }
-
-      loadTrainerSprite(0);
       trainerSpriteEl.alt = `${data.recipient} Trainer Sprite`;
 
+      const trainerFrames = [1, 2, 3, 4, 5].map((num) => {
+        const frameNum = String(num).padStart(2, "0");
+        return assetUrl(TRAINER_SETS_DIR, `${data.trainerPrefix} ${frameNum}.png`);
+      });
+
+      // Preload all 5 trainer frames so transitions are instant with zero flicker
+      const loadedTrainerFrames = new Array(trainerFrames.length).fill(null);
+      let trainerFrameIdx = 0;
+      let trainerAnimTimer = null;
+
+      // Frame timing sequence (ms per frame: idle -> wind-up -> throw -> release -> follow-through)
+      const FRAME_DURATIONS = [520, 260, 220, 260, 620];
+
+      function renderTrainerFrame(idx) {
+        const url = loadedTrainerFrames[idx] || trainerFrames[idx];
+        trainerSpriteEl.src = url;
+      }
+
+      function scheduleNextTrainerFrame() {
+        if (trainerAnimTimer) clearTimeout(trainerAnimTimer);
+        const delay = FRAME_DURATIONS[trainerFrameIdx % FRAME_DURATIONS.length] || 320;
+        trainerAnimTimer = setTimeout(() => {
+          trainerFrameIdx = (trainerFrameIdx + 1) % trainerFrames.length;
+          renderTrainerFrame(trainerFrameIdx);
+          scheduleNextTrainerFrame();
+        }, delay);
+      }
+
+      trainerFrames.forEach((url, idx) => {
+        const preloader = new Image();
+        preloader.onload = () => {
+          loadedTrainerFrames[idx] = url;
+          if (idx === 0) {
+            trainerSpriteEl.classList.remove("hidden");
+            renderTrainerFrame(0);
+          }
+        };
+        preloader.onerror = () => {
+          if (idx === 0 && !loadedTrainerFrames.some(Boolean)) {
+            trainerSpriteEl.classList.add("hidden");
+          }
+        };
+        preloader.src = url;
+      });
+
+      renderTrainerFrame(0);
+      scheduleNextTrainerFrame();
+
+      // Restart throw sequence from Frame 01 when tapping the sprite stage
+      spritePairEl.addEventListener("click", () => {
+        trainerFrameIdx = 0;
+        renderTrainerFrame(0);
+        scheduleNextTrainerFrame();
+      });
+
+      // ============================================================
+      // POKÉMON SPRITE LOADER ("pokemon sprites/" + Showdown fallback)
+      // ============================================================
       const slug = data.pokemonSlug;
       pokemonFallbackNameEl.textContent = data.pokemonLabel || slug.toUpperCase();
 
       const pokemonCandidates = [
-        `images/${slug}.gif`,
-        `images/${slug.toUpperCase()}.GIF`,
+        assetUrl(POKEMON_SPRITES_DIR, `${slug}.gif`),
+        assetUrl(POKEMON_SPRITES_DIR, `${slug}.png`),
         `${GEN5_ANI}${slug}.gif`,
         `${GEN5_STATIC}${slug}.png`,
-        `images/${slug}.png`
+        assetUrl(IMAGES_DIR, `${slug}.gif`)
       ];
 
       function loadPokemonSprite(idx) {
@@ -1699,7 +1773,6 @@
       // ============================================================
       // REAL MP3 CRY PLAYBACK (EVERY 5TH PLAY = RARE) + OSCILLOSCOPE
       // ============================================================
-      const spritePairEl = document.getElementById("sprite-pair");
       const cryScreenEl = document.getElementById("cry-screen");
       const cryCanvas = document.getElementById("cry-canvas");
       const cryCtx = cryCanvas ? cryCanvas.getContext("2d") : null;
@@ -1723,6 +1796,8 @@
       let cryRaf = null;
       let crySafetyTimer = null;
       let currentPlayToken = 0;
+      let activePlayIsRare = false;
+      let activePlayHasSkippedIntro = false;
 
       function ensureAnalyser() {
         if (analyserNode) return;
@@ -1742,6 +1817,23 @@
           }
         } catch (_) {
           analyserNode = null;
+        }
+      }
+
+      function skipFirstSecondIfRegular(playToken) {
+        if (playToken !== currentPlayToken) return;
+        if (activePlayIsRare || activePlayHasSkippedIntro) return;
+
+        const targetOffset = 1.0;
+        if (Number.isFinite(cryAudio.duration) && cryAudio.duration > 0) {
+          if (cryAudio.duration > targetOffset + 0.1) {
+            try {
+              cryAudio.currentTime = targetOffset;
+              activePlayHasSkippedIntro = true;
+            } catch (_) {}
+          } else {
+            activePlayHasSkippedIntro = true;
+          }
         }
       }
 
@@ -1831,11 +1923,11 @@
           if (!hasSignal) {
             const totalMs =
               Number.isFinite(cryAudio.duration) && cryAudio.duration > 0
-                ? cryAudio.duration * 1000
+                ? Math.max(400, (cryAudio.duration - (isRare ? 0 : 1)) * 1000)
                 : isRare
                   ? 5000
                   : 1800;
-            const envelope = Math.sin(Math.min(1, elapsed / Math.max(400, totalMs)) * Math.PI);
+            const envelope = Math.sin(Math.min(1, elapsed / totalMs) * Math.PI);
             for (let x = 0; x <= w; x += 4) {
               const normX = x / w;
               const wave =
@@ -1863,6 +1955,14 @@
         }, 60000);
       }
 
+      cryAudio.addEventListener("loadedmetadata", () => {
+        skipFirstSecondIfRegular(currentPlayToken);
+      });
+
+      cryAudio.addEventListener("canplay", () => {
+        skipFirstSecondIfRegular(currentPlayToken);
+      });
+
       cryAudio.addEventListener("ended", () => {
         stopCryVisualizer();
       });
@@ -1884,6 +1984,9 @@
         } catch (_) {}
 
         const isRare = cryCount % 5 === 0;
+        activePlayIsRare = isRare;
+        activePlayHasSkippedIntro = false;
+
         const selectedFile = isRare ? data.rareMp3 : data.normalMp3;
 
         ensureAnalyser();
@@ -1891,9 +1994,12 @@
         cryAudio.currentTime = 0;
         cryAudio.src = mp3Url(selectedFile);
 
+        skipFirstSecondIfRegular(playToken);
         startCryVisualizer(isRare, cryCount, playToken);
 
-        cryAudio.play().catch(() => {
+        cryAudio.play().then(() => {
+          skipFirstSecondIfRegular(playToken);
+        }).catch(() => {
           if (playToken === currentPlayToken) {
             if (crySafetyTimer) clearTimeout(crySafetyTimer);
             crySafetyTimer = setTimeout(() => {
@@ -1905,7 +2011,9 @@
         });
       });
 
-      // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
+      // ============================================================
+      // CARD BACK LOADER ("images/XX Back.png" or ".jpeg")
+      // ============================================================
       const flipBtn = document.getElementById("flip-btn");
       let hasBackImg = false;
       let isFlipped = false;
@@ -1917,13 +2025,11 @@
       }
 
       const backCandidates = [
-        `images/${id} Back.jpeg`,
-        `images/${id} Back.jpg`,
-        `images/${id} Back.png`,
-        `images/${id} Back.JPEG`,
-        `images/${id} Back.JPG`,
-        `images/${id} Back.PNG`
-      ];
+        data.backFile ? assetUrl(IMAGES_DIR, data.backFile) : null,
+        assetUrl(IMAGES_DIR, `${id} Back.jpeg`),
+        assetUrl(IMAGES_DIR, `${id} Back.png`),
+        assetUrl(IMAGES_DIR, `${id} Back.jpg`)
+      ].filter(Boolean);
 
       function probeBackImage(index) {
         if (index >= backCandidates.length) return;
@@ -2085,7 +2191,7 @@
       }
 
       // ============================================================
-      // INSPECT / FULLSCREEN CARD VIEWER
+      // INSPECT / FIT-TO-SCREEN FULLSCREEN CARD VIEWER
       // ============================================================
       const inspectBtn = document.getElementById("inspect-btn");
       const inspectBackdrop = document.getElementById("inspect-backdrop");
