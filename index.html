@@ -367,7 +367,6 @@
         linear-gradient(180deg, rgba(214, 232, 217, 0.88) 0%, rgba(190, 216, 194, 0.88) 100%);
     }
 
-    /* Subtle corner Pokédex LCD bezel screws */
     .viewport-rivet {
       position: absolute;
       width: 7px;
@@ -382,7 +381,7 @@
     .viewport-rivet.bl { bottom: 9px; left: 9px; }
     .viewport-rivet.br { bottom: 9px; right: 9px; }
 
-    /* 3D Interactive Double-Sided Card (Larger ~344x480) */
+    /* 3D Interactive Double-Sided Card */
     .stage {
       perspective: 1300px;
       width: min(344px, 100%);
@@ -638,13 +637,11 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    /* Gold/Yellow Flip Button */
     .dex-hw-btn.btn-flip {
       background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
       color: #1c1917;
     }
 
-    /* Cyan Scanner Gyro Button */
     .dex-hw-btn.btn-gyro {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       color: #082f49;
@@ -659,7 +656,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
-    /* Emerald Cry Synth Button */
     .dex-hw-btn.btn-cry {
       background: linear-gradient(180deg, #34d399 0%, #059669 100%);
       color: #022c22;
@@ -697,7 +693,6 @@
       user-select: none;
     }
 
-    /* Subtle LCD scanlines & pixel grid */
     .companion-stage::before {
       content: "";
       position: absolute;
@@ -717,7 +712,6 @@
       z-index: 0;
     }
 
-    /* Gen 3 Hoenn Oval Battle/Dex Ground Platform */
     .companion-stage::after {
       content: "";
       position: absolute;
@@ -766,14 +760,12 @@
       left: 50%;
     }
 
-    /* Small Pokémon (Marill, Charmander): 0.40x (40%) of trainer height, centered right in front */
     .companion-stage.layout-small .pokemon-sprite {
       height: calc(var(--trainer-h) * 0.40);
       transform: translateX(-34%);
       z-index: 3;
     }
 
-    /* Rayquaza: 1.75x of trainer height, behind trainer */
     .companion-stage.layout-rayquaza .pokemon-sprite {
       height: calc(var(--trainer-h) * 1.75);
       transform: translateX(-46%);
@@ -782,7 +774,6 @@
       opacity: 0.96;
     }
 
-    /* Arcanine: 1.25x of trainer height, behind trainer */
     .companion-stage.layout-arcanine .pokemon-sprite {
       height: calc(var(--trainer-h) * 1.25);
       transform: translateX(-45%);
@@ -791,7 +782,6 @@
       opacity: 0.96;
     }
 
-    /* Snorlax: 1.35x of trainer height, slightly wider gap from trainer */
     .companion-stage.layout-snorlax .trainer-sprite {
       transform: translateX(-60%);
     }
@@ -803,7 +793,6 @@
       opacity: 0.96;
     }
 
-    /* Medium Pokémon (Butterfree): 1.0x trainer height, slightly wider gap from trainer */
     .companion-stage.layout-medium .trainer-sprite {
       transform: translateX(-61%);
     }
@@ -815,7 +804,6 @@
       opacity: 0.96;
     }
 
-    /* Amoonguss: 0.75x of trainer height, closely overlapping side-by-side */
     .companion-stage.layout-side .trainer-sprite {
       transform: translateX(-66%);
     }
@@ -862,9 +850,10 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-pixel);
-      font-size: 8px;
+      font-size: 7.5px;
       color: var(--lcd-ink);
       padding: 2px 4px;
+      gap: 6px;
     }
 
     .cry-rec-pill {
@@ -872,6 +861,11 @@
       align-items: center;
       gap: 6px;
       color: #87111a;
+      white-space: nowrap;
+    }
+
+    .cry-rec-pill.rare {
+      color: #7e22ce;
     }
 
     .cry-rec-dot {
@@ -880,6 +874,11 @@
       border-radius: 50%;
       background: #dc2626;
       box-shadow: 0 0 6px rgba(220, 38, 38, 0.65);
+    }
+
+    .cry-rec-pill.rare .cry-rec-dot {
+      background: #9333ea;
+      box-shadow: 0 0 8px rgba(147, 51, 234, 0.8);
     }
 
     .cry-canvas {
@@ -1230,7 +1229,7 @@
         </div>
       </div>
 
-      <!-- Tactile Pokédex Symbol Buttons (No text labels — exploratory) -->
+      <!-- Tactile Pokédex Symbol Buttons -->
       <div class="dex-controls" role="group" aria-label="Pokédex Controls">
         <button class="dex-hw-btn btn-flip hidden" id="flip-btn" type="button" aria-label="Flip">
           <svg viewBox="0 0 24 24">
@@ -1270,12 +1269,15 @@
         <div class="cry-screen hidden" id="cry-screen">
           <div class="cry-screen-top">
             <span id="cry-species-tag">CRY MONITOR</span>
-            <span class="cry-rec-pill"><span class="cry-rec-dot"></span> SYNTH</span>
+            <span class="cry-rec-pill" id="cry-mode-pill">
+              <span class="cry-rec-dot"></span>
+              <span id="cry-mode-label">AUDIO</span>
+            </span>
           </div>
           <canvas class="cry-canvas" id="cry-canvas" width="380" height="210"></canvas>
           <div class="cry-screen-bottom">
-            <span>HOENN DEX // WAVE</span>
-            <span id="cry-hz-readout">440 HZ</span>
+            <span>MP3 // DEX</span>
+            <span id="cry-count-readout">#1</span>
           </div>
         </div>
       </div>
@@ -1305,7 +1307,7 @@
     </button>
   </div>
 
-  <!-- Roster Preview Modal (Read-only preview; no personal notes or trainer photos shown) -->
+  <!-- Roster Preview Modal -->
   <div class="modal-backdrop" id="roster-modal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1319,6 +1321,11 @@
   <script>
     const GEN5_ANI = "https://play.pokemonshowdown.com/sprites/gen5ani/";
     const GEN5_STATIC = "https://play.pokemonshowdown.com/sprites/gen5/";
+    const MP3_DIR = "mp3s/";
+
+    function mp3Url(filename) {
+      return `${MP3_DIR}${encodeURIComponent(filename)}`;
+    }
 
     const CARDS = {
       "01": {
@@ -1326,7 +1333,8 @@
         dexNo: "001",
         holoStyle: "reverse",
         spriteLayout: "side",
-        cryPattern: "wobble",
+        normalMp3: "Amoongus.mp3",
+        rareMp3: "Amoonguss Rare.mp3",
         stageTint: "rgba(74, 222, 128, 0.22)",
         padTop: "#9cc99b",
         padEdge: "#568557",
@@ -1349,7 +1357,8 @@
         dexNo: "002",
         holoStyle: "reverse",
         spriteLayout: "small",
-        cryPattern: "chirp",
+        normalMp3: "Marill.mp3",
+        rareMp3: "Marill Rare.mp3",
         stageTint: "rgba(56, 189, 248, 0.2)",
         padTop: "#96c7c9",
         padEdge: "#4e8387",
@@ -1372,7 +1381,8 @@
         dexNo: "003",
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
-        cryPattern: "sky",
+        normalMp3: "Rayquaza.mp3",
+        rareMp3: "Rayquaza Rare.mp3",
         stageTint: "rgba(52, 211, 153, 0.22)",
         padTop: "#95c7b5",
         padEdge: "#4c806f",
@@ -1395,7 +1405,8 @@
         dexNo: "004",
         holoStyle: "reverse",
         spriteLayout: "arcanine",
-        cryPattern: "roar",
+        normalMp3: "Arcanine.mp3",
+        rareMp3: "Arcanine Rare.mp3",
         stageTint: "rgba(251, 191, 36, 0.2)",
         padTop: "#b8c796",
         padEdge: "#73824f",
@@ -1418,7 +1429,8 @@
         dexNo: "005",
         holoStyle: "reverse",
         spriteLayout: "medium",
-        cryPattern: "flutter",
+        normalMp3: "Butterfree.mp3",
+        rareMp3: "Butterfree Rare.mp3",
         stageTint: "rgba(192, 132, 252, 0.16)",
         padTop: "#a4c7a9",
         padEdge: "#5c8263",
@@ -1441,7 +1453,8 @@
         dexNo: "006",
         holoStyle: "reverse",
         spriteLayout: "small",
-        cryPattern: "spark",
+        normalMp3: "Charmander.mp3",
+        rareMp3: "Charmander Rare.mp3",
         stageTint: "rgba(251, 113, 133, 0.16)",
         padTop: "#b5c49b",
         padEdge: "#6e7f54",
@@ -1464,7 +1477,8 @@
         dexNo: "007",
         holoStyle: "reverse",
         spriteLayout: "snorlax",
-        cryPattern: "snore",
+        normalMp3: "Snorlax.mp3",
+        rareMp3: "Snorlax Rare.mp3",
         stageTint: "rgba(110, 231, 183, 0.2)",
         padTop: "#9ec7b0",
         padEdge: "#568269",
@@ -1542,7 +1556,7 @@
       );
       companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
 
-      // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
+      // Static Trainer + Pokémon Sprite with reliable fallbacks
       const trainerSpriteEl = document.getElementById("trainer-sprite");
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
       const pokemonFallbackEl = document.getElementById("pokemon-fallback");
@@ -1600,111 +1614,84 @@
       }
 
       // ============================================================
-      // GEN 3 POKÉDEX CRY SYNTH & REFLECTIVE LCD OSCILLOSCOPE
+      // REAL MP3 CRY PLAYBACK (EVERY 5TH PLAY = RARE) + OSCILLOSCOPE
       // ============================================================
-      let audioCtx = null;
-      let analyserNode = null;
-      let cryRaf = null;
-      let cryRestoreTimer = null;
-
       const spritePairEl = document.getElementById("sprite-pair");
       const cryScreenEl = document.getElementById("cry-screen");
       const cryCanvas = document.getElementById("cry-canvas");
       const cryCtx = cryCanvas ? cryCanvas.getContext("2d") : null;
-      const cryHzEl = document.getElementById("cry-hz-readout");
+      const cryModePill = document.getElementById("cry-mode-pill");
+      const cryModeLabel = document.getElementById("cry-mode-label");
+      const cryCountReadout = document.getElementById("cry-count-readout");
       const cryBtn = document.getElementById("cry-btn");
 
-      async function getAudioContext() {
+      const storageKey = `team_stefan_cry_count_${id}`;
+      let cryCount = 0;
+      try {
+        cryCount = parseInt(localStorage.getItem(storageKey) || "0", 10) || 0;
+      } catch (_) {}
+
+      const cryAudio = new Audio();
+      cryAudio.preload = "auto";
+
+      let audioCtx = null;
+      let analyserNode = null;
+      let mediaSourceNode = null;
+      let cryRaf = null;
+      let cryEndTimer = null;
+
+      function ensureAnalyser() {
+        if (analyserNode) return;
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return null;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-          analyserNode = audioCtx.createAnalyser();
-          analyserNode.fftSize = 256;
-          analyserNode.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === "suspended") {
-          try {
-            await audioCtx.resume();
-          } catch (_) {}
-        }
-        return audioCtx;
-      }
-
-      function playTone(ctx, { type = "square", startFreq, endFreq, startTime, duration, gain = 0.16 }) {
-        const osc = ctx.createOscillator();
-        const amp = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(startFreq, startTime);
-        if (endFreq && endFreq !== startFreq) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(45, endFreq), startTime + duration);
-        }
-        amp.gain.setValueAtTime(0.001, startTime);
-        amp.gain.linearRampToValueAtTime(gain, startTime + 0.012);
-        amp.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-        osc.connect(amp);
-        if (analyserNode) {
-          amp.connect(analyserNode);
-        } else {
-          amp.connect(ctx.destination);
-        }
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.03);
-      }
-
-      async function playPokedexCry(pattern) {
-        const ctx = await getAudioContext();
-        if (!ctx) return { durationMs: 650, baseHz: 440 };
-        const now = ctx.currentTime + 0.015;
-
-        // Crisp Pokédex hardware click/chirp
-        playTone(ctx, { type: "sine", startFreq: 1200, endFreq: 1620, startTime: now, duration: 0.06, gain: 0.12 });
-
-        const t0 = now + 0.075;
-        switch (pattern) {
-          case "chirp":
-            playTone(ctx, { type: "square", startFreq: 540, endFreq: 920, startTime: t0, duration: 0.14, gain: 0.15 });
-            playTone(ctx, { type: "triangle", startFreq: 780, endFreq: 1120, startTime: t0 + 0.15, duration: 0.18, gain: 0.16 });
-            return { durationMs: 680, baseHz: 780 };
-          case "sky":
-            playTone(ctx, { type: "sawtooth", startFreq: 980, endFreq: 210, startTime: t0, duration: 0.38, gain: 0.15 });
-            playTone(ctx, { type: "triangle", startFreq: 310, endFreq: 740, startTime: t0 + 0.24, duration: 0.3, gain: 0.16 });
-            return { durationMs: 780, baseHz: 620 };
-          case "roar":
-            playTone(ctx, { type: "sawtooth", startFreq: 245, endFreq: 115, startTime: t0, duration: 0.32, gain: 0.17 });
-            playTone(ctx, { type: "square", startFreq: 195, endFreq: 330, startTime: t0 + 0.19, duration: 0.24, gain: 0.15 });
-            return { durationMs: 720, baseHz: 245 };
-          case "flutter":
-            playTone(ctx, { type: "triangle", startFreq: 620, endFreq: 980, startTime: t0, duration: 0.13, gain: 0.15 });
-            playTone(ctx, { type: "triangle", startFreq: 760, endFreq: 1240, startTime: t0 + 0.14, duration: 0.18, gain: 0.16 });
-            return { durationMs: 680, baseHz: 860 };
-          case "spark":
-            playTone(ctx, { type: "square", startFreq: 440, endFreq: 840, startTime: t0, duration: 0.12, gain: 0.15 });
-            playTone(ctx, { type: "square", startFreq: 640, endFreq: 1020, startTime: t0 + 0.13, duration: 0.18, gain: 0.16 });
-            return { durationMs: 680, baseHz: 640 };
-          case "snore":
-            playTone(ctx, { type: "sawtooth", startFreq: 165, endFreq: 92, startTime: t0, duration: 0.38, gain: 0.17 });
-            playTone(ctx, { type: "sine", startFreq: 120, endFreq: 185, startTime: t0 + 0.26, duration: 0.26, gain: 0.16 });
-            return { durationMs: 780, baseHz: 145 };
-          case "wobble":
-          default:
-            playTone(ctx, { type: "square", startFreq: 320, endFreq: 540, startTime: t0, duration: 0.16, gain: 0.15 });
-            playTone(ctx, { type: "square", startFreq: 540, endFreq: 250, startTime: t0 + 0.17, duration: 0.24, gain: 0.16 });
-            return { durationMs: 700, baseHz: 420 };
+        if (!AudioContextClass) return;
+        try {
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          if (!mediaSourceNode) {
+            mediaSourceNode = audioCtx.createMediaElementSource(cryAudio);
+            analyserNode = audioCtx.createAnalyser();
+            analyserNode.fftSize = 256;
+            mediaSourceNode.connect(analyserNode);
+            analyserNode.connect(audioCtx.destination);
+          }
+        } catch (_) {
+          analyserNode = null;
         }
       }
 
-      function showGen3CryVisualizer(durationMs, baseHz) {
+      function stopCryVisualizer() {
+        if (cryRaf) {
+          cancelAnimationFrame(cryRaf);
+          cryRaf = null;
+        }
+        if (cryEndTimer) {
+          clearTimeout(cryEndTimer);
+          cryEndTimer = null;
+        }
+        cryScreenEl.classList.add("hidden");
+        spritePairEl.classList.remove("hidden");
+        cryBtn.classList.remove("playing");
+      }
+
+      function startCryVisualizer(isRare, playNumber, fallbackDurationMs) {
         if (!cryCanvas || !cryCtx) return;
 
-        // Swap sprite screen -> Gen 3 reflective LCD waveform monitor
         spritePairEl.classList.add("hidden");
         cryScreenEl.classList.remove("hidden");
         cryBtn.classList.add("playing");
-        if (cryHzEl) cryHzEl.textContent = `${baseHz} HZ`;
+
+        if (cryModePill && cryModeLabel) {
+          cryModePill.classList.toggle("rare", isRare);
+          cryModeLabel.textContent = isRare ? "RARE // MEME" : "MP3 CRY";
+        }
+        if (cryCountReadout) {
+          cryCountReadout.textContent = `#${playNumber}`;
+        }
 
         if (cryRaf) cancelAnimationFrame(cryRaf);
-        if (cryRestoreTimer) clearTimeout(cryRestoreTimer);
+        if (cryEndTimer) clearTimeout(cryEndTimer);
 
         const bufferLength = analyserNode ? analyserNode.fftSize : 128;
         const timeData = new Uint8Array(bufferLength);
@@ -1717,7 +1704,6 @@
 
           cryCtx.clearRect(0, 0, w, h);
 
-          // Reflective LCD graph grid & center baseline
           cryCtx.strokeStyle = "rgba(22, 41, 29, 0.12)";
           cryCtx.lineWidth = 1;
           for (let gx = 20; gx < w; gx += 20) {
@@ -1739,13 +1725,12 @@
           cryCtx.lineTo(w, h / 2);
           cryCtx.stroke();
 
-          // Dark forest-ink LCD oscilloscope trace
           cryCtx.lineWidth = 3;
-          cryCtx.strokeStyle = "#16291d";
+          cryCtx.strokeStyle = isRare ? "#6b21a8" : "#16291d";
           cryCtx.beginPath();
 
           let hasSignal = false;
-          if (analyserNode && audioCtx && audioCtx.state === "running") {
+          if (analyserNode && audioCtx && audioCtx.state === "running" && !cryAudio.paused) {
             analyserNode.getByteTimeDomainData(timeData);
             for (let i = 0; i < bufferLength; i++) {
               const v = (timeData[i] - 128) / 128;
@@ -1757,13 +1742,16 @@
             }
           }
 
-          // Fallback simulated Gen 3 wave if browser is muted/suspended
           if (!hasSignal) {
-            const envelope = Math.sin(Math.min(1, elapsed / durationMs) * Math.PI);
+            const totalMs =
+              Number.isFinite(cryAudio.duration) && cryAudio.duration > 0
+                ? cryAudio.duration * 1000
+                : fallbackDurationMs;
+            const envelope = Math.sin(Math.min(1, elapsed / Math.max(250, totalMs)) * Math.PI);
             for (let x = 0; x <= w; x += 4) {
               const normX = x / w;
               const wave =
-                Math.sin(normX * Math.PI * 8 - elapsed * 0.025) * 0.65 +
+                Math.sin(normX * Math.PI * (isRare ? 12 : 8) - elapsed * 0.025) * 0.65 +
                 Math.sin(normX * Math.PI * 18 + elapsed * 0.04) * 0.35;
               const y = h / 2 + wave * envelope * (h * 0.36);
               if (x === 0) cryCtx.moveTo(x, y);
@@ -1773,24 +1761,43 @@
 
           cryCtx.stroke();
 
-          if (elapsed < durationMs) {
+          const audioFinished = cryAudio.ended || (cryAudio.currentTime > 0 && cryAudio.paused);
+          if (!audioFinished && elapsed < 15000) {
             cryRaf = requestAnimationFrame(renderFrame);
           }
         }
 
         cryRaf = requestAnimationFrame(renderFrame);
 
-        cryRestoreTimer = setTimeout(() => {
-          if (cryRaf) cancelAnimationFrame(cryRaf);
-          cryScreenEl.classList.add("hidden");
-          spritePairEl.classList.remove("hidden");
-          cryBtn.classList.remove("playing");
-        }, durationMs + 140);
+        cryEndTimer = setTimeout(() => {
+          stopCryVisualizer();
+        }, fallbackDurationMs);
       }
 
-      cryBtn.addEventListener("click", async () => {
-        const { durationMs, baseHz } = await playPokedexCry(data.cryPattern);
-        showGen3CryVisualizer(durationMs, baseHz);
+      cryAudio.addEventListener("ended", () => {
+        stopCryVisualizer();
+      });
+
+      cryBtn.addEventListener("click", () => {
+        cryCount += 1;
+        try {
+          localStorage.setItem(storageKey, String(cryCount));
+        } catch (_) {}
+
+        const isRare = cryCount % 5 === 0;
+        const selectedFile = isRare ? data.rareMp3 : data.normalMp3;
+        const fallbackMs = isRare ? 2600 : 1400;
+
+        ensureAnalyser();
+        cryAudio.pause();
+        cryAudio.currentTime = 0;
+        cryAudio.src = mp3Url(selectedFile);
+
+        startCryVisualizer(isRare, cryCount, fallbackMs);
+
+        cryAudio.play().catch(() => {
+          // Visualizer remains active for fallbackMs if playback is blocked or file is missing
+        });
       });
 
       // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
@@ -1830,7 +1837,7 @@
 
       probeBackImage(0);
 
-      // Populate Read-Only Roster Preview Modal
+      // Populate Roster Preview Modal
       const rosterList = document.getElementById("roster-list");
       Object.entries(CARDS).forEach(([key, item]) => {
         const row = document.createElement("div");
