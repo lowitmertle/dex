@@ -13,8 +13,12 @@
       --dex-red: #c81e2b;
       --dex-red-dark: #7f1119;
       --dex-bezel: #1b222c;
+      --crt-bg: #112419;
+      --crt-surface: #152c1e;
+      --crt-border: #2f5c3e;
+      --crt-text: #e6f7ea;
+      --crt-muted: #9bc4a7;
       --panel: #121821;
-      --panel-screen: #0d161b;
       --panel-solid: #141b26;
       --border: rgba(248, 250, 252, 0.14);
       --border-strong: rgba(56, 189, 248, 0.5);
@@ -124,12 +128,20 @@
     /* Hub View Styles */
     .hub-header {
       width: 100%;
-      background: var(--panel-screen);
-      border: 2px solid var(--dex-bezel);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(163, 230, 53, 0.04) 0px,
+          rgba(163, 230, 53, 0.04) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, #162e20 0%, var(--crt-bg) 100%);
+      border: 2px solid var(--crt-border);
       border-radius: 14px;
       padding: 18px 16px;
       text-align: center;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
     }
 
     .hub-badge {
@@ -141,9 +153,9 @@
       line-height: 1.4;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #86efac;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.35);
       padding: 5px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -154,12 +166,14 @@
       font-size: 15px;
       line-height: 1.5;
       letter-spacing: 0.02em;
-      color: #f8fafc;
+      color: var(--crt-text);
     }
 
     .hub-header p {
-      font-size: 13px;
-      color: var(--muted);
+      font-family: var(--font-pixel);
+      font-size: 8.5px;
+      line-height: 1.7;
+      color: var(--crt-muted);
       margin-top: 8px;
     }
 
@@ -255,13 +269,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: var(--panel-screen);
-      border: 2px solid var(--dex-bezel);
+      background: var(--crt-bg);
+      border: 2px solid var(--crt-border);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 11px;
       text-transform: uppercase;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
     }
 
     .top-left {
@@ -273,29 +287,29 @@
     .back-link {
       font-family: var(--font-pixel);
       font-size: 8px;
-      color: #7dd3fc;
+      color: #bbf7d0;
       text-decoration: none;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.35);
       padding: 5px 8px;
       border-radius: 7px;
       transition: background 0.15s ease;
     }
 
     .back-link:hover {
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(74, 222, 128, 0.24);
     }
 
     #cert-id {
       font-family: var(--font-pixel);
       font-size: 8px;
-      color: #cbd5e1;
+      color: var(--crt-muted);
     }
 
     .verified-badge {
       font-family: var(--font-pixel);
       font-size: 7.5px;
-      color: #4ade80;
+      color: #86efac;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -520,7 +534,8 @@
     }
 
     .hint {
-      font-size: 12px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
       color: var(--muted);
     }
 
@@ -562,11 +577,11 @@
        ============================================================ */
     .companion-card {
       width: 100%;
-      background: var(--panel);
-      border: 2px solid var(--dex-bezel);
+      background: var(--crt-bg);
+      border: 2px solid var(--crt-border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 0 22px rgba(0, 0, 0, 0.45);
     }
 
     .companion-stage {
@@ -587,9 +602,16 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 16px 16px;
+        repeating-linear-gradient(
+          0deg,
+          rgba(163, 230, 53, 0.045) 0px,
+          rgba(163, 230, 53, 0.045) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 4px, 16px 16px, 16px 16px;
       pointer-events: none;
       z-index: 0;
     }
@@ -707,9 +729,9 @@
       min-width: 74px;
       padding: 7px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      background: rgba(30, 41, 59, 0.9);
-      color: #e2e8f0;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      background: rgba(17, 36, 25, 0.92);
+      color: var(--crt-text);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -720,49 +742,22 @@
       z-index: 3;
     }
 
-    .sprite-status {
-      position: absolute;
-      bottom: 7px;
-      right: 12px;
-      font-family: var(--font-pixel);
-      font-size: 7px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      z-index: 2;
-    }
-
-    /* Dedicated Sprite Field Note Strip */
-    .sprite-field-box {
-      padding: 12px 16px 14px;
-      border-top: 1px solid var(--border);
-      background: var(--panel-screen);
-    }
-
-    .sprite-field-label {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      line-height: 1.4;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      margin-bottom: 6px;
-    }
-
-    .sprite-field-text {
-      font-size: 13px;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-
-    /* Info Panels */
+    /* Info Panels (CRT Green Pokédex Screen) */
     .panel {
       width: 100%;
-      background: var(--panel);
-      border: 2px solid var(--dex-bezel);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(163, 230, 53, 0.035) 0px,
+          rgba(163, 230, 53, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, var(--crt-surface) 0%, var(--crt-bg) 100%);
+      border: 2px solid var(--crt-border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 0 26px rgba(0, 0, 0, 0.45);
     }
 
     .header-row {
@@ -770,34 +765,37 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(134, 239, 172, 0.22);
       padding-bottom: 14px;
       margin-bottom: 14px;
     }
 
     .title-group h1 {
       font-family: var(--font-pixel);
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 12.5px;
+      line-height: 1.6;
       letter-spacing: 0.02em;
+      color: var(--crt-text);
     }
 
     .title-group p {
-      font-size: 12px;
-      color: var(--muted);
+      font-family: var(--font-pixel);
+      font-size: 7.5px;
+      line-height: 1.65;
+      color: var(--crt-muted);
       margin-top: 6px;
     }
 
     .grade-box {
       font-family: var(--font-pixel);
-      border: 1.5px solid rgba(239, 68, 68, 0.72);
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.08) 100%);
-      color: #fca5a5;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fde68a;
       border-radius: 9px;
       padding: 7px 9px;
       text-align: center;
-      font-size: 7.5px;
-      line-height: 1.45;
+      font-size: 7px;
+      line-height: 1.5;
       text-transform: uppercase;
       flex-shrink: 0;
     }
@@ -805,65 +803,67 @@
     .section-label {
       font-family: var(--font-pixel);
       font-size: 8px;
-      line-height: 1.45;
+      line-height: 1.55;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #60a5fa;
+      letter-spacing: 0.04em;
+      color: #86efac;
       margin-bottom: 6px;
     }
 
     .dex-number {
       font-family: var(--font-pixel);
-      font-size: 8.5px;
+      font-size: 8px;
+      line-height: 1.5;
       letter-spacing: 0.04em;
-      color: #94a3b8;
+      color: var(--crt-muted);
       margin-bottom: 10px;
     }
 
     .field-text {
-      font-size: 14px;
-      line-height: 1.65;
-      color: #cbd5e1;
-      font-style: italic;
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      line-height: 1.85;
+      color: var(--crt-text);
     }
 
     .note-box {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(134, 239, 172, 0.22);
     }
 
     .note-box .section-label {
-      color: #fbbf24;
+      color: #fde047;
       margin-bottom: 8px;
     }
 
     .note-text {
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--text);
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      line-height: 1.85;
+      color: var(--crt-text);
     }
 
     /* Roster Preview Trigger */
     .roster-trigger {
       font-family: var(--font-pixel);
       width: 100%;
-      background: var(--panel-screen);
-      border: 1.5px dashed rgba(148, 163, 184, 0.34);
-      color: var(--muted);
+      background: var(--crt-bg);
+      border: 1.5px dashed rgba(134, 239, 172, 0.42);
+      color: var(--crt-muted);
       border-radius: 12px;
       padding: 13px 12px;
       font-size: 8.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       letter-spacing: 0.03em;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .roster-trigger:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-      background: rgba(18, 28, 38, 0.95);
+      border-color: #86efac;
+      color: var(--crt-text);
+      background: var(--crt-surface);
     }
 
     /* Modal Overlay for Roster Preview */
@@ -941,14 +941,14 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(15, 17, 23, 0.65);
-      border: 1px solid var(--border);
+      background: rgba(17, 36, 25, 0.72);
+      border: 1px solid rgba(134, 239, 172, 0.22);
       border-radius: 12px;
       padding: 10px;
     }
 
     .roster-item.current {
-      border-color: rgba(74, 222, 128, 0.45);
+      border-color: rgba(74, 222, 128, 0.65);
     }
 
     .roster-thumb {
@@ -993,9 +993,10 @@
     }
 
     .roster-brief {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      line-height: 1.7;
+      color: var(--crt-muted);
       margin-top: 6px;
     }
   </style>
@@ -1083,12 +1084,6 @@
             <span id="pokemon-fallback-name">POKÉMON</span>
           </div>
         </div>
-        <span class="sprite-status" id="sprite-status">LOCAL BW2 GIF</span>
-      </div>
-
-      <div class="sprite-field-box">
-        <div class="sprite-field-label" id="sprite-field-label">Sprite Field • Partner Formation</div>
-        <p class="sprite-field-text" id="sprite-field-text"></p>
       </div>
     </div>
 
@@ -1137,9 +1132,8 @@
         dexNo: "001",
         holoStyle: "reverse",
         spriteLayout: "side",
-        stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.16), transparent 55%), linear-gradient(180deg, rgba(20, 42, 34, 0.9) 0%, rgba(11, 22, 19, 0.98) 100%)",
-        stageGlow: "rgba(74, 222, 128, 0.36)",
-        spriteField: "0.75× scale standing right beside Archie—close enough to trade theatrical spore-sways without losing sight of the decoy.",
+        stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.18), transparent 55%), linear-gradient(180deg, rgba(22, 54, 38, 0.92) 0%, rgba(11, 28, 20, 0.98) 100%)",
+        stageGlow: "rgba(74, 222, 128, 0.38)",
         recipient: "Archie",
         title: "ARCHIE'S AMOONGUSS",
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
@@ -1159,9 +1153,8 @@
         dexNo: "002",
         holoStyle: "reverse",
         spriteLayout: "small",
-        stageBg: "radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.22), transparent 58%), linear-gradient(180deg, rgba(16, 40, 62, 0.92) 0%, rgba(9, 20, 34, 0.98) 100%)",
-        stageGlow: "rgba(56, 189, 248, 0.38)",
-        spriteField: "0.40× compact forward stance right in front of Luna—quick on its tail-rudder whenever a fresh stream or trend shifts.",
+        stageBg: "radial-gradient(circle at 50% 20%, rgba(134, 239, 172, 0.2), transparent 58%), linear-gradient(180deg, rgba(19, 52, 42, 0.92) 0%, rgba(10, 26, 24, 0.98) 100%)",
+        stageGlow: "rgba(134, 239, 172, 0.36)",
         recipient: "Luna",
         title: "LUNA'S MARILL",
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
@@ -1181,9 +1174,8 @@
         dexNo: "003",
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
-        stageBg: "radial-gradient(circle at 55% 15%, rgba(52, 211, 153, 0.2), transparent 52%), radial-gradient(circle at 25% 30%, rgba(99, 102, 241, 0.18), transparent 55%), linear-gradient(180deg, rgba(16, 29, 52, 0.94) 0%, rgba(8, 12, 24, 0.99) 100%)",
-        stageGlow: "rgba(52, 211, 153, 0.36)",
-        spriteField: "1.75× towering background presence behind Adrian—looming quietly from the upper air until a sudden drop.",
+        stageBg: "radial-gradient(circle at 55% 15%, rgba(74, 222, 128, 0.2), transparent 55%), linear-gradient(180deg, rgba(18, 46, 34, 0.94) 0%, rgba(9, 22, 18, 0.99) 100%)",
+        stageGlow: "rgba(74, 222, 128, 0.36)",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
@@ -1203,9 +1195,8 @@
         dexNo: "004",
         holoStyle: "reverse",
         spriteLayout: "arcanine",
-        stageBg: "radial-gradient(circle at 60% 25%, rgba(251, 146, 60, 0.2), transparent 56%), linear-gradient(180deg, rgba(46, 27, 20, 0.92) 0%, rgba(18, 13, 18, 0.98) 100%)",
-        stageGlow: "rgba(251, 146, 60, 0.38)",
-        spriteField: "1.25× sturdy guardian backdrop behind Sir Ryan—steady pack anchor ready to laugh off any pestering.",
+        stageBg: "radial-gradient(circle at 60% 25%, rgba(190, 242, 100, 0.16), transparent 56%), linear-gradient(180deg, rgba(28, 48, 28, 0.92) 0%, rgba(13, 25, 16, 0.98) 100%)",
+        stageGlow: "rgba(190, 242, 100, 0.34)",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
@@ -1225,9 +1216,8 @@
         dexNo: "005",
         holoStyle: "reverse",
         spriteLayout: "medium",
-        stageBg: "radial-gradient(circle at 60% 22%, rgba(192, 132, 252, 0.2), transparent 56%), linear-gradient(180deg, rgba(36, 24, 54, 0.92) 0%, rgba(15, 13, 28, 0.98) 100%)",
-        stageGlow: "rgba(192, 132, 252, 0.36)",
-        spriteField: "1.0× equal-height wing-span just behind Ed with a slight gap—giving room to beat wings and scatter diva sparkle.",
+        stageBg: "radial-gradient(circle at 60% 22%, rgba(167, 243, 208, 0.18), transparent 56%), linear-gradient(180deg, rgba(22, 48, 36, 0.92) 0%, rgba(11, 25, 20, 0.98) 100%)",
+        stageGlow: "rgba(167, 243, 208, 0.34)",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
@@ -1247,9 +1237,8 @@
         dexNo: "006",
         holoStyle: "reverse",
         spriteLayout: "small",
-        stageBg: "radial-gradient(circle at 55% 25%, rgba(251, 113, 133, 0.2), transparent 56%), linear-gradient(180deg, rgba(50, 22, 28, 0.92) 0%, rgba(19, 11, 18, 0.98) 100%)",
-        stageGlow: "rgba(251, 113, 133, 0.38)",
-        spriteField: "0.40× lively forward stance right in front of Bianca—tail flame warm and ready to match the room's energy.",
+        stageBg: "radial-gradient(circle at 55% 25%, rgba(163, 230, 53, 0.18), transparent 56%), linear-gradient(180deg, rgba(26, 48, 26, 0.92) 0%, rgba(12, 25, 15, 0.98) 100%)",
+        stageGlow: "rgba(163, 230, 53, 0.35)",
         recipient: "Bianca",
         title: "BIANCA'S CHARMANDER",
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
@@ -1269,9 +1258,8 @@
         dexNo: "007",
         holoStyle: "reverse",
         spriteLayout: "snorlax",
-        stageBg: "radial-gradient(circle at 60% 25%, rgba(125, 211, 252, 0.18), transparent 56%), linear-gradient(180deg, rgba(22, 34, 52, 0.92) 0%, rgba(11, 16, 26, 0.98) 100%)",
-        stageGlow: "rgba(125, 211, 252, 0.35)",
-        spriteField: "1.35× heavy backdrop behind Erin with a slightly wider gap—plenty of room for sudden snack bursts and nap resets.",
+        stageBg: "radial-gradient(circle at 60% 25%, rgba(110, 231, 183, 0.18), transparent 56%), linear-gradient(180deg, rgba(20, 46, 36, 0.92) 0%, rgba(10, 24, 19, 0.98) 100%)",
+        stageGlow: "rgba(110, 231, 183, 0.35)",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
@@ -1333,7 +1321,6 @@
       document.getElementById("habitat-label").textContent = data.habitat;
       document.getElementById("dex-number").textContent = `Pokédex Entry No. ${data.dexNo}`;
       document.getElementById("field-text").textContent = data.field;
-      document.getElementById("sprite-field-text").textContent = data.spriteField || data.brief;
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
@@ -1354,7 +1341,6 @@
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
       const pokemonFallbackEl = document.getElementById("pokemon-fallback");
       const pokemonFallbackNameEl = document.getElementById("pokemon-fallback-name");
-      const spriteStatusEl = document.getElementById("sprite-status");
 
       const baseTrainerPath = data.trainerImg.replace(/\.(png|jpg|jpeg)$/i, "");
       const trainerCandidates = [
@@ -1381,28 +1367,23 @@
       pokemonFallbackNameEl.textContent = data.pokemonLabel || slug.toUpperCase();
 
       const pokemonCandidates = [
-        { src: `images/${slug}.gif`, label: "LOCAL BW2 GIF" },
-        { src: `images/${slug.toUpperCase()}.GIF`, label: "LOCAL BW2 GIF" },
-        { src: `${GEN5_ANI}${slug}.gif`, label: "GEN 5 ANIMATED" },
-        { src: `${GEN5_STATIC}${slug}.png`, label: "GEN 5 SPRITE" },
-        { src: `images/${slug}.png`, label: "LOCAL SPRITE" }
+        `images/${slug}.gif`,
+        `images/${slug.toUpperCase()}.GIF`,
+        `${GEN5_ANI}${slug}.gif`,
+        `${GEN5_STATIC}${slug}.png`,
+        `images/${slug}.png`
       ];
 
       function loadPokemonSprite(idx) {
         if (idx >= pokemonCandidates.length) {
           pokemonSpriteEl.classList.add("hidden");
           pokemonFallbackEl.classList.remove("hidden");
-          spriteStatusEl.textContent = "AWAITING GIF";
           return;
         }
-        const candidate = pokemonCandidates[idx];
         pokemonFallbackEl.classList.add("hidden");
         pokemonSpriteEl.classList.remove("hidden");
-        pokemonSpriteEl.onload = () => {
-          spriteStatusEl.textContent = candidate.label;
-        };
         pokemonSpriteEl.onerror = () => loadPokemonSprite(idx + 1);
-        pokemonSpriteEl.src = candidate.src;
+        pokemonSpriteEl.src = pokemonCandidates[idx];
       }
 
       loadPokemonSprite(0);
