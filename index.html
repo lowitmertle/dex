@@ -9,24 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fa;
+      /* GBA SP Shell & Reflective Sage LCD Palette */
+      --bg: #e3e7ec;
       --dex-red: #c81e2b;
-      --dex-red-dark: #7f1119;
-      --dex-bezel: #1b222c;
-      --crt-bg: rgba(17, 36, 25, 0.82);
-      --crt-surface: rgba(21, 44, 30, 0.82);
-      --crt-border: #2f5c3e;
-      --crt-text: #e6f7ea;
-      --crt-muted: #9bc4a7;
-      --panel: #121821;
-      --panel-solid: #141b26;
-      --border: rgba(248, 250, 252, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.5);
-      --text: #f8fafc;
-      --muted: #9fb0c3;
-      --lens-cyan: #38bdf8;
+      --dex-red-dark: #87111a;
+      --lcd-bg: rgba(202, 223, 205, 0.85);
+      --lcd-surface: rgba(214, 232, 217, 0.85);
+      --lcd-deep: rgba(176, 202, 181, 0.88);
+      --lcd-border-outer: #263b2d;
+      --lcd-border-inner: rgba(244, 252, 245, 0.75);
+      --lcd-ink: #16291d;
+      --lcd-ink-soft: #33523e;
+      --lcd-accent: #1d6b3b;
+      --lcd-tag-bg: rgba(29, 107, 59, 0.14);
       --font-pixel: "Press Start 2P", monospace;
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Interactive 3D & Stage Defaults */
       --rx: 0deg;
       --ry: 0deg;
       --flip: 0deg;
@@ -38,8 +37,9 @@
       --foil-opacity: 0.25;
       --glare-opacity: 0;
       --trainer-h: 156px;
-      --stage-bg: linear-gradient(180deg, rgba(22, 54, 38, 0.82) 0%, rgba(11, 28, 20, 0.86) 100%);
-      --stage-glow: rgba(74, 222, 128, 0.34);
+      --stage-tint: rgba(74, 222, 128, 0.16);
+      --pad-top: #9ec4a3;
+      --pad-edge: #5d8765;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,10 +48,10 @@
       font-family: var(--font-body);
       background-color: var(--bg);
       background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+        linear-gradient(to right, rgba(30, 41, 59, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.065) 1px, transparent 1px);
       background-size: 20px 20px;
-      color: var(--text);
+      color: var(--lcd-ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -76,12 +76,12 @@
     .dex-shell {
       width: 100%;
       background: linear-gradient(180deg, var(--dex-red) 0%, var(--dex-red-dark) 100%);
-      border: 2px solid rgba(15, 23, 42, 0.18);
+      border: 2px solid #2b090c;
       border-radius: 22px;
       padding: 14px;
       box-shadow:
-        0 14px 32px rgba(15, 23, 42, 0.18),
-        inset 0 2px 0 rgba(255, 255, 255, 0.22);
+        0 12px 26px rgba(15, 23, 42, 0.16),
+        inset 0 2px 0 rgba(255, 255, 255, 0.28);
     }
 
     .dex-top-lights {
@@ -103,8 +103,8 @@
       height: 24px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 45%, #0369a1 100%);
-      border: 3px solid #e2e8f0;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      border: 3px solid #f1f5f9;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
     }
 
     .dex-mini-led {
@@ -114,37 +114,44 @@
       border: 1px solid rgba(0, 0, 0, 0.45);
     }
 
-    .dex-mini-led.red { background: #fb7185; box-shadow: 0 0 6px rgba(251, 113, 133, 0.7); }
-    .dex-mini-led.yellow { background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, 0.7); }
-    .dex-mini-led.green { background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.7); }
+    .dex-mini-led.red { background: #fb7185; box-shadow: 0 0 5px rgba(251, 113, 133, 0.7); }
+    .dex-mini-led.yellow { background: #facc15; box-shadow: 0 0 5px rgba(250, 204, 21, 0.7); }
+    .dex-mini-led.green { background: #4ade80; box-shadow: 0 0 5px rgba(74, 222, 128, 0.7); }
 
     .dex-model-tag {
       font-family: var(--font-pixel);
       font-size: 8px;
       letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.9);
       text-transform: uppercase;
+    }
+
+    /* Reflective LCD Surface Helper */
+    .lcd-frame {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(22, 41, 29, 0.045) 0px,
+          rgba(22, 41, 29, 0.045) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(180deg, var(--lcd-surface) 0%, var(--lcd-bg) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 2.5px solid var(--lcd-border-outer);
+      box-shadow:
+        inset 0 0 0 2px var(--lcd-border-inner),
+        inset 0 3px 10px rgba(22, 41, 29, 0.16),
+        0 10px 22px rgba(15, 23, 42, 0.12);
     }
 
     /* Hub View Styles */
     .hub-header {
       width: 100%;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(163, 230, 53, 0.04) 0px,
-          rgba(163, 230, 53, 0.04) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        linear-gradient(180deg, rgba(22, 46, 32, 0.84) 0%, var(--crt-bg) 100%);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 2px solid var(--crt-border);
       border-radius: 14px;
       padding: 18px 16px;
       text-align: center;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
     }
 
     .hub-badge {
@@ -154,11 +161,11 @@
       font-family: var(--font-pixel);
       font-size: 8px;
       line-height: 1.4;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #86efac;
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: var(--lcd-ink);
+      background: var(--lcd-tag-bg);
+      border: 1.5px solid rgba(22, 41, 29, 0.35);
       padding: 5px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -166,17 +173,17 @@
 
     .hub-header h1 {
       font-family: var(--font-pixel);
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 14.5px;
+      line-height: 1.55;
       letter-spacing: 0.02em;
-      color: var(--crt-text);
+      color: var(--lcd-ink);
     }
 
     .hub-header p {
       font-family: var(--font-pixel);
       font-size: 8.5px;
-      line-height: 1.7;
-      color: var(--crt-muted);
+      line-height: 1.75;
+      color: var(--lcd-ink-soft);
       margin-top: 8px;
     }
 
@@ -189,31 +196,43 @@
     }
 
     .hub-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(22, 41, 29, 0.04) 0px,
+          rgba(22, 41, 29, 0.04) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(180deg, var(--lcd-surface) 0%, var(--lcd-bg) 100%);
+      border: 2px solid var(--lcd-border-outer);
+      box-shadow:
+        inset 0 0 0 1.5px var(--lcd-border-inner),
+        0 8px 16px rgba(15, 23, 42, 0.16);
       border-radius: 14px;
       padding: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--lcd-ink);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .hub-card:hover {
       transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+      box-shadow:
+        inset 0 0 0 1.5px var(--lcd-border-inner),
+        0 12px 22px rgba(15, 23, 42, 0.24);
     }
 
     .hub-thumb-wrap {
       width: 100%;
       aspect-ratio: 270 / 377;
-      border-radius: 10px;
+      border-radius: 9px;
       overflow: hidden;
       background: #1e2433;
+      border: 1.5px solid rgba(22, 41, 29, 0.35);
       position: relative;
     }
 
@@ -241,25 +260,26 @@
       font-family: var(--font-pixel);
       font-size: 7.5px;
       line-height: 1.4;
-      color: var(--muted);
+      color: var(--lcd-ink-soft);
       padding: 0 2px;
     }
 
     .hub-title {
       font-family: var(--font-pixel);
-      font-size: 9.5px;
+      font-size: 9px;
       line-height: 1.45;
+      color: var(--lcd-ink);
       padding: 0 2px;
     }
 
     .hub-tag {
       align-self: flex-start;
       font-family: var(--font-pixel);
-      font-size: 7px;
+      font-size: 6.5px;
       line-height: 1.3;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #7f1119;
+      background: rgba(200, 30, 43, 0.14);
+      border: 1.5px solid rgba(200, 30, 43, 0.45);
       padding: 4px 7px;
       border-radius: 6px;
       text-transform: uppercase;
@@ -272,15 +292,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: var(--crt-bg);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 2px solid var(--crt-border);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 11px;
       text-transform: uppercase;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.42);
     }
 
     .top-left {
@@ -292,29 +306,29 @@
     .back-link {
       font-family: var(--font-pixel);
       font-size: 8px;
-      color: #bbf7d0;
+      color: var(--lcd-ink);
       text-decoration: none;
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(134, 239, 172, 0.35);
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px solid var(--lcd-border-outer);
       padding: 5px 8px;
       border-radius: 7px;
       transition: background 0.15s ease;
     }
 
     .back-link:hover {
-      background: rgba(74, 222, 128, 0.24);
+      background: rgba(255, 255, 255, 0.85);
     }
 
     #cert-id {
       font-family: var(--font-pixel);
       font-size: 8px;
-      color: var(--crt-muted);
+      color: var(--lcd-ink);
     }
 
     .verified-badge {
       font-family: var(--font-pixel);
       font-size: 7.5px;
-      color: #86efac;
+      color: var(--lcd-accent);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -324,8 +338,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
+      background: #16a34a;
+      box-shadow: 0 0 6px rgba(22, 163, 74, 0.65);
       flex-shrink: 0;
     }
 
@@ -364,14 +378,14 @@
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.24), 0 0 0 1.5px rgba(15, 23, 42, 0.16);
       background: #1e2433;
       isolation: isolate;
     }
 
     .card-back {
       transform: rotateY(180deg);
-      border: 2px solid rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.22);
     }
 
     .card-face img {
@@ -540,11 +554,11 @@
       margin-top: -2px;
       padding: 8px 16px;
       background: linear-gradient(180deg, var(--dex-red) 0%, var(--dex-red-dark) 100%);
-      border: 2px solid rgba(15, 23, 42, 0.22);
+      border: 2px solid #2b090c;
       border-radius: 999px;
       box-shadow:
-        0 8px 18px rgba(15, 23, 42, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        0 8px 18px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .dex-hw-btn {
@@ -560,8 +574,8 @@
       cursor: pointer;
       box-shadow:
         0 4px 0 #0f172a,
-        0 6px 10px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        0 6px 10px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.18s ease;
     }
 
@@ -580,7 +594,7 @@
       transform: translateY(3px);
       box-shadow:
         0 1px 0 #0f172a,
-        0 2px 4px rgba(0, 0, 0, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
@@ -620,24 +634,21 @@
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE & GEN 3 CRY SYNTH MONITOR
+       GBA REFLECTIVE LCD SPRITE STAGE & HOENN BATTLE PLATFORM
        ============================================================ */
     .companion-card {
       width: 100%;
-      background: var(--crt-bg);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 2px solid var(--crt-border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14), inset 0 0 22px rgba(0, 0, 0, 0.38);
     }
 
     .companion-stage {
       width: 100%;
-      min-height: 286px;
-      background: var(--stage-bg);
-      padding: 20px 20px 30px;
+      min-height: 288px;
+      background:
+        radial-gradient(circle at 50% 24%, var(--stage-tint), transparent 64%),
+        linear-gradient(180deg, rgba(220, 237, 222, 0.78) 0%, rgba(188, 214, 192, 0.86) 66%, rgba(154, 187, 160, 0.9) 66%, rgba(141, 176, 147, 0.92) 100%);
+      padding: 20px 20px 32px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -646,6 +657,7 @@
       user-select: none;
     }
 
+    /* Subtle LCD scanlines & pixel grid */
     .companion-stage::before {
       content: "";
       position: absolute;
@@ -653,27 +665,30 @@
       background-image:
         repeating-linear-gradient(
           0deg,
-          rgba(163, 230, 53, 0.05) 0px,
-          rgba(163, 230, 53, 0.05) 1px,
+          rgba(22, 41, 29, 0.05) 0px,
+          rgba(22, 41, 29, 0.05) 1px,
           transparent 1px,
-          transparent 4px
+          transparent 3px
         ),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 4px, 16px 16px, 16px 16px;
+        linear-gradient(rgba(22, 41, 29, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 41, 29, 0.035) 1px, transparent 1px);
+      background-size: 100% 3px, 16px 16px, 16px 16px;
       pointer-events: none;
       z-index: 0;
     }
 
+    /* Gen 3 Hoenn Oval Battle/Dex Ground Platform */
     .companion-stage::after {
       content: "";
       position: absolute;
-      left: 10%;
-      right: 10%;
-      bottom: 22px;
-      height: 14px;
-      border-radius: 999px;
-      background: radial-gradient(ellipse at center, var(--stage-glow) 0%, transparent 75%);
+      left: 16%;
+      right: 16%;
+      bottom: 18px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--pad-top) 0%, var(--pad-edge) 82%);
+      border: 2px solid rgba(22, 41, 29, 0.35);
+      box-shadow: 0 3px 0 rgba(22, 41, 29, 0.22);
       pointer-events: none;
       z-index: 0;
     }
@@ -693,7 +708,7 @@
       image-rendering: crisp-edges;
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 4px 4px rgba(22, 41, 29, 0.38));
     }
 
     .trainer-sprite {
@@ -724,7 +739,7 @@
       transform: translateX(-46%);
       bottom: 4px;
       z-index: 1;
-      opacity: 0.94;
+      opacity: 0.96;
     }
 
     /* Arcanine: 1.25x of trainer height, behind trainer */
@@ -733,7 +748,7 @@
       transform: translateX(-45%);
       bottom: 4px;
       z-index: 1;
-      opacity: 0.94;
+      opacity: 0.96;
     }
 
     /* Snorlax: 1.35x of trainer height, slightly wider gap from trainer */
@@ -745,7 +760,7 @@
       transform: translateX(-34%);
       bottom: 4px;
       z-index: 1;
-      opacity: 0.94;
+      opacity: 0.96;
     }
 
     /* Medium Pokémon (Butterfree): 1.0x trainer height, slightly wider gap from trainer */
@@ -757,7 +772,7 @@
       transform: translateX(-33%);
       bottom: 2px;
       z-index: 1;
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     /* Amoonguss: 0.75x of trainer height, closely overlapping side-by-side */
@@ -778,9 +793,9 @@
       min-width: 74px;
       padding: 7px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(134, 239, 172, 0.45);
-      background: rgba(17, 36, 25, 0.92);
-      color: var(--crt-text);
+      border: 1.5px solid var(--lcd-border-outer);
+      background: rgba(214, 232, 217, 0.92);
+      color: var(--lcd-ink);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -791,7 +806,7 @@
       z-index: 3;
     }
 
-    /* Gen 3 Style Cry Synth Visualizer Screen */
+    /* Gen 3 Reflective LCD Cry Synth Visualizer Screen */
     .cry-screen {
       position: relative;
       width: 100%;
@@ -808,7 +823,7 @@
       align-items: center;
       font-family: var(--font-pixel);
       font-size: 8px;
-      color: #86efac;
+      color: var(--lcd-ink);
       padding: 2px 4px;
     }
 
@@ -816,23 +831,24 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: #fde047;
+      color: #87111a;
     }
 
     .cry-rec-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
+      background: #dc2626;
+      box-shadow: 0 0 6px rgba(220, 38, 38, 0.65);
     }
 
     .cry-canvas {
       width: 100%;
       height: 210px;
       border-radius: 10px;
-      background: rgba(8, 20, 14, 0.72);
-      border: 1px solid rgba(134, 239, 172, 0.28);
+      background: rgba(182, 209, 187, 0.85);
+      border: 2px solid var(--lcd-border-outer);
+      box-shadow: inset 0 2px 6px rgba(22, 41, 29, 0.18);
       display: block;
     }
 
@@ -842,28 +858,15 @@
       align-items: center;
       font-family: var(--font-pixel);
       font-size: 7.5px;
-      color: var(--crt-muted);
+      color: var(--lcd-ink-soft);
       padding: 2px 4px 0;
     }
 
-    /* Info Panels (80% Opacity CRT Green Pokédex Screen) */
+    /* Info Panels (Reflective Sage LCD Pokédex Screen) */
     .panel {
       width: 100%;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(163, 230, 53, 0.04) 0px,
-          rgba(163, 230, 53, 0.04) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        linear-gradient(180deg, var(--crt-surface) 0%, var(--crt-bg) 100%);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 2px solid var(--crt-border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14), inset 0 0 26px rgba(0, 0, 0, 0.38);
     }
 
     .header-row {
@@ -871,7 +874,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      border-bottom: 1px solid rgba(134, 239, 172, 0.22);
+      border-bottom: 2px solid rgba(22, 41, 29, 0.2);
       padding-bottom: 14px;
       margin-bottom: 14px;
     }
@@ -881,22 +884,22 @@
       font-size: 12.5px;
       line-height: 1.6;
       letter-spacing: 0.02em;
-      color: var(--crt-text);
+      color: var(--lcd-ink);
     }
 
     .title-group p {
       font-family: var(--font-pixel);
       font-size: 7.5px;
       line-height: 1.65;
-      color: var(--crt-muted);
+      color: var(--lcd-ink-soft);
       margin-top: 6px;
     }
 
     .grade-box {
       font-family: var(--font-pixel);
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
-      background: rgba(251, 191, 36, 0.12);
-      color: #fde68a;
+      border: 2px solid #87111a;
+      background: rgba(200, 30, 43, 0.12);
+      color: #7f1119;
       border-radius: 9px;
       padding: 7px 9px;
       text-align: center;
@@ -912,7 +915,7 @@
       line-height: 1.55;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #86efac;
+      color: var(--lcd-accent);
       margin-bottom: 6px;
     }
 
@@ -921,7 +924,7 @@
       font-size: 8px;
       line-height: 1.5;
       letter-spacing: 0.04em;
-      color: var(--crt-muted);
+      color: var(--lcd-ink-soft);
       margin-bottom: 10px;
     }
 
@@ -929,17 +932,17 @@
       font-family: var(--font-pixel);
       font-size: 9.5px;
       line-height: 1.85;
-      color: var(--crt-text);
+      color: var(--lcd-ink);
     }
 
     .note-box {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid rgba(134, 239, 172, 0.22);
+      border-top: 2px solid rgba(22, 41, 29, 0.2);
     }
 
     .note-box .section-label {
-      color: #fde047;
+      color: #87111a;
       margin-bottom: 8px;
     }
 
@@ -947,40 +950,39 @@
       font-family: var(--font-pixel);
       font-size: 9.5px;
       line-height: 1.85;
-      color: var(--crt-text);
+      color: var(--lcd-ink);
     }
 
     /* Roster Preview Trigger */
     .roster-trigger {
       font-family: var(--font-pixel);
       width: 100%;
-      background: var(--crt-bg);
+      background: var(--lcd-bg);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      border: 1.5px dashed rgba(47, 92, 62, 0.75);
-      color: #bbf7d0;
+      border: 2px dashed var(--lcd-border-outer);
+      color: var(--lcd-ink);
       border-radius: 12px;
       padding: 13px 12px;
       font-size: 8.5px;
       line-height: 1.5;
       letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
       transition: all 0.2s ease;
     }
 
     .roster-trigger:hover {
-      border-color: #86efac;
-      color: var(--crt-text);
-      background: var(--crt-surface);
+      background: var(--lcd-surface);
+      transform: translateY(-1px);
     }
 
     /* Modal Overlay for Roster Preview */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 11, 16, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(5px);
       display: none;
       justify-content: center;
       align-items: flex-end;
@@ -1002,13 +1004,13 @@
       width: 100%;
       max-width: 440px;
       max-height: 82vh;
-      background: var(--panel-solid);
-      border: 2px solid var(--dex-red);
+      background: #dce9de;
+      border: 2.5px solid var(--dex-red);
       border-radius: 16px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
     }
 
     .modal-header {
@@ -1016,8 +1018,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(200, 30, 43, 0.16);
+      border-bottom: 2px solid #2b090c;
+      background: linear-gradient(180deg, var(--dex-red) 0%, var(--dex-red-dark) 100%);
+      color: #ffffff;
     }
 
     .modal-header h2 {
@@ -1028,9 +1031,9 @@
     }
 
     .close-btn {
-      background: rgba(148, 163, 184, 0.14);
-      border: none;
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -1050,14 +1053,15 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(17, 36, 25, 0.82);
-      border: 1px solid rgba(134, 239, 172, 0.22);
+      background: var(--lcd-surface);
+      border: 2px solid rgba(22, 41, 29, 0.28);
       border-radius: 12px;
       padding: 10px;
     }
 
     .roster-item.current {
-      border-color: rgba(74, 222, 128, 0.65);
+      border-color: var(--lcd-border-outer);
+      box-shadow: inset 0 0 0 1.5px var(--lcd-border-inner);
     }
 
     .roster-thumb {
@@ -1067,6 +1071,7 @@
       object-fit: cover;
       flex-shrink: 0;
       background: #1e2433;
+      border: 1px solid rgba(22, 41, 29, 0.35);
     }
 
     .roster-info {
@@ -1085,16 +1090,16 @@
       font-family: var(--font-pixel);
       font-size: 8.5px;
       line-height: 1.45;
-      color: var(--text);
+      color: var(--lcd-ink);
     }
 
     .roster-tag {
       font-family: var(--font-pixel);
       font-size: 6.5px;
       line-height: 1.3;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #7f1119;
+      background: rgba(200, 30, 43, 0.14);
+      border: 1px solid rgba(200, 30, 43, 0.4);
       padding: 3px 6px;
       border-radius: 5px;
       text-transform: uppercase;
@@ -1105,7 +1110,7 @@
       font-family: var(--font-pixel);
       font-size: 8px;
       line-height: 1.7;
-      color: var(--crt-muted);
+      color: var(--lcd-ink-soft);
       margin-top: 6px;
     }
   </style>
@@ -1123,7 +1128,7 @@
         </div>
         <span class="dex-model-tag">DEX MK-IV</span>
       </div>
-      <div class="hub-header">
+      <div class="hub-header lcd-frame">
         <div class="hub-badge"><span class="dot"></span> TEAM STEFAN 2026 • REGISTRY</div>
         <h1>Team Stefan Pokédex</h1>
         <p>Select a specimen below to inspect its 3D card &amp; verification log</p>
@@ -1144,7 +1149,7 @@
         </div>
         <span class="dex-model-tag">DEX MK-IV</span>
       </div>
-      <div class="top-bar">
+      <div class="top-bar lcd-frame">
         <div class="top-left">
           <a class="back-link" href="./">← Roster</a>
           <span id="cert-id">CERT #2026-001</span>
@@ -1203,7 +1208,7 @@
       </button>
     </div>
 
-    <div class="companion-card">
+    <div class="companion-card lcd-frame">
       <div class="companion-stage layout-side" id="companion-stage">
         <div class="sprite-pair" id="sprite-pair">
           <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
@@ -1228,7 +1233,7 @@
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel lcd-frame">
       <div class="header-row">
         <div class="title-group">
           <h1 id="card-title">ARCHIE'S AMOONGUSS</h1>
@@ -1274,8 +1279,9 @@
         holoStyle: "reverse",
         spriteLayout: "side",
         cryPattern: "wobble",
-        stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.16), transparent 55%), linear-gradient(180deg, rgba(22, 54, 38, 0.82) 0%, rgba(11, 28, 20, 0.85) 100%)",
-        stageGlow: "rgba(74, 222, 128, 0.38)",
+        stageTint: "rgba(74, 222, 128, 0.22)",
+        padTop: "#9cc99b",
+        padEdge: "#568557",
         recipient: "Archie",
         title: "ARCHIE'S AMOONGUSS",
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
@@ -1296,8 +1302,9 @@
         holoStyle: "reverse",
         spriteLayout: "small",
         cryPattern: "chirp",
-        stageBg: "radial-gradient(circle at 50% 20%, rgba(134, 239, 172, 0.18), transparent 58%), linear-gradient(180deg, rgba(19, 52, 42, 0.82) 0%, rgba(10, 26, 24, 0.85) 100%)",
-        stageGlow: "rgba(134, 239, 172, 0.36)",
+        stageTint: "rgba(56, 189, 248, 0.2)",
+        padTop: "#96c7c9",
+        padEdge: "#4e8387",
         recipient: "Luna",
         title: "LUNA'S MARILL",
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
@@ -1318,8 +1325,9 @@
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
         cryPattern: "sky",
-        stageBg: "radial-gradient(circle at 55% 15%, rgba(74, 222, 128, 0.18), transparent 55%), linear-gradient(180deg, rgba(18, 46, 34, 0.84) 0%, rgba(9, 22, 18, 0.86) 100%)",
-        stageGlow: "rgba(74, 222, 128, 0.36)",
+        stageTint: "rgba(52, 211, 153, 0.22)",
+        padTop: "#95c7b5",
+        padEdge: "#4c806f",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
@@ -1340,8 +1348,9 @@
         holoStyle: "reverse",
         spriteLayout: "arcanine",
         cryPattern: "roar",
-        stageBg: "radial-gradient(circle at 60% 25%, rgba(190, 242, 100, 0.16), transparent 56%), linear-gradient(180deg, rgba(28, 48, 28, 0.82) 0%, rgba(13, 25, 16, 0.85) 100%)",
-        stageGlow: "rgba(190, 242, 100, 0.34)",
+        stageTint: "rgba(251, 191, 36, 0.2)",
+        padTop: "#b8c796",
+        padEdge: "#73824f",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
@@ -1362,8 +1371,9 @@
         holoStyle: "reverse",
         spriteLayout: "medium",
         cryPattern: "flutter",
-        stageBg: "radial-gradient(circle at 60% 22%, rgba(167, 243, 208, 0.16), transparent 56%), linear-gradient(180deg, rgba(22, 48, 36, 0.82) 0%, rgba(11, 25, 20, 0.85) 100%)",
-        stageGlow: "rgba(167, 243, 208, 0.34)",
+        stageTint: "rgba(192, 132, 252, 0.16)",
+        padTop: "#a4c7a9",
+        padEdge: "#5c8263",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
@@ -1384,8 +1394,9 @@
         holoStyle: "reverse",
         spriteLayout: "small",
         cryPattern: "spark",
-        stageBg: "radial-gradient(circle at 55% 25%, rgba(163, 230, 53, 0.16), transparent 56%), linear-gradient(180deg, rgba(26, 48, 26, 0.82) 0%, rgba(12, 25, 15, 0.85) 100%)",
-        stageGlow: "rgba(163, 230, 53, 0.35)",
+        stageTint: "rgba(251, 113, 133, 0.16)",
+        padTop: "#b5c49b",
+        padEdge: "#6e7f54",
         recipient: "Bianca",
         title: "BIANCA'S CHARMANDER",
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
@@ -1406,8 +1417,9 @@
         holoStyle: "reverse",
         spriteLayout: "snorlax",
         cryPattern: "snore",
-        stageBg: "radial-gradient(circle at 60% 25%, rgba(110, 231, 183, 0.16), transparent 56%), linear-gradient(180deg, rgba(20, 46, 36, 0.82) 0%, rgba(10, 24, 19, 0.85) 100%)",
-        stageGlow: "rgba(110, 231, 183, 0.35)",
+        stageTint: "rgba(110, 231, 183, 0.2)",
+        padTop: "#9ec7b0",
+        padEdge: "#568269",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
@@ -1453,12 +1465,9 @@
       document.getElementById("detail-view").classList.remove("hidden");
       const root = document.documentElement;
 
-      if (data.stageBg) {
-        root.style.setProperty("--stage-bg", data.stageBg);
-      }
-      if (data.stageGlow) {
-        root.style.setProperty("--stage-glow", data.stageGlow);
-      }
+      if (data.stageTint) root.style.setProperty("--stage-tint", data.stageTint);
+      if (data.padTop) root.style.setProperty("--pad-top", data.padTop);
+      if (data.padEdge) root.style.setProperty("--pad-edge", data.padEdge);
 
       document.title = `${data.title} | Team Stefan Pokédex`;
       document.getElementById("cert-id").textContent = data.cert;
@@ -1543,7 +1552,7 @@
       }
 
       // ============================================================
-      // GEN 3 POKÉDEX CRY SYNTH & SCREEN SWAP VISUALIZER
+      // GEN 3 POKÉDEX CRY SYNTH & REFLECTIVE LCD OSCILLOSCOPE
       // ============================================================
       let audioCtx = null;
       let analyserNode = null;
@@ -1640,7 +1649,7 @@
       function showGen3CryVisualizer(durationMs, baseHz) {
         if (!cryCanvas || !cryCtx) return;
 
-        // Swap sprite screen -> Gen 3 frequency/waveform monitor
+        // Swap sprite screen -> Gen 3 reflective LCD waveform monitor
         spritePairEl.classList.add("hidden");
         cryScreenEl.classList.remove("hidden");
         cryBtn.classList.add("playing");
@@ -1660,8 +1669,8 @@
 
           cryCtx.clearRect(0, 0, w, h);
 
-          // Gen 3 Pokédex CRT grid & center baseline
-          cryCtx.strokeStyle = "rgba(134, 239, 172, 0.12)";
+          // Reflective LCD graph grid & center baseline
+          cryCtx.strokeStyle = "rgba(22, 41, 29, 0.12)";
           cryCtx.lineWidth = 1;
           for (let gx = 20; gx < w; gx += 20) {
             cryCtx.beginPath();
@@ -1676,17 +1685,15 @@
             cryCtx.stroke();
           }
 
-          cryCtx.strokeStyle = "rgba(134, 239, 172, 0.35)";
+          cryCtx.strokeStyle = "rgba(22, 41, 29, 0.32)";
           cryCtx.beginPath();
           cryCtx.moveTo(0, h / 2);
           cryCtx.lineTo(w, h / 2);
           cryCtx.stroke();
 
-          // Live oscilloscope waveform trace
-          cryCtx.lineWidth = 2.6;
-          cryCtx.strokeStyle = "#4ade80";
-          cryCtx.shadowColor = "rgba(74, 222, 128, 0.7)";
-          cryCtx.shadowBlur = 8;
+          // Dark forest-ink LCD oscilloscope trace
+          cryCtx.lineWidth = 3;
+          cryCtx.strokeStyle = "#16291d";
           cryCtx.beginPath();
 
           let hasSignal = false;
@@ -1717,7 +1724,6 @@
           }
 
           cryCtx.stroke();
-          cryCtx.shadowBlur = 0;
 
           if (elapsed < durationMs) {
             cryRaf = requestAnimationFrame(renderFrame);
