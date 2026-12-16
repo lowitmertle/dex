@@ -6,10 +6,12 @@
   <title>Team Stefan Pokédex</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --panel: #181c26;
-      --border: #2a3040;
-      --text: #f1f5f9;
+      --bg: #0b0e17;
+      --panel: rgba(20, 25, 38, 0.9);
+      --panel-solid: #141926;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(96, 165, 250, 0.42);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #ef4444;
       --rx: 0deg;
@@ -22,20 +24,23 @@
       --hyp: 0;
       --foil-opacity: 0.25;
       --glare-opacity: 0;
-      --trainer-h: 116px;
+      --trainer-h: 156px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2234 0%, var(--bg) 70%);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.08) 0%, transparent 42%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 56px;
     }
 
     .container {
@@ -44,7 +49,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .hidden { display: none !important; }
@@ -52,35 +57,40 @@
     /* Hub View Styles */
     .hub-header {
       width: 100%;
-      background: var(--panel);
+      background: linear-gradient(180deg, rgba(28, 35, 52, 0.95) 0%, rgba(18, 23, 35, 0.95) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px 18px;
       text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
     .hub-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: #4ade80;
-      margin-bottom: 6px;
+      background: rgba(74, 222, 128, 0.09);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .hub-header h1 {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.01em;
     }
 
     .hub-header p {
       font-size: 13px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .hub-grid {
@@ -93,25 +103,27 @@
     .hub-card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px;
       text-decoration: none;
       color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .hub-card:hover {
-      transform: translateY(-2px);
-      border-color: #60a5fa;
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
     }
 
     .hub-thumb-wrap {
       width: 100%;
       aspect-ratio: 270 / 377;
-      border-radius: 9px;
+      border-radius: 10px;
       overflow: hidden;
       background: #1e2433;
       position: relative;
@@ -129,10 +141,10 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(125deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.22) 45%,
-        rgba(120, 220, 255, 0.22) 52%,
-        transparent 75%);
+        transparent 22%,
+        rgba(255, 255, 255, 0.24) 46%,
+        rgba(120, 220, 255, 0.24) 53%,
+        transparent 76%);
       mix-blend-mode: color-dodge;
       pointer-events: none;
     }
@@ -142,24 +154,27 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--muted);
+      padding: 0 2px;
     }
 
     .hub-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       line-height: 1.25;
+      padding: 0 2px;
     }
 
     .hub-tag {
       align-self: flex-start;
-      font-size: 9.5px;
-      font-weight: 700;
+      font-size: 9px;
+      font-weight: 800;
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 2px 6px;
-      border-radius: 5px;
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      padding: 2.5px 7px;
+      border-radius: 6px;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     /* Single Card Detail View Styles */
@@ -168,18 +183,41 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 700;
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      padding: 3px 8px;
+      border-radius: 7px;
+      transition: background 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(96, 165, 250, 0.2);
     }
 
     .verified-badge {
       color: #4ade80;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -195,9 +233,9 @@
 
     /* 3D Interactive Double-Sided Card */
     .stage {
-      perspective: 1100px;
-      width: 270px;
-      height: 377px;
+      perspective: 1150px;
+      width: 276px;
+      height: 385px;
       touch-action: none;
       cursor: grab;
     }
@@ -224,11 +262,11 @@
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 14px;
+      border-radius: 15px;
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
       background: #1e2433;
       isolation: isolate;
     }
@@ -255,11 +293,10 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      border-radius: 14px;
+      border-radius: 15px;
       transition: opacity 0.25s ease;
     }
 
-    /* Layer 1: Iridescent Prismatic Foil Bands */
     .holo-shine {
       mix-blend-mode: color-dodge;
       opacity: var(--foil-opacity);
@@ -296,7 +333,6 @@
       filter: brightness(calc((var(--hyp) * 0.45) + 0.65)) contrast(2.2) saturate(1.25);
     }
 
-    /* Special Friend Ball / Galaxy Holo Variant (Rayquaza #03) */
     .holo-galaxy .holo-shine {
       background-image:
         repeating-linear-gradient(
@@ -330,7 +366,6 @@
       filter: brightness(calc((var(--hyp) * 0.55) + 0.7)) contrast(2.3) saturate(1.4);
     }
 
-    /* Trainer Gallery / Full-Art Back Side Holo */
     .card-back .holo-shine {
       background-image:
         repeating-linear-gradient(
@@ -356,7 +391,6 @@
       filter: brightness(calc((var(--hyp) * 0.38) + 0.6)) contrast(1.85) saturate(1.2);
     }
 
-    /* Layer 2: Micro-Foil Crosshatch Texture */
     .holo-sparkle {
       mix-blend-mode: overlay;
       opacity: calc(var(--foil-opacity) * 0.85);
@@ -367,7 +401,6 @@
       background-position: 0 0, 6px 6px;
     }
 
-    /* Layer 3: Specular Spotlight Glare */
     .holo-glare {
       mix-blend-mode: overlay;
       opacity: var(--glare-opacity);
@@ -404,7 +437,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: -8px;
+      margin-top: -6px;
     }
 
     .hint {
@@ -445,32 +478,36 @@
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (CUSTOM SCALE & DEPTH PER POKEMON)
+       COMPANION SPRITE STAGE (LARGE SCALE + REAL DEPTH OVERLAP)
        ============================================================ */
     .companion-stage {
       width: 100%;
-      min-height: 176px;
-      background: linear-gradient(180deg, rgba(24, 28, 38, 0.78) 0%, rgba(15, 23, 42, 0.96) 100%);
+      min-height: 236px;
+      background:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(28, 36, 54, 0.85) 0%, rgba(12, 18, 32, 0.98) 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 20px 24px;
+      border-radius: 16px;
+      padding: 18px 20px 28px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 10px;
       position: relative;
       overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 30px rgba(0, 0, 0, 0.35);
     }
 
     .companion-stage::after {
       content: "";
       position: absolute;
-      left: 12%;
-      right: 12%;
-      bottom: 20px;
-      height: 11px;
+      left: 10%;
+      right: 10%;
+      bottom: 22px;
+      height: 14px;
       border-radius: 999px;
-      background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.28) 0%, transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.32) 0%, rgba(56, 189, 248, 0.12) 55%, transparent 75%);
       pointer-events: none;
       z-index: 0;
     }
@@ -480,7 +517,7 @@
       image-rendering: crisp-edges;
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
     }
 
     .trainer-sprite {
@@ -495,37 +532,46 @@
       flex-shrink: 0;
     }
 
-    /* Small Pokémon (Marill, Charmander): 25% of trainer height, in front */
+    /* Small Pokémon (Marill, Charmander): 25% of trainer height (~39px), in FRONT */
+    .companion-stage.layout-small .trainer-sprite {
+      left: -8px;
+    }
     .companion-stage.layout-small .pokemon-sprite {
       height: calc(var(--trainer-h) * 0.25);
       z-index: 3;
-      margin-left: -18px;
-      margin-bottom: 2px;
+      left: -26px;
+      bottom: 0;
     }
 
-    /* Big Pokémon (Rayquaza, Arcanine, Butterfree, Snorlax): 1.35x trainer height, behind */
+    /* Big Pokémon (Rayquaza, Arcanine, Butterfree, Snorlax): 1.35x trainer height (~210px), BEHIND */
+    .companion-stage.layout-big .trainer-sprite {
+      left: -22px;
+    }
     .companion-stage.layout-big .pokemon-sprite {
       height: calc(var(--trainer-h) * 1.35);
       z-index: 1;
-      margin-left: -34px;
-      margin-bottom: 6px;
-      opacity: 0.92;
+      left: -48px;
+      bottom: 4px;
+      opacity: 0.94;
     }
 
-    /* Amoonguss: 75% of trainer height, closely side-by-side */
+    /* Amoonguss: 75% of trainer height (~117px), closely overlapping side-by-side */
+    .companion-stage.layout-side .trainer-sprite {
+      left: -6px;
+    }
     .companion-stage.layout-side .pokemon-sprite {
       height: calc(var(--trainer-h) * 0.75);
       z-index: 2;
-      margin-left: 4px;
-      margin-bottom: 1px;
+      left: -22px;
+      bottom: 0;
     }
 
     .pokemon-fallback {
-      min-width: 68px;
-      padding: 6px 10px;
+      min-width: 74px;
+      padding: 7px 11px;
       border-radius: 10px;
       border: 1px solid rgba(96, 165, 250, 0.35);
-      background: rgba(30, 41, 59, 0.88);
+      background: rgba(30, 41, 59, 0.9);
       color: #e2e8f0;
       display: inline-flex;
       flex-direction: column;
@@ -536,16 +582,17 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       position: relative;
+      left: -14px;
       z-index: 3;
     }
 
     .sprite-status {
       position: absolute;
-      bottom: 5px;
+      bottom: 6px;
       right: 12px;
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
       z-index: 4;
@@ -556,8 +603,9 @@
       width: 100%;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     }
 
     .header-row {
@@ -573,33 +621,33 @@
     .title-group h1 {
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .title-group p {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 3px;
     }
 
     .grade-box {
-      border: 2px solid var(--accent);
-      background: rgba(239, 68, 68, 0.12);
+      border: 1.5px solid rgba(239, 68, 68, 0.7);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(239, 68, 68, 0.08) 100%);
       color: #fca5a5;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 6px 10px;
       text-align: center;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       line-height: 1.25;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       flex-shrink: 0;
     }
 
     .section-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #60a5fa;
@@ -616,7 +664,7 @@
 
     .field-text {
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: #cbd5e1;
       font-style: italic;
     }
@@ -634,15 +682,15 @@
 
     .note-text {
       font-size: 14.5px;
-      line-height: 1.65;
+      line-height: 1.66;
       color: var(--text);
     }
 
     /* Roster Preview Trigger */
     .roster-trigger {
       width: 100%;
-      background: transparent;
-      border: 1px dashed var(--border);
+      background: rgba(20, 25, 38, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
       color: var(--muted);
       border-radius: 12px;
       padding: 12px;
@@ -654,9 +702,9 @@
     }
 
     .roster-trigger:hover {
-      border-color: #60a5fa;
+      border-color: var(--border-strong);
       color: var(--text);
-      background: rgba(24, 28, 38, 0.6);
+      background: rgba(24, 28, 38, 0.85);
     }
 
     /* Modal Overlay for Roster Preview */
@@ -686,7 +734,7 @@
       width: 100%;
       max-width: 440px;
       max-height: 82vh;
-      background: var(--panel);
+      background: var(--panel-solid);
       border: 1px solid var(--border);
       border-radius: 16px;
       display: flex;
@@ -804,7 +852,10 @@
   <!-- DETAIL VIEW (Shown when scanning ?id=01 to ?id=07) -->
   <div class="container hidden" id="detail-view">
     <div class="top-bar">
-      <span id="cert-id">CERT #2026-001</span>
+      <div class="top-left">
+        <a class="back-link" href="./">← Roster</a>
+        <span id="cert-id">CERT #2026-001</span>
+      </div>
       <span class="verified-badge"><span class="dot"></span> VERIFIED ORIGINAL</span>
     </div>
 
@@ -1064,7 +1115,7 @@
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
-      // Apply layout class (small = 25% in front, big = 1.35x behind, side = 75% closely beside)
+      // Apply layout class (small = 25% in front, big = 1.35x behind, side = 75% overlapping beside)
       const companionStageEl = document.getElementById("companion-stage");
       companionStageEl.classList.remove("layout-small", "layout-big", "layout-side");
       companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
