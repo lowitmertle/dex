@@ -478,7 +478,7 @@
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (LARGE SCALE + REAL DEPTH OVERLAP)
+       COMPANION SPRITE STAGE (TIGHT CENTER OVERLAP + CUSTOM SCALE)
        ============================================================ */
     .companion-stage {
       width: 100%;
@@ -512,6 +512,16 @@
       z-index: 0;
     }
 
+    .sprite-pair {
+      position: relative;
+      width: 240px;
+      height: 210px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1;
+    }
+
     .sprite-img {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
@@ -521,52 +531,60 @@
     }
 
     .trainer-sprite {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
       height: var(--trainer-h);
-      position: relative;
+      transform: translateX(-54%);
       z-index: 2;
-      flex-shrink: 0;
     }
 
     .pokemon-sprite {
-      position: relative;
-      flex-shrink: 0;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
     }
 
-    /* Small Pokémon (Marill, Charmander): 25% of trainer height (~39px), in FRONT */
-    .companion-stage.layout-small .trainer-sprite {
-      left: -8px;
-    }
+    /* Small Pokémon (Marill, Charmander): 25% of trainer height, centered right in front */
     .companion-stage.layout-small .pokemon-sprite {
       height: calc(var(--trainer-h) * 0.25);
+      transform: translateX(-34%);
       z-index: 3;
-      left: -26px;
-      bottom: 0;
     }
 
-    /* Big Pokémon (Rayquaza, Arcanine, Butterfree, Snorlax): 1.35x trainer height (~210px), BEHIND */
-    .companion-stage.layout-big .trainer-sprite {
-      left: -22px;
-    }
+    /* Big Pokémon (Rayquaza, Arcanine, Snorlax): 1.35x trainer height, centered right behind */
     .companion-stage.layout-big .pokemon-sprite {
       height: calc(var(--trainer-h) * 1.35);
-      z-index: 1;
-      left: -48px;
+      transform: translateX(-46%);
       bottom: 4px;
+      z-index: 1;
       opacity: 0.94;
     }
 
-    /* Amoonguss: 75% of trainer height (~117px), closely overlapping side-by-side */
+    /* Medium Pokémon (Butterfree): 1.0x trainer height, centered right behind */
+    .companion-stage.layout-medium .pokemon-sprite {
+      height: calc(var(--trainer-h) * 1.0);
+      transform: translateX(-45%);
+      bottom: 2px;
+      z-index: 1;
+      opacity: 0.95;
+    }
+
+    /* Amoonguss: 75% of trainer height, closely overlapping side-by-side */
     .companion-stage.layout-side .trainer-sprite {
-      left: -6px;
+      transform: translateX(-66%);
     }
     .companion-stage.layout-side .pokemon-sprite {
       height: calc(var(--trainer-h) * 0.75);
+      transform: translateX(-18%);
       z-index: 2;
-      left: -22px;
-      bottom: 0;
     }
 
     .pokemon-fallback {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-35%);
       min-width: 74px;
       padding: 7px 11px;
       border-radius: 10px;
@@ -581,8 +599,6 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      position: relative;
-      left: -14px;
       z-index: 3;
     }
 
@@ -891,10 +907,12 @@
     </div>
 
     <div class="companion-stage layout-side" id="companion-stage">
-      <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
-      <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
-      <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
-        <span id="pokemon-fallback-name">POKÉMON</span>
+      <div class="sprite-pair">
+        <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
+        <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
+        <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
+          <span id="pokemon-fallback-name">POKÉMON</span>
+        </div>
       </div>
       <span class="sprite-status" id="sprite-status">LOCAL BW2 GIF</span>
     </div>
@@ -1019,7 +1037,7 @@
         cert: "CERT #2026-005",
         dexNo: "005",
         holoStyle: "reverse",
-        spriteLayout: "big",
+        spriteLayout: "medium",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
@@ -1115,9 +1133,9 @@
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
 
-      // Apply layout class (small = 25% in front, big = 1.35x behind, side = 75% overlapping beside)
+      // Apply layout class (small = 25% in front, medium = 1.0x behind, big = 1.35x behind, side = 75% closely overlapping)
       const companionStageEl = document.getElementById("companion-stage");
-      companionStageEl.classList.remove("layout-small", "layout-big", "layout-side");
+      companionStageEl.classList.remove("layout-small", "layout-medium", "layout-big", "layout-side");
       companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
 
       // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
