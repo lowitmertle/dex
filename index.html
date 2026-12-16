@@ -22,6 +22,7 @@
       --hyp: 0;
       --foil-opacity: 0.25;
       --glare-opacity: 0;
+      --trainer-h: 116px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -443,18 +444,20 @@
       color: #86efac;
     }
 
-    /* Companion Sprite Stage (Static Trainer + Animated Pokémon GIF) */
+    /* ============================================================
+       COMPANION SPRITE STAGE (CUSTOM SCALE & DEPTH PER POKEMON)
+       ============================================================ */
     .companion-stage {
       width: 100%;
-      min-height: 128px;
+      min-height: 176px;
       background: linear-gradient(180deg, rgba(24, 28, 38, 0.78) 0%, rgba(15, 23, 42, 0.96) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 18px 22px;
+      padding: 14px 20px 24px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 26px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
     }
@@ -462,49 +465,78 @@
     .companion-stage::after {
       content: "";
       position: absolute;
-      left: 14%;
-      right: 14%;
-      bottom: 18px;
-      height: 10px;
+      left: 12%;
+      right: 12%;
+      bottom: 20px;
+      height: 11px;
       border-radius: 999px;
       background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.28) 0%, transparent 72%);
       pointer-events: none;
+      z-index: 0;
     }
 
     .sprite-img {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
-      height: 96px;
       width: auto;
       object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .trainer-sprite {
+      height: var(--trainer-h);
       position: relative;
-      z-index: 1;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+      z-index: 2;
+      flex-shrink: 0;
     }
 
     .pokemon-sprite {
-      height: 88px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Small Pokémon (Marill, Charmander): 25% of trainer height, in front */
+    .companion-stage.layout-small .pokemon-sprite {
+      height: calc(var(--trainer-h) * 0.25);
+      z-index: 3;
+      margin-left: -18px;
+      margin-bottom: 2px;
+    }
+
+    /* Big Pokémon (Rayquaza, Arcanine, Butterfree, Snorlax): 1.35x trainer height, behind */
+    .companion-stage.layout-big .pokemon-sprite {
+      height: calc(var(--trainer-h) * 1.35);
+      z-index: 1;
+      margin-left: -34px;
+      margin-bottom: 6px;
+      opacity: 0.92;
+    }
+
+    /* Amoonguss: 75% of trainer height, closely side-by-side */
+    .companion-stage.layout-side .pokemon-sprite {
+      height: calc(var(--trainer-h) * 0.75);
+      z-index: 2;
+      margin-left: 4px;
+      margin-bottom: 1px;
     }
 
     .pokemon-fallback {
-      height: 88px;
-      min-width: 88px;
-      padding: 0 12px;
-      border-radius: 12px;
+      min-width: 68px;
+      padding: 6px 10px;
+      border-radius: 10px;
       border: 1px solid rgba(96, 165, 250, 0.35);
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.88);
       color: #e2e8f0;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       position: relative;
-      z-index: 1;
+      z-index: 3;
     }
 
     .sprite-status {
@@ -516,7 +548,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
-      z-index: 2;
+      z-index: 4;
     }
 
     /* Info Panels */
@@ -807,7 +839,7 @@
       <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
     </div>
 
-    <div class="companion-stage" id="companion-stage">
+    <div class="companion-stage layout-side" id="companion-stage">
       <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
       <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
       <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
@@ -860,6 +892,7 @@
         cert: "CERT #2026-001",
         dexNo: "001",
         holoStyle: "reverse",
+        spriteLayout: "side",
         recipient: "Archie",
         title: "ARCHIE'S AMOONGUSS",
         meta: "2023 POKÉMON SVI EN • 011/198 • REVERSE HOLO",
@@ -878,6 +911,7 @@
         cert: "CERT #2026-002",
         dexNo: "002",
         holoStyle: "reverse",
+        spriteLayout: "small",
         recipient: "Luna",
         title: "LUNA'S MARILL",
         meta: "2023 POKÉMON PAL EN • 044/193 • REVERSE HOLO",
@@ -896,6 +930,7 @@
         cert: "CERT #2026-003",
         dexNo: "003",
         holoStyle: "galaxy",
+        spriteLayout: "big",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
         meta: "2026 POKÉMON ASC EN • 153/217 • FRIEND BALL HOLO",
@@ -914,6 +949,7 @@
         cert: "CERT #2026-004",
         dexNo: "004",
         holoStyle: "reverse",
+        spriteLayout: "big",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
         meta: "2023 POKÉMON MEW EN • 059/165 • REVERSE HOLO",
@@ -932,6 +968,7 @@
         cert: "CERT #2026-005",
         dexNo: "005",
         holoStyle: "reverse",
+        spriteLayout: "big",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
         meta: "2023 POKÉMON OBF EN • 003/197 • REVERSE HOLO",
@@ -950,6 +987,7 @@
         cert: "CERT #2026-006",
         dexNo: "006",
         holoStyle: "reverse",
+        spriteLayout: "small",
         recipient: "Bianca",
         title: "BIANCA'S CHARMANDER",
         meta: "2023 POKÉMON MEW EN • 004/165 • REVERSE HOLO",
@@ -968,6 +1006,7 @@
         cert: "CERT #2026-007",
         dexNo: "007",
         holoStyle: "reverse",
+        spriteLayout: "big",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
         meta: "2023 POKÉMON MEW EN • 143/165 • REVERSE HOLO",
@@ -1024,6 +1063,11 @@
       document.getElementById("field-text").textContent = data.field;
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
+
+      // Apply layout class (small = 25% in front, big = 1.35x behind, side = 75% closely beside)
+      const companionStageEl = document.getElementById("companion-stage");
+      companionStageEl.classList.remove("layout-small", "layout-big", "layout-side");
+      companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
 
       // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
       const trainerSpriteEl = document.getElementById("trainer-sprite");
