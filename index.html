@@ -1824,7 +1824,7 @@
         if (playToken !== currentPlayToken) return;
         if (activePlayIsRare || activePlayHasSkippedIntro) return;
 
-        const targetOffset = 1.0;
+        const targetOffset = 0.25;
         if (Number.isFinite(cryAudio.duration) && cryAudio.duration > 0) {
           if (cryAudio.duration > targetOffset + 0.1) {
             try {
