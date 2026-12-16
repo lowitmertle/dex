@@ -446,7 +446,7 @@
     /* Companion Sprite Stage (Static Trainer + Animated Pokémon GIF) */
     .companion-stage {
       width: 100%;
-      min-height: 120px;
+      min-height: 128px;
       background: linear-gradient(180deg, rgba(24, 28, 38, 0.78) 0%, rgba(15, 23, 42, 0.96) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -474,7 +474,7 @@
     .sprite-img {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
-      height: 94px;
+      height: 96px;
       width: auto;
       object-fit: contain;
       position: relative;
@@ -483,7 +483,28 @@
     }
 
     .pokemon-sprite {
-      height: 76px;
+      height: 88px;
+    }
+
+    .pokemon-fallback {
+      height: 88px;
+      min-width: 88px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
     }
 
     .sprite-status {
@@ -789,7 +810,10 @@
     <div class="companion-stage" id="companion-stage">
       <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
       <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
-      <span class="sprite-status" id="sprite-status">GEN 5 ANIMATED</span>
+      <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
+        <span id="pokemon-fallback-name">POKÉMON</span>
+      </div>
+      <span class="sprite-status" id="sprite-status">LOCAL BW2 GIF</span>
     </div>
 
     <div class="panel">
@@ -844,6 +868,7 @@
         img: "images/01.png",
         trainerImg: "images/ARCHIE-TRAINER.PNG",
         pokemonSlug: "amoonguss",
+        pokemonLabel: "AMOONGUSS",
         brief: "Amoonguss, the Mushroom Pokémon. Camouflaged to strangers, theatrical and expressive among trusted company.",
         habitat: "Field Observation • Forest Floors & Shaded Clearings",
         field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
@@ -861,6 +886,7 @@
         img: "images/02.png",
         trainerImg: "images/LUNA-TRAINER.PNG",
         pokemonSlug: "marill",
+        pokemonLabel: "MARILL",
         brief: "Marill, the Aqua Mouse Pokémon. Reads subtle shifts in fast currents while staying completely steady on course.",
         habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
         field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
@@ -878,6 +904,7 @@
         img: "images/03.png",
         trainerImg: "images/ADRIAN-TRAINER.PNG",
         pokemonSlug: "rayquaza",
+        pokemonLabel: "RAYQUAZA",
         brief: "Rayquaza, the Sky High Pokémon. Silent in the upper stratosphere until a rare, unforgettable descent.",
         habitat: "Field Observation • The Ozone Layer",
         field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
@@ -895,6 +922,7 @@
         img: "images/04.png",
         trainerImg: "images/RYAN-TRAINER.PNG",
         pokemonSlug: "arcanine",
+        pokemonLabel: "ARCANINE",
         brief: "Arcanine, the Legendary Pokémon. Leads the pack across unfamiliar terrain with unshakable patience.",
         habitat: "Field Observation • Open Grasslands & Highland Trails",
         field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
@@ -912,6 +940,7 @@
         img: "images/05.png",
         trainerImg: "images/ED-TRAINER.PNG",
         pokemonSlug: "butterfree",
+        pokemonLabel: "BUTTERFREE",
         brief: "Butterfree, the Butterfly Pokémon. Bold in flight, scattering clouds of stinging powders along its path.",
         habitat: "Field Observation • Sunlit Meadows & Open Canopies",
         field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it releases clouds of fine, stinging powders that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
@@ -929,6 +958,7 @@
         img: "images/06.png",
         trainerImg: "images/BIANCA-TRAINER.PNG",
         pokemonSlug: "charmander",
+        pokemonLabel: "CHARMANDER",
         brief: "Charmander, the Lizard Pokémon. Its tail flame flares brightly in lively company and warms the clearing.",
         habitat: "Field Observation • Rocky Crags & Warm Valleys",
         field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
@@ -946,6 +976,7 @@
         img: "images/07.png",
         trainerImg: "images/ERIN-TRAINER.PNG",
         pokemonSlug: "snorlax",
+        pokemonLabel: "SNORLAX",
         brief: "Snorlax, the Sleeping Pokémon. Alternates between unbothered rest and brisk bursts of snack-seeking energy.",
         habitat: "Field Observation • Forest Clearings & Riverbanks",
         field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
@@ -997,6 +1028,8 @@
       // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
       const trainerSpriteEl = document.getElementById("trainer-sprite");
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
+      const pokemonFallbackEl = document.getElementById("pokemon-fallback");
+      const pokemonFallbackNameEl = document.getElementById("pokemon-fallback-name");
       const spriteStatusEl = document.getElementById("sprite-status");
 
       const baseTrainerPath = data.trainerImg.replace(/\.(png|jpg|jpeg)$/i, "");
@@ -1021,10 +1054,12 @@
       trainerSpriteEl.alt = `${data.recipient} Trainer Sprite`;
 
       const slug = data.pokemonSlug;
+      pokemonFallbackNameEl.textContent = data.pokemonLabel || slug.toUpperCase();
+
       const pokemonCandidates = [
+        { src: `images/${slug}.gif`, label: "LOCAL BW2 GIF" },
+        { src: `images/${slug.toUpperCase()}.GIF`, label: "LOCAL BW2 GIF" },
         { src: `${GEN5_ANI}${slug}.gif`, label: "GEN 5 ANIMATED" },
-        { src: `images/${slug}.gif`, label: "LOCAL ANIMATED GIF" },
-        { src: `images/${slug.toUpperCase()}.GIF`, label: "LOCAL ANIMATED GIF" },
         { src: `${GEN5_STATIC}${slug}.png`, label: "GEN 5 SPRITE" },
         { src: `images/${slug}.png`, label: "LOCAL SPRITE" }
       ];
@@ -1032,10 +1067,12 @@
       function loadPokemonSprite(idx) {
         if (idx >= pokemonCandidates.length) {
           pokemonSpriteEl.classList.add("hidden");
-          spriteStatusEl.textContent = "SPRITE OFFLINE";
+          pokemonFallbackEl.classList.remove("hidden");
+          spriteStatusEl.textContent = "AWAITING GIF";
           return;
         }
         const candidate = pokemonCandidates[idx];
+        pokemonFallbackEl.classList.add("hidden");
         pokemonSpriteEl.classList.remove("hidden");
         pokemonSpriteEl.onload = () => {
           spriteStatusEl.textContent = candidate.label;
