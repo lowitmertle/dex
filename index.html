@@ -4,16 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Team Stefan Pokédex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e17;
-      --panel: rgba(20, 25, 38, 0.9);
-      --panel-solid: #141926;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(96, 165, 250, 0.42);
+      --bg: #14090c;
+      --dex-red: #c81e2b;
+      --dex-red-dark: #7f1119;
+      --dex-bezel: #1b222c;
+      --panel: #121821;
+      --panel-screen: #0d161b;
+      --panel-solid: #141b26;
+      --border: rgba(248, 250, 252, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.5);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #ef4444;
+      --muted: #9fb0c3;
+      --lens-cyan: #38bdf8;
+      --font-pixel: "Press Start 2P", monospace;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --rx: 0deg;
       --ry: 0deg;
       --flip: 0deg;
@@ -32,67 +41,126 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       background:
-        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% -8%, rgba(220, 38, 38, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 82% 16%, rgba(56, 189, 248, 0.12) 0%, transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 56px;
+      padding: 22px 16px 56px;
     }
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 444px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .hidden { display: none !important; }
 
+    /* ============================================================
+       POKÉDEX CASING & HEADER ACCENTS
+       ============================================================ */
+    .dex-shell {
+      width: 100%;
+      background: linear-gradient(180deg, var(--dex-red) 0%, var(--dex-red-dark) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 2px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .dex-top-lights {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .dex-lens-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dex-main-lens {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #e0f2fe 0%, #38bdf8 45%, #0369a1 100%);
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+    }
+
+    .dex-mini-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.45);
+    }
+
+    .dex-mini-led.red { background: #fb7185; box-shadow: 0 0 6px rgba(251, 113, 133, 0.7); }
+    .dex-mini-led.yellow { background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, 0.7); }
+    .dex-mini-led.green { background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.7); }
+
+    .dex-model-tag {
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.85);
+      text-transform: uppercase;
+    }
+
     /* Hub View Styles */
     .hub-header {
       width: 100%;
-      background: linear-gradient(180deg, rgba(28, 35, 52, 0.95) 0%, rgba(18, 23, 35, 0.95) 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 18px;
+      background: var(--panel-screen);
+      border: 2px solid var(--dex-bezel);
+      border-radius: 14px;
+      padding: 18px 16px;
       text-align: center;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
     }
 
     .hub-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #4ade80;
-      background: rgba(74, 222, 128, 0.09);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      padding: 4px 10px;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 5px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     .hub-header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-family: var(--font-pixel);
+      font-size: 15px;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
     }
 
     .hub-header p {
       font-size: 13px;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 8px;
     }
 
     .hub-grid {
@@ -100,26 +168,27 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+      margin-top: 12px;
     }
 
     .hub-card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 10px;
       text-decoration: none;
       color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .hub-card:hover {
       transform: translateY(-3px);
       border-color: var(--border-strong);
-      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
     }
 
     .hub-thumb-wrap {
@@ -152,31 +221,31 @@
     }
 
     .hub-cert {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-family: var(--font-pixel);
+      font-size: 7.5px;
+      line-height: 1.4;
       color: var(--muted);
       padding: 0 2px;
     }
 
     .hub-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.25;
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      line-height: 1.45;
       padding: 0 2px;
     }
 
     .hub-tag {
       align-self: flex-start;
-      font-size: 9px;
-      font-weight: 800;
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      line-height: 1.3;
       color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.36);
-      padding: 2.5px 7px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 7px;
       border-radius: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     /* Single Card Detail View Styles */
@@ -185,41 +254,48 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
+      gap: 8px;
+      background: var(--panel-screen);
+      border: 2px solid var(--dex-bezel);
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 11.5px;
-      letter-spacing: 0.06em;
+      padding: 10px 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
     }
 
     .top-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .back-link {
-      color: #93c5fd;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      color: #7dd3fc;
       text-decoration: none;
-      font-weight: 700;
-      background: rgba(96, 165, 250, 0.1);
-      border: 1px solid rgba(96, 165, 250, 0.28);
-      padding: 3px 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 8px;
       border-radius: 7px;
       transition: background 0.15s ease;
     }
 
     .back-link:hover {
-      background: rgba(96, 165, 250, 0.2);
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    #cert-id {
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      color: #cbd5e1;
     }
 
     .verified-badge {
+      font-family: var(--font-pixel);
+      font-size: 7.5px;
       color: #4ade80;
-      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -231,6 +307,7 @@
       border-radius: 50%;
       background: #4ade80;
       box-shadow: 0 0 8px #4ade80;
+      flex-shrink: 0;
     }
 
     /* 3D Interactive Double-Sided Card */
@@ -268,7 +345,7 @@
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
       background: #1e2433;
       isolation: isolate;
     }
@@ -424,9 +501,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #e2e8f0;
       pointer-events: none;
@@ -439,7 +516,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: -6px;
+      margin-top: -4px;
     }
 
     .hint {
@@ -448,19 +525,20 @@
     }
 
     .pill-btn {
-      background: rgba(96, 165, 250, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #93c5fd;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 11px;
+      font-family: var(--font-pixel);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-size: 8px;
+      line-height: 1.3;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .pill-btn:hover {
-      background: rgba(96, 165, 250, 0.22);
+      background: rgba(56, 189, 248, 0.22);
     }
 
     .pill-btn.flip-btn {
@@ -473,42 +551,22 @@
       background: rgba(251, 191, 36, 0.24);
     }
 
-    .pill-btn.cry-btn {
-      background: rgba(244, 114, 182, 0.14);
-      border-color: rgba(244, 114, 182, 0.42);
-      color: #f9a8d4;
-    }
-
-    .pill-btn.cry-btn:hover {
-      background: rgba(244, 114, 182, 0.24);
-    }
-
-    .pill-btn.game-btn {
-      background: rgba(168, 85, 247, 0.15);
-      border-color: rgba(168, 85, 247, 0.45);
-      color: #d8b4fe;
-    }
-
-    .pill-btn.game-btn:hover {
-      background: rgba(168, 85, 247, 0.25);
-    }
-
     .pill-btn.active {
       background: rgba(74, 222, 128, 0.15);
-      border-color: rgba(74, 222, 128, 0.4);
+      border-color: rgba(74, 222, 128, 0.42);
       color: #86efac;
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (CUSTOM SCALES, BACKGROUNDS & CATCH GAME)
+       COMPANION SPRITE STAGE (CUSTOM SCALES & BACKGROUNDS)
        ============================================================ */
     .companion-card {
       width: 100%;
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 2px solid var(--dex-bezel);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .companion-stage {
@@ -565,11 +623,6 @@
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
-      transition: transform 0.16s ease;
-    }
-
-    .sprite-img.cry-bounce {
-      transform: translateY(-8px) scale(1.06);
     }
 
     .trainer-sprite {
@@ -646,204 +699,6 @@
       z-index: 2;
     }
 
-    /* Let's Go / Messenger Throw Catch Mode */
-    .companion-stage.game-active {
-      min-height: 320px;
-      padding: 14px 14px 18px;
-      align-items: stretch;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    .companion-stage.game-active::after {
-      display: none;
-    }
-
-    .companion-stage.game-active .sprite-pair,
-    .companion-stage.game-active .trainer-sprite,
-    .companion-stage.game-active .sprite-status {
-      display: none;
-    }
-
-    .catch-arena {
-      position: relative;
-      width: 100%;
-      height: 292px;
-      z-index: 2;
-    }
-
-    .catch-target {
-      position: absolute;
-      left: var(--tx, 50%);
-      top: var(--ty, 42%);
-      transform: translate(-50%, -50%) scale(var(--tscale, 1));
-      width: 86px;
-      height: 86px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
-
-    .catch-target.popping {
-      opacity: 0;
-    }
-
-    .catch-ring {
-      position: absolute;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 2.5px solid #4ade80;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
-      transform: scale(var(--ring, 1));
-      pointer-events: none;
-    }
-
-    .catch-sprite {
-      max-width: 74px;
-      max-height: 74px;
-      width: auto;
-      height: auto;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
-      pointer-events: none;
-    }
-
-    .aim-line {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .poke-ball {
-      position: absolute;
-      left: var(--bx, 50%);
-      top: var(--by, 84%);
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      margin-top: -14px;
-      border-radius: 50%;
-      background: linear-gradient(
-        to bottom,
-        #ef4444 0% 45%,
-        #111827 45% 55%,
-        #f8fafc 55% 100%
-      );
-      border: 2px solid #0f172a;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
-      z-index: 4;
-      pointer-events: none;
-      transform: scale(var(--bscale, 1)) rotate(var(--brot, 0deg));
-    }
-
-    .poke-ball::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 8px;
-      height: 8px;
-      margin-left: -4px;
-      margin-top: -4px;
-      border-radius: 50%;
-      background: #f8fafc;
-      border: 2px solid #111827;
-    }
-
-    .catch-callout {
-      position: absolute;
-      left: var(--cx, 50%);
-      top: var(--cy, 38%);
-      transform: translate(-50%, -50%);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fde047;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-      pointer-events: none;
-      z-index: 5;
-      white-space: nowrap;
-    }
-
-    .game-hud {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      z-index: 6;
-      pointer-events: none;
-    }
-
-    .game-pill {
-      background: rgba(11, 14, 23, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .throw-tip {
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(248, 250, 252, 0.78);
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .game-banner {
-      position: absolute;
-      inset: 0;
-      background: rgba(9, 12, 20, 0.76);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 16px;
-      text-align: center;
-      z-index: 7;
-    }
-
-    .game-banner strong {
-      font-size: 15px;
-      letter-spacing: 0.03em;
-    }
-
-    .game-banner span {
-      font-size: 12px;
-      color: #cbd5e1;
-      max-width: 280px;
-    }
-
-    .game-banner-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
     .pokemon-fallback {
       position: absolute;
       bottom: 8px;
@@ -859,44 +714,44 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-family: var(--font-pixel);
+      font-size: 8px;
       text-transform: uppercase;
       z-index: 3;
     }
 
     .sprite-status {
       position: absolute;
-      bottom: 6px;
+      bottom: 7px;
       right: 12px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-family: var(--font-pixel);
+      font-size: 7px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--muted);
-      z-index: 4;
+      z-index: 2;
     }
 
     /* Dedicated Sprite Field Note Strip */
     .sprite-field-box {
       padding: 12px 16px 14px;
       border-top: 1px solid var(--border);
-      background: rgba(12, 16, 26, 0.65);
+      background: var(--panel-screen);
     }
 
     .sprite-field-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #38bdf8;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .sprite-field-text {
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.55;
       color: #cbd5e1;
     }
 
@@ -904,10 +759,10 @@
     .panel {
       width: 100%;
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 2px solid var(--dex-bezel);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .header-row {
@@ -921,52 +776,53 @@
     }
 
     .title-group h1 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.01em;
+      font-family: var(--font-pixel);
+      font-size: 13px;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
     }
 
     .title-group p {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 6px;
     }
 
     .grade-box {
-      border: 1.5px solid rgba(239, 68, 68, 0.7);
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(239, 68, 68, 0.08) 100%);
+      font-family: var(--font-pixel);
+      border: 1.5px solid rgba(239, 68, 68, 0.72);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.08) 100%);
       color: #fca5a5;
       border-radius: 9px;
-      padding: 6px 10px;
+      padding: 7px 9px;
       text-align: center;
-      font-size: 10.5px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: 0.06em;
+      font-size: 7.5px;
+      line-height: 1.45;
       text-transform: uppercase;
       flex-shrink: 0;
     }
 
     .section-label {
-      font-size: 11px;
-      font-weight: 800;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      line-height: 1.45;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: #60a5fa;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .dex-number {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      font-family: var(--font-pixel);
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
       color: #94a3b8;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .field-text {
       font-size: 14px;
-      line-height: 1.62;
+      line-height: 1.65;
       color: #cbd5e1;
       font-style: italic;
     }
@@ -979,26 +835,27 @@
 
     .note-box .section-label {
       color: #fbbf24;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .note-text {
       font-size: 14.5px;
-      line-height: 1.66;
+      line-height: 1.68;
       color: var(--text);
     }
 
     /* Roster Preview Trigger */
     .roster-trigger {
+      font-family: var(--font-pixel);
       width: 100%;
-      background: rgba(20, 25, 38, 0.55);
-      border: 1px dashed rgba(148, 163, 184, 0.28);
+      background: var(--panel-screen);
+      border: 1.5px dashed rgba(148, 163, 184, 0.34);
       color: var(--muted);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      padding: 13px 12px;
+      font-size: 8.5px;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -1006,14 +863,14 @@
     .roster-trigger:hover {
       border-color: var(--border-strong);
       color: var(--text);
-      background: rgba(24, 28, 38, 0.85);
+      background: rgba(18, 28, 38, 0.95);
     }
 
     /* Modal Overlay for Roster Preview */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 11, 16, 0.84);
+      background: rgba(9, 11, 16, 0.85);
       backdrop-filter: blur(6px);
       display: none;
       justify-content: center;
@@ -1037,7 +894,7 @@
       max-width: 440px;
       max-height: 82vh;
       background: var(--panel-solid);
-      border: 1px solid var(--border);
+      border: 2px solid var(--dex-red);
       border-radius: 16px;
       display: flex;
       flex-direction: column;
@@ -1051,17 +908,18 @@
       align-items: center;
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
+      background: rgba(200, 30, 43, 0.16);
     }
 
     .modal-header h2 {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      line-height: 1.45;
       text-transform: uppercase;
     }
 
     .close-btn {
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.14);
       border: none;
       color: var(--text);
       width: 28px;
@@ -1109,24 +967,26 @@
 
     .roster-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
     }
 
     .roster-name {
-      font-size: 13.5px;
-      font-weight: 800;
+      font-family: var(--font-pixel);
+      font-size: 8.5px;
+      line-height: 1.45;
       color: var(--text);
     }
 
     .roster-tag {
-      font-size: 9.5px;
-      font-weight: 700;
+      font-family: var(--font-pixel);
+      font-size: 6.5px;
+      line-height: 1.3;
       color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 2px 6px;
+      padding: 3px 6px;
       border-radius: 5px;
       text-transform: uppercase;
       white-space: nowrap;
@@ -1136,29 +996,51 @@
       font-size: 12px;
       line-height: 1.45;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <!-- HUB VIEW (Shown when opening /dex/ without ?id=) -->
   <div class="container hidden" id="hub-view">
-    <div class="hub-header">
-      <div class="hub-badge"><span class="dot"></span> TEAM STEFAN 2026 • POKÉDEX REGISTRY</div>
-      <h1>Team Stefan Pokédex</h1>
-      <p>Select a specimen below to inspect its 3D card &amp; verification log</p>
+    <div class="dex-shell">
+      <div class="dex-top-lights">
+        <div class="dex-lens-group">
+          <span class="dex-main-lens"></span>
+          <span class="dex-mini-led red"></span>
+          <span class="dex-mini-led yellow"></span>
+          <span class="dex-mini-led green"></span>
+        </div>
+        <span class="dex-model-tag">DEX MK-IV</span>
+      </div>
+      <div class="hub-header">
+        <div class="hub-badge"><span class="dot"></span> TEAM STEFAN 2026 • REGISTRY</div>
+        <h1>Team Stefan Pokédex</h1>
+        <p>Select a specimen below to inspect its 3D card &amp; verification log</p>
+      </div>
+      <div class="hub-grid" id="hub-grid"></div>
     </div>
-    <div class="hub-grid" id="hub-grid"></div>
   </div>
 
   <!-- DETAIL VIEW (Shown when scanning ?id=01 to ?id=07) -->
   <div class="container hidden" id="detail-view">
-    <div class="top-bar">
-      <div class="top-left">
-        <a class="back-link" href="./">← Roster</a>
-        <span id="cert-id">CERT #2026-001</span>
+    <div class="dex-shell">
+      <div class="dex-top-lights">
+        <div class="dex-lens-group">
+          <span class="dex-main-lens"></span>
+          <span class="dex-mini-led red"></span>
+          <span class="dex-mini-led yellow"></span>
+          <span class="dex-mini-led green"></span>
+        </div>
+        <span class="dex-model-tag">DEX MK-IV</span>
       </div>
-      <span class="verified-badge"><span class="dot"></span> VERIFIED ORIGINAL</span>
+      <div class="top-bar">
+        <div class="top-left">
+          <a class="back-link" href="./">← Roster</a>
+          <span id="cert-id">CERT #2026-001</span>
+        </div>
+        <span class="verified-badge"><span class="dot"></span> VERIFIED</span>
+      </div>
     </div>
 
     <div class="stage" id="stage">
@@ -1189,18 +1071,11 @@
     <div class="controls-row">
       <span class="hint" id="tilt-hint">Drag to tilt</span>
       <button class="pill-btn flip-btn hidden" id="flip-btn" type="button">Flip to Trainer Photo</button>
-      <button class="pill-btn cry-btn" id="cry-btn" type="button">🔊 Pokédex Cry</button>
-      <button class="pill-btn game-btn" id="game-btn" type="button">⚾ Catch Game</button>
       <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
     </div>
 
     <div class="companion-card">
       <div class="companion-stage layout-side" id="companion-stage">
-        <div class="game-hud hidden" id="game-hud">
-          <span class="game-pill" id="game-score">CAUGHT: 0</span>
-          <span class="game-pill" id="game-time">TIME: 15S</span>
-        </div>
-
         <div class="sprite-pair">
           <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
           <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
@@ -1208,29 +1083,6 @@
             <span id="pokemon-fallback-name">POKÉMON</span>
           </div>
         </div>
-
-        <div class="catch-arena hidden" id="catch-arena">
-          <svg class="aim-line" id="aim-line" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <line id="aim-line-seg" x1="50" y1="84" x2="50" y2="84" stroke="rgba(255,255,255,0.65)" stroke-width="0.9" stroke-dasharray="2,2" />
-          </svg>
-          <div class="catch-target" id="catch-target">
-            <div class="catch-ring" id="catch-ring"></div>
-            <img id="catch-sprite" class="catch-sprite" src="" alt="Catch Target" />
-          </div>
-          <div class="poke-ball" id="poke-ball"></div>
-          <div class="catch-callout hidden" id="catch-callout">GREAT!</div>
-          <div class="throw-tip" id="throw-tip">Flick up from the Poké Ball or tap where to throw</div>
-        </div>
-
-        <div class="game-banner hidden" id="game-banner">
-          <strong id="game-banner-title">LET'S GO CATCH</strong>
-          <span id="game-banner-sub">Pokémon pop up in different sizes &amp; spots—flick or tap a Poké Ball to catch as many as you can!</span>
-          <div class="game-banner-actions">
-            <button class="pill-btn active" id="game-start-btn" type="button">Start Round</button>
-            <button class="pill-btn" id="game-exit-btn" type="button">Exit Game</button>
-          </div>
-        </div>
-
         <span class="sprite-status" id="sprite-status">LOCAL BW2 GIF</span>
       </div>
 
@@ -1285,7 +1137,6 @@
         dexNo: "001",
         holoStyle: "reverse",
         spriteLayout: "side",
-        cryPattern: "wobble",
         stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.16), transparent 55%), linear-gradient(180deg, rgba(20, 42, 34, 0.9) 0%, rgba(11, 22, 19, 0.98) 100%)",
         stageGlow: "rgba(74, 222, 128, 0.36)",
         spriteField: "0.75× scale standing right beside Archie—close enough to trade theatrical spore-sways without losing sight of the decoy.",
@@ -1308,7 +1159,6 @@
         dexNo: "002",
         holoStyle: "reverse",
         spriteLayout: "small",
-        cryPattern: "chirp",
         stageBg: "radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.22), transparent 58%), linear-gradient(180deg, rgba(16, 40, 62, 0.92) 0%, rgba(9, 20, 34, 0.98) 100%)",
         stageGlow: "rgba(56, 189, 248, 0.38)",
         spriteField: "0.40× compact forward stance right in front of Luna—quick on its tail-rudder whenever a fresh stream or trend shifts.",
@@ -1331,7 +1181,6 @@
         dexNo: "003",
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
-        cryPattern: "sky",
         stageBg: "radial-gradient(circle at 55% 15%, rgba(52, 211, 153, 0.2), transparent 52%), radial-gradient(circle at 25% 30%, rgba(99, 102, 241, 0.18), transparent 55%), linear-gradient(180deg, rgba(16, 29, 52, 0.94) 0%, rgba(8, 12, 24, 0.99) 100%)",
         stageGlow: "rgba(52, 211, 153, 0.36)",
         spriteField: "1.75× towering background presence behind Adrian—looming quietly from the upper air until a sudden drop.",
@@ -1354,7 +1203,6 @@
         dexNo: "004",
         holoStyle: "reverse",
         spriteLayout: "arcanine",
-        cryPattern: "roar",
         stageBg: "radial-gradient(circle at 60% 25%, rgba(251, 146, 60, 0.2), transparent 56%), linear-gradient(180deg, rgba(46, 27, 20, 0.92) 0%, rgba(18, 13, 18, 0.98) 100%)",
         stageGlow: "rgba(251, 146, 60, 0.38)",
         spriteField: "1.25× sturdy guardian backdrop behind Sir Ryan—steady pack anchor ready to laugh off any pestering.",
@@ -1377,7 +1225,6 @@
         dexNo: "005",
         holoStyle: "reverse",
         spriteLayout: "medium",
-        cryPattern: "flutter",
         stageBg: "radial-gradient(circle at 60% 22%, rgba(192, 132, 252, 0.2), transparent 56%), linear-gradient(180deg, rgba(36, 24, 54, 0.92) 0%, rgba(15, 13, 28, 0.98) 100%)",
         stageGlow: "rgba(192, 132, 252, 0.36)",
         spriteField: "1.0× equal-height wing-span just behind Ed with a slight gap—giving room to beat wings and scatter diva sparkle.",
@@ -1400,7 +1247,6 @@
         dexNo: "006",
         holoStyle: "reverse",
         spriteLayout: "small",
-        cryPattern: "spark",
         stageBg: "radial-gradient(circle at 55% 25%, rgba(251, 113, 133, 0.2), transparent 56%), linear-gradient(180deg, rgba(50, 22, 28, 0.92) 0%, rgba(19, 11, 18, 0.98) 100%)",
         stageGlow: "rgba(251, 113, 133, 0.38)",
         spriteField: "0.40× lively forward stance right in front of Bianca—tail flame warm and ready to match the room's energy.",
@@ -1423,7 +1269,6 @@
         dexNo: "007",
         holoStyle: "reverse",
         spriteLayout: "snorlax",
-        cryPattern: "snore",
         stageBg: "radial-gradient(circle at 60% 25%, rgba(125, 211, 252, 0.18), transparent 56%), linear-gradient(180deg, rgba(22, 34, 52, 0.92) 0%, rgba(11, 16, 26, 0.98) 100%)",
         stageGlow: "rgba(125, 211, 252, 0.35)",
         spriteField: "1.35× heavy backdrop behind Erin with a slightly wider gap—plenty of room for sudden snack bursts and nap resets.",
@@ -1507,7 +1352,6 @@
       // Static Trainer (with case-safe extension fallback) + Pokémon Sprite with reliable fallbacks
       const trainerSpriteEl = document.getElementById("trainer-sprite");
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
-      const catchSpriteEl = document.getElementById("catch-sprite");
       const pokemonFallbackEl = document.getElementById("pokemon-fallback");
       const pokemonFallbackNameEl = document.getElementById("pokemon-fallback-name");
       const spriteStatusEl = document.getElementById("sprite-status");
@@ -1556,7 +1400,6 @@
         pokemonSpriteEl.classList.remove("hidden");
         pokemonSpriteEl.onload = () => {
           spriteStatusEl.textContent = candidate.label;
-          catchSpriteEl.src = candidate.src;
         };
         pokemonSpriteEl.onerror = () => loadPokemonSprite(idx + 1);
         pokemonSpriteEl.src = candidate.src;
@@ -1568,389 +1411,6 @@
       if (data.holoStyle === "galaxy") {
         document.getElementById("card-front").classList.add("holo-galaxy");
       }
-
-      // ============================================================
-      // WEB AUDIO POKÉDEX CRY & SOUND EFFECTS
-      // ============================================================
-      let audioCtx = null;
-      function getAudioContext() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return null;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-        return audioCtx;
-      }
-
-      function playTone(ctx, { type = "square", startFreq, endFreq, startTime, duration, gain = 0.08 }) {
-        const osc = ctx.createOscillator();
-        const amp = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(startFreq, startTime);
-        if (endFreq && endFreq !== startFreq) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), startTime + duration);
-        }
-        amp.gain.setValueAtTime(0.0001, startTime);
-        amp.gain.linearRampToValueAtTime(gain, startTime + 0.015);
-        amp.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-        osc.connect(amp);
-        amp.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.02);
-      }
-
-      function playThrowSound() {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        playTone(ctx, { type: "triangle", startFreq: 260, endFreq: 540, startTime: now, duration: 0.12, gain: 0.07 });
-      }
-
-      function playCatchSound() {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        playTone(ctx, { type: "triangle", startFreq: 587, endFreq: 880, startTime: now, duration: 0.08, gain: 0.085 });
-        playTone(ctx, { type: "sine", startFreq: 1174, endFreq: 1568, startTime: now + 0.06, duration: 0.14, gain: 0.08 });
-      }
-
-      function playPokedexCry(pattern) {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-
-        playTone(ctx, { type: "sine", startFreq: 1200, endFreq: 1550, startTime: now, duration: 0.06, gain: 0.05 });
-
-        const t0 = now + 0.08;
-        switch (pattern) {
-          case "chirp":
-            playTone(ctx, { type: "square", startFreq: 540, endFreq: 860, startTime: t0, duration: 0.12, gain: 0.06 });
-            playTone(ctx, { type: "triangle", startFreq: 780, endFreq: 980, startTime: t0 + 0.13, duration: 0.14, gain: 0.06 });
-            break;
-          case "sky":
-            playTone(ctx, { type: "sawtooth", startFreq: 920, endFreq: 210, startTime: t0, duration: 0.36, gain: 0.06 });
-            playTone(ctx, { type: "triangle", startFreq: 310, endFreq: 640, startTime: t0 + 0.22, duration: 0.26, gain: 0.06 });
-            break;
-          case "roar":
-            playTone(ctx, { type: "sawtooth", startFreq: 240, endFreq: 130, startTime: t0, duration: 0.28, gain: 0.075 });
-            playTone(ctx, { type: "square", startFreq: 190, endFreq: 290, startTime: t0 + 0.18, duration: 0.2, gain: 0.06 });
-            break;
-          case "flutter":
-            playTone(ctx, { type: "triangle", startFreq: 620, endFreq: 940, startTime: t0, duration: 0.11, gain: 0.06 });
-            playTone(ctx, { type: "triangle", startFreq: 740, endFreq: 1120, startTime: t0 + 0.12, duration: 0.14, gain: 0.06 });
-            break;
-          case "spark":
-            playTone(ctx, { type: "square", startFreq: 420, endFreq: 760, startTime: t0, duration: 0.1, gain: 0.065 });
-            playTone(ctx, { type: "square", startFreq: 620, endFreq: 920, startTime: t0 + 0.11, duration: 0.15, gain: 0.065 });
-            break;
-          case "snore":
-            playTone(ctx, { type: "sawtooth", startFreq: 155, endFreq: 95, startTime: t0, duration: 0.34, gain: 0.075 });
-            playTone(ctx, { type: "sine", startFreq: 120, endFreq: 165, startTime: t0 + 0.24, duration: 0.22, gain: 0.06 });
-            break;
-          case "wobble":
-          default:
-            playTone(ctx, { type: "square", startFreq: 320, endFreq: 480, startTime: t0, duration: 0.14, gain: 0.065 });
-            playTone(ctx, { type: "square", startFreq: 480, endFreq: 270, startTime: t0 + 0.15, duration: 0.2, gain: 0.065 });
-            break;
-        }
-      }
-
-      const cryBtn = document.getElementById("cry-btn");
-      cryBtn.addEventListener("click", () => {
-        playPokedexCry(data.cryPattern);
-        pokemonSpriteEl.classList.remove("cry-bounce");
-        void pokemonSpriteEl.offsetWidth;
-        pokemonSpriteEl.classList.add("cry-bounce");
-        setTimeout(() => pokemonSpriteEl.classList.remove("cry-bounce"), 260);
-      });
-
-      // ============================================================
-      // LET'S GO / MESSENGER-STYLE POP-UP CATCH GAME
-      // ============================================================
-      const gameBtn = document.getElementById("game-btn");
-      const gameHud = document.getElementById("game-hud");
-      const gameScoreEl = document.getElementById("game-score");
-      const gameTimeEl = document.getElementById("game-time");
-      const catchArena = document.getElementById("catch-arena");
-      const catchTarget = document.getElementById("catch-target");
-      const catchRing = document.getElementById("catch-ring");
-      const pokeBall = document.getElementById("poke-ball");
-      const aimLineSeg = document.getElementById("aim-line-seg");
-      const catchCallout = document.getElementById("catch-callout");
-      const gameBanner = document.getElementById("game-banner");
-      const gameBannerTitle = document.getElementById("game-banner-title");
-      const gameBannerSub = document.getElementById("game-banner-sub");
-      const gameStartBtn = document.getElementById("game-start-btn");
-      const gameExitBtn = document.getElementById("game-exit-btn");
-
-      let inGameMode = false;
-      let roundRunning = false;
-      let caughtCount = 0;
-      let timeLeft = 15;
-      let spawnTimer = null;
-      let clockTimer = null;
-      let ringRaf = null;
-      let ballRaf = null;
-      let calloutTimer = null;
-
-      // Target state in normalized arena coordinates (x: 0..100, y: 0..100)
-      let targetX = 50;
-      let targetY = 38;
-      let targetScale = 1.0;
-      let ringPhase = 0;
-
-      // Drag / flick state
-      let isAiming = false;
-      let aimStartX = 50;
-      let aimStartY = 85;
-      let ballInFlight = false;
-
-      const BALL_HOME_X = 50;
-      const BALL_HOME_Y = 85;
-
-      function setBallPosition(xPct, yPct, scale = 1, rotDeg = 0) {
-        pokeBall.style.setProperty("--bx", `${xPct}%`);
-        pokeBall.style.setProperty("--by", `${yPct}%`);
-        pokeBall.style.setProperty("--bscale", scale.toFixed(2));
-        pokeBall.style.setProperty("--brot", `${rotDeg.toFixed(0)}deg`);
-      }
-
-      function showCallout(text, xPct, yPct) {
-        catchCallout.textContent = text;
-        catchCallout.style.setProperty("--cx", `${xPct}%`);
-        catchCallout.style.setProperty("--cy", `${yPct}%`);
-        catchCallout.classList.remove("hidden");
-        if (calloutTimer) clearTimeout(calloutTimer);
-        calloutTimer = setTimeout(() => {
-          catchCallout.classList.add("hidden");
-        }, 620);
-      }
-
-      function spawnPopupPokemon() {
-        if (!roundRunning) return;
-        const sizes = [0.72, 0.95, 1.22, 1.45];
-        targetScale = sizes[Math.floor(Math.random() * sizes.length)];
-        targetX = Math.floor(20 + Math.random() * 60);
-        targetY = Math.floor(22 + Math.random() * 38);
-        ringPhase = 0;
-
-        catchTarget.classList.add("popping");
-        setTimeout(() => {
-          catchTarget.style.setProperty("--tx", `${targetX}%`);
-          catchTarget.style.setProperty("--ty", `${targetY}%`);
-          catchTarget.style.setProperty("--tscale", targetScale.toFixed(2));
-          catchTarget.classList.remove("popping");
-        }, 90);
-
-        if (spawnTimer) clearTimeout(spawnTimer);
-        spawnTimer = setTimeout(spawnPopupPokemon, 2600);
-      }
-
-      function startRingLoop() {
-        if (ringRaf) cancelAnimationFrame(ringRaf);
-        let last = performance.now();
-        function step(now) {
-          if (!inGameMode) return;
-          const dt = (now - last) / 1000;
-          last = now;
-          if (roundRunning) {
-            ringPhase = (ringPhase + dt * 0.9) % 1;
-            const ringScale = 1.45 - ringPhase * 0.95;
-            catchRing.style.setProperty("--ring", ringScale.toFixed(2));
-          }
-          ringRaf = requestAnimationFrame(step);
-        }
-        ringRaf = requestAnimationFrame(step);
-      }
-
-      function launchBallToward(destX, destY) {
-        if (!roundRunning || ballInFlight) return;
-        ballInFlight = true;
-        playThrowSound();
-
-        const startX = BALL_HOME_X;
-        const startY = BALL_HOME_Y;
-        const duration = 340;
-        const tStart = performance.now();
-
-        function animateBall(now) {
-          const p = Math.min(1, (now - tStart) / duration);
-          // Arc slightly upward in the middle of the flight
-          const arcLift = Math.sin(p * Math.PI) * 14;
-          const curX = startX + (destX - startX) * p;
-          const curY = startY + (destY - startY) * p - arcLift;
-          const scale = 1 - p * 0.22;
-          const rot = p * 540;
-
-          setBallPosition(curX, curY, scale, rot);
-
-          if (p < 1) {
-            ballRaf = requestAnimationFrame(animateBall);
-          } else {
-            // Hit detection against active pop-up Pokémon
-            const hitRadius = 15 * Math.sqrt(targetScale);
-            const dist = Math.hypot(destX - targetX, destY - targetY);
-
-            if (dist <= hitRadius) {
-              caughtCount += 1;
-              gameScoreEl.textContent = `CAUGHT: ${caughtCount}`;
-              playCatchSound();
-              const label = dist < hitRadius * 0.42 ? "EXCELLENT! +1" : "CAUGHT! +1";
-              showCallout(label, targetX, Math.max(14, targetY - 12));
-              spawnPopupPokemon();
-            } else {
-              showCallout("MISSED!", destX, Math.max(14, destY - 8));
-            }
-
-            setTimeout(() => {
-              setBallPosition(BALL_HOME_X, BALL_HOME_Y, 1, 0);
-              ballInFlight = false;
-            }, 140);
-          }
-        }
-
-        ballRaf = requestAnimationFrame(animateBall);
-      }
-
-      function stopGameLoops() {
-        if (spawnTimer) clearTimeout(spawnTimer);
-        if (clockTimer) clearInterval(clockTimer);
-        if (ringRaf) cancelAnimationFrame(ringRaf);
-        if (ballRaf) cancelAnimationFrame(ballRaf);
-        spawnTimer = null;
-        clockTimer = null;
-        ringRaf = null;
-        ballRaf = null;
-        ballInFlight = false;
-        isAiming = false;
-      }
-
-      function enterGameMode() {
-        inGameMode = true;
-        roundRunning = false;
-        stopGameLoops();
-        companionStageEl.classList.add("game-active");
-        catchArena.classList.remove("hidden");
-        gameHud.classList.remove("hidden");
-        gameBanner.classList.remove("hidden");
-        setBallPosition(BALL_HOME_X, BALL_HOME_Y, 1, 0);
-        aimLineSeg.setAttribute("x1", BALL_HOME_X);
-        aimLineSeg.setAttribute("y1", BALL_HOME_Y);
-        aimLineSeg.setAttribute("x2", BALL_HOME_X);
-        aimLineSeg.setAttribute("y2", BALL_HOME_Y);
-        gameBannerTitle.textContent = `${data.pokemonLabel} CATCH`;
-        gameBannerSub.textContent = "Pokémon pop up in different sizes & spots—flick or tap a Poké Ball to catch as many as you can!";
-        gameStartBtn.textContent = "Start Round";
-        gameBtn.classList.add("active");
-      }
-
-      function exitGameMode() {
-        inGameMode = false;
-        roundRunning = false;
-        stopGameLoops();
-        companionStageEl.classList.remove("game-active");
-        catchArena.classList.add("hidden");
-        gameHud.classList.add("hidden");
-        gameBanner.classList.add("hidden");
-        catchCallout.classList.add("hidden");
-        gameBtn.classList.remove("active");
-      }
-
-      function startRound() {
-        caughtCount = 0;
-        timeLeft = 15;
-        roundRunning = true;
-        ballInFlight = false;
-        gameScoreEl.textContent = "CAUGHT: 0";
-        gameTimeEl.textContent = "TIME: 15S";
-        gameBanner.classList.add("hidden");
-        setBallPosition(BALL_HOME_X, BALL_HOME_Y, 1, 0);
-        playPokedexCry(data.cryPattern);
-
-        spawnPopupPokemon();
-        startRingLoop();
-
-        clockTimer = setInterval(() => {
-          timeLeft -= 1;
-          gameTimeEl.textContent = `TIME: ${Math.max(0, timeLeft)}S`;
-          if (timeLeft <= 0) {
-            roundRunning = false;
-            if (spawnTimer) clearTimeout(spawnTimer);
-            if (clockTimer) clearInterval(clockTimer);
-            gameBannerTitle.textContent = `CAUGHT: ${caughtCount}`;
-            gameBannerSub.textContent = caughtCount >= 5
-              ? `Awesome throw! You caught ${caughtCount} ${data.pokemonLabel.toLowerCase()} in 15s.`
-              : `Round over! You caught ${caughtCount}—ready for another try?`;
-            gameStartBtn.textContent = "Play Again";
-            gameBanner.classList.remove("hidden");
-          }
-        }, 1000);
-      }
-
-      function arenaCoords(clientX, clientY) {
-        const rect = catchArena.getBoundingClientRect();
-        const x = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
-        const y = Math.max(12, Math.min(90, ((clientY - rect.top) / rect.height) * 100));
-        return { x, y };
-      }
-
-      catchArena.addEventListener("pointerdown", (e) => {
-        if (!inGameMode || !roundRunning || ballInFlight) return;
-        isAiming = true;
-        const pt = arenaCoords(e.clientX, e.clientY);
-        aimStartX = pt.x;
-        aimStartY = pt.y;
-        aimLineSeg.setAttribute("x1", BALL_HOME_X);
-        aimLineSeg.setAttribute("y1", BALL_HOME_Y);
-        aimLineSeg.setAttribute("x2", pt.x);
-        aimLineSeg.setAttribute("y2", pt.y);
-      });
-
-      catchArena.addEventListener("pointermove", (e) => {
-        if (!isAiming || !inGameMode || !roundRunning || ballInFlight) return;
-        const pt = arenaCoords(e.clientX, e.clientY);
-        aimLineSeg.setAttribute("x2", pt.x);
-        aimLineSeg.setAttribute("y2", pt.y);
-      });
-
-      catchArena.addEventListener("pointerup", (e) => {
-        if (!isAiming || !inGameMode || !roundRunning || ballInFlight) return;
-        isAiming = false;
-        const pt = arenaCoords(e.clientX, e.clientY);
-        aimLineSeg.setAttribute("x2", BALL_HOME_X);
-        aimLineSeg.setAttribute("y2", BALL_HOME_Y);
-
-        // If user dragged/flicked upward, project trajectory; if quick tap, aim directly at tap spot
-        const dx = pt.x - aimStartX;
-        const dy = pt.y - aimStartY;
-        if (Math.hypot(dx, dy) > 8 && dy < -4) {
-          const destX = Math.max(12, Math.min(88, BALL_HOME_X + dx * 1.35));
-          const destY = Math.max(16, Math.min(72, pt.y));
-          launchBallToward(destX, destY);
-        } else {
-          launchBallToward(pt.x, pt.y);
-        }
-      });
-
-      catchArena.addEventListener("pointercancel", () => {
-        isAiming = false;
-        aimLineSeg.setAttribute("x2", BALL_HOME_X);
-        aimLineSeg.setAttribute("y2", BALL_HOME_Y);
-      });
-
-      gameBtn.addEventListener("click", () => {
-        if (inGameMode) {
-          exitGameMode();
-        } else {
-          enterGameMode();
-        }
-      });
-
-      gameStartBtn.addEventListener("click", startRound);
-      gameExitBtn.addEventListener("click", exitGameMode);
 
       // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
       const flipBtn = document.getElementById("flip-btn");
