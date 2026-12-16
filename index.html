@@ -589,8 +589,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 8px 18px;
+      gap: 12px;
+      padding: 8px 16px;
       background: linear-gradient(180deg, var(--dex-red) 0%, var(--dex-red-dark) 100%);
       border: 2px solid #2b090c;
       border-radius: 999px;
@@ -601,8 +601,8 @@
     }
 
     .dex-hw-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 2px solid #0f172a;
       background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
@@ -619,8 +619,8 @@
     }
 
     .dex-hw-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.2;
@@ -667,6 +667,76 @@
         0 4px 0 #0f172a,
         0 0 16px rgba(52, 211, 153, 0.8),
         inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .dex-hw-btn.btn-inspect {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      color: #3b0724;
+    }
+
+    .dex-hw-btn.btn-inspect.active {
+      background: linear-gradient(180deg, #f9a8d4 0%, #ec4899 100%);
+      box-shadow:
+        0 4px 0 #0f172a,
+        0 0 14px rgba(244, 114, 182, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    /* Inspect / Fullscreen Card Overlay */
+    .inspect-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 15, 24, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .inspect-backdrop.open {
+      display: flex;
+    }
+
+    .inspect-close-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 95;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #f8fafc;
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inspect-backdrop.open .inspect-close-btn,
+    body.native-fullscreen .inspect-close-btn {
+      display: inline-flex;
+    }
+
+    .stage.is-inspecting {
+      width: min(440px, 90vw);
+      max-height: 86vh;
+      z-index: 92;
+    }
+
+    body.native-fullscreen .stage:fullscreen {
+      width: min(460px, 90vw);
+      max-height: 88vh;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
     }
 
     /* ============================================================
@@ -1252,6 +1322,14 @@
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
           </svg>
         </button>
+        <button class="dex-hw-btn btn-inspect" id="inspect-btn" type="button" aria-label="Inspect">
+          <svg viewBox="0 0 24 24">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -1305,6 +1383,11 @@
     <button class="roster-trigger" id="open-roster" type="button">
       View Team Stefan 2026 Roster (01–07)
     </button>
+  </div>
+
+  <!-- Fullscreen / Enlarged Card Inspect Overlay -->
+  <div class="inspect-backdrop" id="inspect-backdrop">
+    <button class="inspect-close-btn" id="close-inspect" type="button" aria-label="Exit Inspect">&times;</button>
   </div>
 
   <!-- Roster Preview Modal -->
@@ -1638,7 +1721,8 @@
       let analyserNode = null;
       let mediaSourceNode = null;
       let cryRaf = null;
-      let cryEndTimer = null;
+      let crySafetyTimer = null;
+      let currentPlayToken = 0;
 
       function ensureAnalyser() {
         if (analyserNode) return;
@@ -1666,16 +1750,16 @@
           cancelAnimationFrame(cryRaf);
           cryRaf = null;
         }
-        if (cryEndTimer) {
-          clearTimeout(cryEndTimer);
-          cryEndTimer = null;
+        if (crySafetyTimer) {
+          clearTimeout(crySafetyTimer);
+          crySafetyTimer = null;
         }
         cryScreenEl.classList.add("hidden");
         spritePairEl.classList.remove("hidden");
         cryBtn.classList.remove("playing");
       }
 
-      function startCryVisualizer(isRare, playNumber, fallbackDurationMs) {
+      function startCryVisualizer(isRare, playNumber, playToken) {
         if (!cryCanvas || !cryCtx) return;
 
         spritePairEl.classList.add("hidden");
@@ -1691,13 +1775,15 @@
         }
 
         if (cryRaf) cancelAnimationFrame(cryRaf);
-        if (cryEndTimer) clearTimeout(cryEndTimer);
+        if (crySafetyTimer) clearTimeout(crySafetyTimer);
 
         const bufferLength = analyserNode ? analyserNode.fftSize : 128;
         const timeData = new Uint8Array(bufferLength);
         const start = performance.now();
 
         function renderFrame(now) {
+          if (playToken !== currentPlayToken) return;
+
           const elapsed = now - start;
           const w = cryCanvas.width;
           const h = cryCanvas.height;
@@ -1746,8 +1832,10 @@
             const totalMs =
               Number.isFinite(cryAudio.duration) && cryAudio.duration > 0
                 ? cryAudio.duration * 1000
-                : fallbackDurationMs;
-            const envelope = Math.sin(Math.min(1, elapsed / Math.max(250, totalMs)) * Math.PI);
+                : isRare
+                  ? 5000
+                  : 1800;
+            const envelope = Math.sin(Math.min(1, elapsed / Math.max(400, totalMs)) * Math.PI);
             for (let x = 0; x <= w; x += 4) {
               const normX = x / w;
               const wave =
@@ -1761,24 +1849,35 @@
 
           cryCtx.stroke();
 
-          const audioFinished = cryAudio.ended || (cryAudio.currentTime > 0 && cryAudio.paused);
-          if (!audioFinished && elapsed < 15000) {
+          if (!cryAudio.ended) {
             cryRaf = requestAnimationFrame(renderFrame);
           }
         }
 
         cryRaf = requestAnimationFrame(renderFrame);
 
-        cryEndTimer = setTimeout(() => {
-          stopCryVisualizer();
-        }, fallbackDurationMs);
+        crySafetyTimer = setTimeout(() => {
+          if (playToken === currentPlayToken && (cryAudio.ended || cryAudio.paused || cryAudio.readyState === 0)) {
+            stopCryVisualizer();
+          }
+        }, 60000);
       }
 
       cryAudio.addEventListener("ended", () => {
         stopCryVisualizer();
       });
 
+      cryAudio.addEventListener("error", () => {
+        if (crySafetyTimer) clearTimeout(crySafetyTimer);
+        crySafetyTimer = setTimeout(() => {
+          stopCryVisualizer();
+        }, 1800);
+      });
+
       cryBtn.addEventListener("click", () => {
+        currentPlayToken += 1;
+        const playToken = currentPlayToken;
+
         cryCount += 1;
         try {
           localStorage.setItem(storageKey, String(cryCount));
@@ -1786,17 +1885,23 @@
 
         const isRare = cryCount % 5 === 0;
         const selectedFile = isRare ? data.rareMp3 : data.normalMp3;
-        const fallbackMs = isRare ? 2600 : 1400;
 
         ensureAnalyser();
         cryAudio.pause();
         cryAudio.currentTime = 0;
         cryAudio.src = mp3Url(selectedFile);
 
-        startCryVisualizer(isRare, cryCount, fallbackMs);
+        startCryVisualizer(isRare, cryCount, playToken);
 
         cryAudio.play().catch(() => {
-          // Visualizer remains active for fallbackMs if playback is blocked or file is missing
+          if (playToken === currentPlayToken) {
+            if (crySafetyTimer) clearTimeout(crySafetyTimer);
+            crySafetyTimer = setTimeout(() => {
+              if (playToken === currentPlayToken && cryAudio.paused) {
+                stopCryVisualizer();
+              }
+            }, 2500);
+          }
         });
       });
 
@@ -1978,6 +2083,108 @@
       } else {
         gyroBtn.addEventListener("click", enableGyro);
       }
+
+      // ============================================================
+      // INSPECT / FULLSCREEN CARD VIEWER
+      // ============================================================
+      const inspectBtn = document.getElementById("inspect-btn");
+      const inspectBackdrop = document.getElementById("inspect-backdrop");
+      const closeInspectBtn = document.getElementById("close-inspect");
+      const stageOriginalParent = stage.parentNode;
+      const stageNextSibling = stage.nextSibling;
+
+      let overlayInspectActive = false;
+
+      function isNativeStageFullscreen() {
+        return document.fullscreenElement === stage || document.webkitFullscreenElement === stage;
+      }
+
+      function syncInspectUi() {
+        const active = overlayInspectActive || isNativeStageFullscreen();
+        inspectBtn.classList.toggle("active", active);
+        document.body.classList.toggle("native-fullscreen", isNativeStageFullscreen());
+      }
+
+      function exitInspectMode() {
+        if (isNativeStageFullscreen()) {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+
+        overlayInspectActive = false;
+        inspectBackdrop.classList.remove("open");
+        stage.classList.remove("is-inspecting");
+
+        if (stage.parentNode === inspectBackdrop) {
+          if (stageNextSibling && stageNextSibling.parentNode === stageOriginalParent) {
+            stageOriginalParent.insertBefore(stage, stageNextSibling);
+          } else if (stageOriginalParent) {
+            stageOriginalParent.appendChild(stage);
+          }
+        }
+
+        resetTilt();
+        syncInspectUi();
+      }
+
+      async function enterInspectMode() {
+        if (overlayInspectActive || isNativeStageFullscreen()) {
+          exitInspectMode();
+          return;
+        }
+
+        const reqFullscreen = stage.requestFullscreen || stage.webkitRequestFullscreen;
+        if (reqFullscreen) {
+          try {
+            stage.classList.add("is-inspecting");
+            await reqFullscreen.call(stage);
+            syncInspectUi();
+            return;
+          } catch (_) {
+            stage.classList.remove("is-inspecting");
+          }
+        }
+
+        overlayInspectActive = true;
+        stage.classList.add("is-inspecting");
+        inspectBackdrop.appendChild(stage);
+        inspectBackdrop.classList.add("open");
+        syncInspectUi();
+      }
+
+      inspectBtn.addEventListener("click", enterInspectMode);
+      closeInspectBtn.addEventListener("click", exitInspectMode);
+
+      inspectBackdrop.addEventListener("click", (e) => {
+        if (e.target === inspectBackdrop) {
+          exitInspectMode();
+        }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!isNativeStageFullscreen() && !overlayInspectActive) {
+          stage.classList.remove("is-inspecting");
+          resetTilt();
+        }
+        syncInspectUi();
+      });
+
+      document.addEventListener("webkitfullscreenchange", () => {
+        if (!isNativeStageFullscreen() && !overlayInspectActive) {
+          stage.classList.remove("is-inspecting");
+          resetTilt();
+        }
+        syncInspectUi();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && (overlayInspectActive || isNativeStageFullscreen())) {
+          exitInspectMode();
+        }
+      });
     }
   </script>
 </body>
