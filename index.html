@@ -13,8 +13,8 @@
       --dex-red: #c81e2b;
       --dex-red-dark: #7f1119;
       --dex-bezel: #1b222c;
-      --crt-bg: #112419;
-      --crt-surface: #152c1e;
+      --crt-bg: rgba(17, 36, 25, 0.82);
+      --crt-surface: rgba(21, 44, 30, 0.82);
       --crt-border: #2f5c3e;
       --crt-text: #e6f7ea;
       --crt-muted: #9bc4a7;
@@ -38,8 +38,8 @@
       --foil-opacity: 0.25;
       --glare-opacity: 0;
       --trainer-h: 156px;
-      --stage-bg: linear-gradient(180deg, rgba(28, 36, 54, 0.85) 0%, rgba(12, 18, 32, 0.98) 100%);
-      --stage-glow: rgba(74, 222, 128, 0.32);
+      --stage-bg: linear-gradient(180deg, rgba(22, 54, 38, 0.82) 0%, rgba(11, 28, 20, 0.86) 100%);
+      --stage-glow: rgba(74, 222, 128, 0.34);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,8 +48,8 @@
       font-family: var(--font-body);
       background-color: var(--bg);
       background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
       background-size: 20px 20px;
       color: var(--text);
       min-height: 100vh;
@@ -137,12 +137,14 @@
           transparent 1px,
           transparent 4px
         ),
-        linear-gradient(180deg, #162e20 0%, var(--crt-bg) 100%);
+        linear-gradient(180deg, rgba(22, 46, 32, 0.84) 0%, var(--crt-bg) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border: 2px solid var(--crt-border);
       border-radius: 14px;
       padding: 18px 16px;
       text-align: center;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
     }
 
     .hub-badge {
@@ -271,12 +273,14 @@
       align-items: center;
       gap: 8px;
       background: var(--crt-bg);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border: 2px solid var(--crt-border);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 11px;
       text-transform: uppercase;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.42);
     }
 
     .top-left {
@@ -525,66 +529,108 @@
       z-index: 2;
     }
 
-    .controls-row {
+    /* ============================================================
+       TACTILE POKÉDEX HARDWARE SYMBOL BUTTONS
+       ============================================================ */
+    .dex-controls {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: -4px;
-    }
-
-    .hint {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: #475569;
-    }
-
-    .pill-btn {
-      font-family: var(--font-pixel);
-      background: #112419;
-      border: 1.5px solid #2f5c3e;
-      color: #bbf7d0;
-      font-size: 8px;
-      line-height: 1.3;
-      padding: 7px 11px;
+      gap: 14px;
+      margin-top: -2px;
+      padding: 8px 16px;
+      background: linear-gradient(180deg, var(--dex-red) 0%, var(--dex-red-dark) 100%);
+      border: 2px solid rgba(15, 23, 42, 0.22);
       border-radius: 999px;
+      box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .dex-hw-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
-      transition: all 0.2s ease;
+      box-shadow:
+        0 4px 0 #0f172a,
+        0 6px 10px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.18s ease;
     }
 
-    .pill-btn:hover {
-      background: #152c1e;
-      border-color: #4ade80;
+    .dex-hw-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
     }
 
-    .pill-btn.flip-btn {
-      background: #7f1119;
-      border-color: #c81e2b;
-      color: #fef08a;
+    .dex-hw-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #0f172a,
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    .pill-btn.flip-btn:hover {
-      background: #9f1520;
+    /* Gold/Yellow Flip Button */
+    .dex-hw-btn.btn-flip {
+      background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+      color: #1c1917;
     }
 
-    .pill-btn.active {
-      background: #15803d;
-      border-color: #22c55e;
-      color: #f0fdf4;
+    /* Cyan Scanner Gyro Button */
+    .dex-hw-btn.btn-gyro {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #082f49;
+    }
+
+    .dex-hw-btn.btn-gyro.active {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #052e16;
+      box-shadow:
+        0 4px 0 #0f172a,
+        0 0 14px rgba(74, 222, 128, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Emerald Cry Synth Button */
+    .dex-hw-btn.btn-cry {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #022c22;
+    }
+
+    .dex-hw-btn.btn-cry.playing {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+      box-shadow:
+        0 4px 0 #0f172a,
+        0 0 16px rgba(52, 211, 153, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     /* ============================================================
-       COMPANION SPRITE STAGE (CUSTOM SCALES & BACKGROUNDS)
+       COMPANION SPRITE STAGE & GEN 3 CRY SYNTH MONITOR
        ============================================================ */
     .companion-card {
       width: 100%;
       background: var(--crt-bg);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border: 2px solid var(--crt-border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16), inset 0 0 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14), inset 0 0 22px rgba(0, 0, 0, 0.38);
     }
 
     .companion-stage {
@@ -607,8 +653,8 @@
       background-image:
         repeating-linear-gradient(
           0deg,
-          rgba(163, 230, 53, 0.045) 0px,
-          rgba(163, 230, 53, 0.045) 1px,
+          rgba(163, 230, 53, 0.05) 0px,
+          rgba(163, 230, 53, 0.05) 1px,
           transparent 1px,
           transparent 4px
         ),
@@ -745,22 +791,79 @@
       z-index: 3;
     }
 
-    /* Info Panels (CRT Green Pokédex Screen) */
+    /* Gen 3 Style Cry Synth Visualizer Screen */
+    .cry-screen {
+      position: relative;
+      width: 100%;
+      height: 274px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .cry-screen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      color: #86efac;
+      padding: 2px 4px;
+    }
+
+    .cry-rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fde047;
+    }
+
+    .cry-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .cry-canvas {
+      width: 100%;
+      height: 210px;
+      border-radius: 10px;
+      background: rgba(8, 20, 14, 0.72);
+      border: 1px solid rgba(134, 239, 172, 0.28);
+      display: block;
+    }
+
+    .cry-screen-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-pixel);
+      font-size: 7.5px;
+      color: var(--crt-muted);
+      padding: 2px 4px 0;
+    }
+
+    /* Info Panels (80% Opacity CRT Green Pokédex Screen) */
     .panel {
       width: 100%;
       background:
         repeating-linear-gradient(
           0deg,
-          rgba(163, 230, 53, 0.035) 0px,
-          rgba(163, 230, 53, 0.035) 1px,
+          rgba(163, 230, 53, 0.04) 0px,
+          rgba(163, 230, 53, 0.04) 1px,
           transparent 1px,
           transparent 4px
         ),
         linear-gradient(180deg, var(--crt-surface) 0%, var(--crt-bg) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border: 2px solid var(--crt-border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16), inset 0 0 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14), inset 0 0 26px rgba(0, 0, 0, 0.38);
     }
 
     .header-row {
@@ -852,7 +955,9 @@
       font-family: var(--font-pixel);
       width: 100%;
       background: var(--crt-bg);
-      border: 1.5px dashed rgba(134, 239, 172, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1.5px dashed rgba(47, 92, 62, 0.75);
       color: #bbf7d0;
       border-radius: 12px;
       padding: 13px 12px;
@@ -945,7 +1050,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(17, 36, 25, 0.72);
+      background: rgba(17, 36, 25, 0.82);
       border: 1px solid rgba(134, 239, 172, 0.22);
       border-radius: 12px;
       padding: 10px;
@@ -1073,19 +1178,51 @@
       </div>
     </div>
 
-    <div class="controls-row">
-      <span class="hint" id="tilt-hint">Drag to tilt</span>
-      <button class="pill-btn flip-btn hidden" id="flip-btn" type="button">Flip to Trainer Photo</button>
-      <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
+    <!-- Tactile Pokédex Symbol Buttons (No text labels — exploratory) -->
+    <div class="dex-controls" role="group" aria-label="Pokédex Controls">
+      <button class="dex-hw-btn btn-flip hidden" id="flip-btn" type="button" aria-label="Flip">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+          <path d="M21 3v5h-5" />
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+          <path d="M3 21v-5h5" />
+        </svg>
+      </button>
+      <button class="dex-hw-btn btn-cry" id="cry-btn" type="button" aria-label="Cry">
+        <svg viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </button>
+      <button class="dex-hw-btn btn-gyro" id="gyro-btn" type="button" aria-label="Gyro">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+      </button>
     </div>
 
     <div class="companion-card">
       <div class="companion-stage layout-side" id="companion-stage">
-        <div class="sprite-pair">
+        <div class="sprite-pair" id="sprite-pair">
           <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
           <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
           <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
             <span id="pokemon-fallback-name">POKÉMON</span>
+          </div>
+        </div>
+
+        <!-- Gen 3 Pokédex Cry Synth Visualizer (swaps in when cry plays) -->
+        <div class="cry-screen hidden" id="cry-screen">
+          <div class="cry-screen-top">
+            <span id="cry-species-tag">CRY MONITOR</span>
+            <span class="cry-rec-pill"><span class="cry-rec-dot"></span> SYNTH</span>
+          </div>
+          <canvas class="cry-canvas" id="cry-canvas" width="380" height="210"></canvas>
+          <div class="cry-screen-bottom">
+            <span>HOENN DEX // WAVE</span>
+            <span id="cry-hz-readout">440 HZ</span>
           </div>
         </div>
       </div>
@@ -1136,7 +1273,8 @@
         dexNo: "001",
         holoStyle: "reverse",
         spriteLayout: "side",
-        stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.18), transparent 55%), linear-gradient(180deg, rgba(22, 54, 38, 0.92) 0%, rgba(11, 28, 20, 0.98) 100%)",
+        cryPattern: "wobble",
+        stageBg: "radial-gradient(circle at 65% 25%, rgba(74, 222, 128, 0.16), transparent 55%), linear-gradient(180deg, rgba(22, 54, 38, 0.82) 0%, rgba(11, 28, 20, 0.85) 100%)",
         stageGlow: "rgba(74, 222, 128, 0.38)",
         recipient: "Archie",
         title: "ARCHIE'S AMOONGUSS",
@@ -1157,7 +1295,8 @@
         dexNo: "002",
         holoStyle: "reverse",
         spriteLayout: "small",
-        stageBg: "radial-gradient(circle at 50% 20%, rgba(134, 239, 172, 0.2), transparent 58%), linear-gradient(180deg, rgba(19, 52, 42, 0.92) 0%, rgba(10, 26, 24, 0.98) 100%)",
+        cryPattern: "chirp",
+        stageBg: "radial-gradient(circle at 50% 20%, rgba(134, 239, 172, 0.18), transparent 58%), linear-gradient(180deg, rgba(19, 52, 42, 0.82) 0%, rgba(10, 26, 24, 0.85) 100%)",
         stageGlow: "rgba(134, 239, 172, 0.36)",
         recipient: "Luna",
         title: "LUNA'S MARILL",
@@ -1178,7 +1317,8 @@
         dexNo: "003",
         holoStyle: "galaxy",
         spriteLayout: "rayquaza",
-        stageBg: "radial-gradient(circle at 55% 15%, rgba(74, 222, 128, 0.2), transparent 55%), linear-gradient(180deg, rgba(18, 46, 34, 0.94) 0%, rgba(9, 22, 18, 0.99) 100%)",
+        cryPattern: "sky",
+        stageBg: "radial-gradient(circle at 55% 15%, rgba(74, 222, 128, 0.18), transparent 55%), linear-gradient(180deg, rgba(18, 46, 34, 0.84) 0%, rgba(9, 22, 18, 0.86) 100%)",
         stageGlow: "rgba(74, 222, 128, 0.36)",
         recipient: "Adrian",
         title: "ADRIAN'S RAYQUAZA",
@@ -1199,7 +1339,8 @@
         dexNo: "004",
         holoStyle: "reverse",
         spriteLayout: "arcanine",
-        stageBg: "radial-gradient(circle at 60% 25%, rgba(190, 242, 100, 0.16), transparent 56%), linear-gradient(180deg, rgba(28, 48, 28, 0.92) 0%, rgba(13, 25, 16, 0.98) 100%)",
+        cryPattern: "roar",
+        stageBg: "radial-gradient(circle at 60% 25%, rgba(190, 242, 100, 0.16), transparent 56%), linear-gradient(180deg, rgba(28, 48, 28, 0.82) 0%, rgba(13, 25, 16, 0.85) 100%)",
         stageGlow: "rgba(190, 242, 100, 0.34)",
         recipient: "Sir Ryan",
         title: "RYAN'S ARCANINE",
@@ -1220,7 +1361,8 @@
         dexNo: "005",
         holoStyle: "reverse",
         spriteLayout: "medium",
-        stageBg: "radial-gradient(circle at 60% 22%, rgba(167, 243, 208, 0.18), transparent 56%), linear-gradient(180deg, rgba(22, 48, 36, 0.92) 0%, rgba(11, 25, 20, 0.98) 100%)",
+        cryPattern: "flutter",
+        stageBg: "radial-gradient(circle at 60% 22%, rgba(167, 243, 208, 0.16), transparent 56%), linear-gradient(180deg, rgba(22, 48, 36, 0.82) 0%, rgba(11, 25, 20, 0.85) 100%)",
         stageGlow: "rgba(167, 243, 208, 0.34)",
         recipient: "Ed",
         title: "ED'S BUTTERFREE",
@@ -1241,7 +1383,8 @@
         dexNo: "006",
         holoStyle: "reverse",
         spriteLayout: "small",
-        stageBg: "radial-gradient(circle at 55% 25%, rgba(163, 230, 53, 0.18), transparent 56%), linear-gradient(180deg, rgba(26, 48, 26, 0.92) 0%, rgba(12, 25, 15, 0.98) 100%)",
+        cryPattern: "spark",
+        stageBg: "radial-gradient(circle at 55% 25%, rgba(163, 230, 53, 0.16), transparent 56%), linear-gradient(180deg, rgba(26, 48, 26, 0.82) 0%, rgba(12, 25, 15, 0.85) 100%)",
         stageGlow: "rgba(163, 230, 53, 0.35)",
         recipient: "Bianca",
         title: "BIANCA'S CHARMANDER",
@@ -1262,7 +1405,8 @@
         dexNo: "007",
         holoStyle: "reverse",
         spriteLayout: "snorlax",
-        stageBg: "radial-gradient(circle at 60% 25%, rgba(110, 231, 183, 0.18), transparent 56%), linear-gradient(180deg, rgba(20, 46, 36, 0.92) 0%, rgba(10, 24, 19, 0.98) 100%)",
+        cryPattern: "snore",
+        stageBg: "radial-gradient(circle at 60% 25%, rgba(110, 231, 183, 0.16), transparent 56%), linear-gradient(180deg, rgba(20, 46, 36, 0.82) 0%, rgba(10, 24, 19, 0.85) 100%)",
         stageGlow: "rgba(110, 231, 183, 0.35)",
         recipient: "Erin",
         title: "ERIN'S SNORLAX",
@@ -1327,6 +1471,7 @@
       document.getElementById("field-text").textContent = data.field;
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
+      document.getElementById("cry-species-tag").textContent = `${data.pokemonLabel} // CRY`;
 
       // Apply layout class
       const companionStageEl = document.getElementById("companion-stage");
@@ -1397,6 +1542,203 @@
         document.getElementById("card-front").classList.add("holo-galaxy");
       }
 
+      // ============================================================
+      // GEN 3 POKÉDEX CRY SYNTH & SCREEN SWAP VISUALIZER
+      // ============================================================
+      let audioCtx = null;
+      let analyserNode = null;
+      let cryRaf = null;
+      let cryRestoreTimer = null;
+
+      const spritePairEl = document.getElementById("sprite-pair");
+      const cryScreenEl = document.getElementById("cry-screen");
+      const cryCanvas = document.getElementById("cry-canvas");
+      const cryCtx = cryCanvas ? cryCanvas.getContext("2d") : null;
+      const cryHzEl = document.getElementById("cry-hz-readout");
+      const cryBtn = document.getElementById("cry-btn");
+
+      async function getAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 256;
+          analyserNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          try {
+            await audioCtx.resume();
+          } catch (_) {}
+        }
+        return audioCtx;
+      }
+
+      function playTone(ctx, { type = "square", startFreq, endFreq, startTime, duration, gain = 0.16 }) {
+        const osc = ctx.createOscillator();
+        const amp = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(startFreq, startTime);
+        if (endFreq && endFreq !== startFreq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(45, endFreq), startTime + duration);
+        }
+        amp.gain.setValueAtTime(0.001, startTime);
+        amp.gain.linearRampToValueAtTime(gain, startTime + 0.012);
+        amp.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(amp);
+        if (analyserNode) {
+          amp.connect(analyserNode);
+        } else {
+          amp.connect(ctx.destination);
+        }
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.03);
+      }
+
+      async function playPokedexCry(pattern) {
+        const ctx = await getAudioContext();
+        if (!ctx) return { durationMs: 650, baseHz: 440 };
+        const now = ctx.currentTime + 0.015;
+
+        // Crisp Pokédex hardware click/chirp
+        playTone(ctx, { type: "sine", startFreq: 1200, endFreq: 1620, startTime: now, duration: 0.06, gain: 0.12 });
+
+        const t0 = now + 0.075;
+        switch (pattern) {
+          case "chirp":
+            playTone(ctx, { type: "square", startFreq: 540, endFreq: 920, startTime: t0, duration: 0.14, gain: 0.15 });
+            playTone(ctx, { type: "triangle", startFreq: 780, endFreq: 1120, startTime: t0 + 0.15, duration: 0.18, gain: 0.16 });
+            return { durationMs: 680, baseHz: 780 };
+          case "sky":
+            playTone(ctx, { type: "sawtooth", startFreq: 980, endFreq: 210, startTime: t0, duration: 0.38, gain: 0.15 });
+            playTone(ctx, { type: "triangle", startFreq: 310, endFreq: 740, startTime: t0 + 0.24, duration: 0.3, gain: 0.16 });
+            return { durationMs: 780, baseHz: 620 };
+          case "roar":
+            playTone(ctx, { type: "sawtooth", startFreq: 245, endFreq: 115, startTime: t0, duration: 0.32, gain: 0.17 });
+            playTone(ctx, { type: "square", startFreq: 195, endFreq: 330, startTime: t0 + 0.19, duration: 0.24, gain: 0.15 });
+            return { durationMs: 720, baseHz: 245 };
+          case "flutter":
+            playTone(ctx, { type: "triangle", startFreq: 620, endFreq: 980, startTime: t0, duration: 0.13, gain: 0.15 });
+            playTone(ctx, { type: "triangle", startFreq: 760, endFreq: 1240, startTime: t0 + 0.14, duration: 0.18, gain: 0.16 });
+            return { durationMs: 680, baseHz: 860 };
+          case "spark":
+            playTone(ctx, { type: "square", startFreq: 440, endFreq: 840, startTime: t0, duration: 0.12, gain: 0.15 });
+            playTone(ctx, { type: "square", startFreq: 640, endFreq: 1020, startTime: t0 + 0.13, duration: 0.18, gain: 0.16 });
+            return { durationMs: 680, baseHz: 640 };
+          case "snore":
+            playTone(ctx, { type: "sawtooth", startFreq: 165, endFreq: 92, startTime: t0, duration: 0.38, gain: 0.17 });
+            playTone(ctx, { type: "sine", startFreq: 120, endFreq: 185, startTime: t0 + 0.26, duration: 0.26, gain: 0.16 });
+            return { durationMs: 780, baseHz: 145 };
+          case "wobble":
+          default:
+            playTone(ctx, { type: "square", startFreq: 320, endFreq: 540, startTime: t0, duration: 0.16, gain: 0.15 });
+            playTone(ctx, { type: "square", startFreq: 540, endFreq: 250, startTime: t0 + 0.17, duration: 0.24, gain: 0.16 });
+            return { durationMs: 700, baseHz: 420 };
+        }
+      }
+
+      function showGen3CryVisualizer(durationMs, baseHz) {
+        if (!cryCanvas || !cryCtx) return;
+
+        // Swap sprite screen -> Gen 3 frequency/waveform monitor
+        spritePairEl.classList.add("hidden");
+        cryScreenEl.classList.remove("hidden");
+        cryBtn.classList.add("playing");
+        if (cryHzEl) cryHzEl.textContent = `${baseHz} HZ`;
+
+        if (cryRaf) cancelAnimationFrame(cryRaf);
+        if (cryRestoreTimer) clearTimeout(cryRestoreTimer);
+
+        const bufferLength = analyserNode ? analyserNode.fftSize : 128;
+        const timeData = new Uint8Array(bufferLength);
+        const start = performance.now();
+
+        function renderFrame(now) {
+          const elapsed = now - start;
+          const w = cryCanvas.width;
+          const h = cryCanvas.height;
+
+          cryCtx.clearRect(0, 0, w, h);
+
+          // Gen 3 Pokédex CRT grid & center baseline
+          cryCtx.strokeStyle = "rgba(134, 239, 172, 0.12)";
+          cryCtx.lineWidth = 1;
+          for (let gx = 20; gx < w; gx += 20) {
+            cryCtx.beginPath();
+            cryCtx.moveTo(gx, 0);
+            cryCtx.lineTo(gx, h);
+            cryCtx.stroke();
+          }
+          for (let gy = 20; gy < h; gy += 20) {
+            cryCtx.beginPath();
+            cryCtx.moveTo(0, gy);
+            cryCtx.lineTo(w, gy);
+            cryCtx.stroke();
+          }
+
+          cryCtx.strokeStyle = "rgba(134, 239, 172, 0.35)";
+          cryCtx.beginPath();
+          cryCtx.moveTo(0, h / 2);
+          cryCtx.lineTo(w, h / 2);
+          cryCtx.stroke();
+
+          // Live oscilloscope waveform trace
+          cryCtx.lineWidth = 2.6;
+          cryCtx.strokeStyle = "#4ade80";
+          cryCtx.shadowColor = "rgba(74, 222, 128, 0.7)";
+          cryCtx.shadowBlur = 8;
+          cryCtx.beginPath();
+
+          let hasSignal = false;
+          if (analyserNode && audioCtx && audioCtx.state === "running") {
+            analyserNode.getByteTimeDomainData(timeData);
+            for (let i = 0; i < bufferLength; i++) {
+              const v = (timeData[i] - 128) / 128;
+              if (Math.abs(v) > 0.015) hasSignal = true;
+              const x = (i / (bufferLength - 1)) * w;
+              const y = h / 2 + v * (h * 0.42);
+              if (i === 0) cryCtx.moveTo(x, y);
+              else cryCtx.lineTo(x, y);
+            }
+          }
+
+          // Fallback simulated Gen 3 wave if browser is muted/suspended
+          if (!hasSignal) {
+            const envelope = Math.sin(Math.min(1, elapsed / durationMs) * Math.PI);
+            for (let x = 0; x <= w; x += 4) {
+              const normX = x / w;
+              const wave =
+                Math.sin(normX * Math.PI * 8 - elapsed * 0.025) * 0.65 +
+                Math.sin(normX * Math.PI * 18 + elapsed * 0.04) * 0.35;
+              const y = h / 2 + wave * envelope * (h * 0.36);
+              if (x === 0) cryCtx.moveTo(x, y);
+              else cryCtx.lineTo(x, y);
+            }
+          }
+
+          cryCtx.stroke();
+          cryCtx.shadowBlur = 0;
+
+          if (elapsed < durationMs) {
+            cryRaf = requestAnimationFrame(renderFrame);
+          }
+        }
+
+        cryRaf = requestAnimationFrame(renderFrame);
+
+        cryRestoreTimer = setTimeout(() => {
+          if (cryRaf) cancelAnimationFrame(cryRaf);
+          cryScreenEl.classList.add("hidden");
+          spritePairEl.classList.remove("hidden");
+          cryBtn.classList.remove("playing");
+        }, durationMs + 140);
+      }
+
+      cryBtn.addEventListener("click", async () => {
+        const { durationMs, baseHz } = await playPokedexCry(data.cryPattern);
+        showGen3CryVisualizer(durationMs, baseHz);
+      });
+
       // Auto-detect "XX Back" in .jpeg, .jpg, or .png (plus uppercase variants)
       const flipBtn = document.getElementById("flip-btn");
       let hasBackImg = false;
@@ -1406,7 +1748,6 @@
         if (!hasBackImg) return;
         isFlipped = !isFlipped;
         root.style.setProperty("--flip", isFlipped ? "180deg" : "0deg");
-        flipBtn.textContent = isFlipped ? "Flip to Card" : "Flip to Trainer Photo";
       }
 
       const backCandidates = [
@@ -1463,7 +1804,6 @@
       // 3D Tilt + Pokemon-Cards-CSS Holo Foil Math (Pointer Drag + Gyroscope)
       const stage = document.getElementById("stage");
       const gyroBtn = document.getElementById("gyro-btn");
-      const tiltHint = document.getElementById("tilt-hint");
       let isDragging = false;
       let downX = 0;
       let downY = 0;
@@ -1549,7 +1889,6 @@
           baseBeta = null;
           baseGamma = null;
           window.removeEventListener("deviceorientation", handleOrientation);
-          gyroBtn.textContent = "Enable Gyro";
           gyroBtn.classList.remove("active");
           resetTilt();
           return;
@@ -1559,11 +1898,9 @@
           try {
             const response = await DeviceOrientationEvent.requestPermission();
             if (response !== "granted") {
-              tiltHint.textContent = "Motion denied — drag to tilt";
               return;
             }
           } catch (err) {
-            tiltHint.textContent = "Drag to tilt";
             return;
           }
         }
@@ -1572,7 +1909,6 @@
         baseBeta = null;
         baseGamma = null;
         window.addEventListener("deviceorientation", handleOrientation);
-        gyroBtn.textContent = "Gyro Active";
         gyroBtn.classList.add("active");
       }
 
