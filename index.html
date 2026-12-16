@@ -683,7 +683,9 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
-    /* Inspect / Fullscreen Card Overlay (50% Black Offset + Always Fit-to-Screen) */
+    /* ============================================================
+       FULLSCREEN / INSPECT CARD OVERLAY (FIT TO SCREEN + 50% BLACK OFFSET)
+       ============================================================ */
     .inspect-backdrop {
       position: fixed;
       inset: 0;
@@ -692,7 +694,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
     }
 
     .inspect-backdrop.open {
@@ -725,25 +727,25 @@
 
     .stage.is-inspecting {
       width: auto;
-      height: min(84dvh, calc(90vw * 377 / 270));
-      max-width: 90vw;
+      height: min(84dvh, calc(88vw * 377 / 270));
+      max-width: 88vw;
       max-height: 84dvh;
       aspect-ratio: 270 / 377;
       z-index: 92;
     }
 
-    body.native-fullscreen .stage:fullscreen {
-      width: auto;
-      height: min(86dvh, calc(90vw * 377 / 270));
-      max-width: 90vw;
-      max-height: 86dvh;
-      aspect-ratio: 270 / 377;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5);
+    .stage:fullscreen {
+      width: auto !important;
+      height: min(84dvh, calc(88vw * 377 / 270)) !important;
+      max-width: 88vw !important;
+      max-height: 84dvh !important;
+      aspect-ratio: 270 / 377 !important;
+      margin: auto !important;
+      background: transparent !important;
+    }
+
+    .stage::backdrop {
+      background: rgba(0, 0, 0, 0.5);
     }
 
     /* ============================================================
@@ -825,13 +827,74 @@
       filter: drop-shadow(0 4px 4px rgba(22, 41, 29, 0.38));
     }
 
-    .trainer-sprite {
+    /* ============================================================
+       TRAINER IDLE BOUNCE + FRAME-SWITCH JITTER/SHAKE TRANSITION
+       ============================================================ */
+    @keyframes trainerIdleBob {
+      0%, 100% {
+        transform: translateY(0px) scaleY(1);
+      }
+      50% {
+        transform: translateY(-2.5px) scaleY(1.015);
+      }
+    }
+
+    @keyframes trainerFrameJitter {
+      0% {
+        transform: translate(-3px, -4px) scale(1.04, 0.96);
+      }
+      30% {
+        transform: translate(3px, 1px) scale(0.97, 1.03);
+      }
+      60% {
+        transform: translate(-2px, -2px) scale(1.02, 0.98);
+      }
+      85% {
+        transform: translate(1px, 0px) scale(0.99, 1.01);
+      }
+      100% {
+        transform: translate(0px, 0px) scale(1, 1);
+      }
+    }
+
+    .trainer-anim-box {
       position: absolute;
       bottom: 0;
       left: 50%;
       height: var(--trainer-h);
       transform: translateX(-54%);
+      transform-origin: bottom center;
       z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .trainer-bob-layer {
+      height: 100%;
+      transform-origin: bottom center;
+      animation: trainerIdleBob 0.72s steps(2, end) infinite;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .trainer-jitter-layer {
+      height: 100%;
+      transform-origin: bottom center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .trainer-jitter-layer.is-jittering {
+      animation: trainerFrameJitter 0.19s steps(3, end) 1;
+    }
+
+    .trainer-sprite {
+      height: 100%;
+      width: auto;
     }
 
     .pokemon-sprite {
@@ -862,7 +925,7 @@
       opacity: 0.96;
     }
 
-    .companion-stage.layout-snorlax .trainer-sprite {
+    .companion-stage.layout-snorlax .trainer-anim-box {
       transform: translateX(-60%);
     }
     .companion-stage.layout-snorlax .pokemon-sprite {
@@ -873,7 +936,7 @@
       opacity: 0.96;
     }
 
-    .companion-stage.layout-medium .trainer-sprite {
+    .companion-stage.layout-medium .trainer-anim-box {
       transform: translateX(-61%);
     }
     .companion-stage.layout-medium .pokemon-sprite {
@@ -884,7 +947,7 @@
       opacity: 0.96;
     }
 
-    .companion-stage.layout-side .trainer-sprite {
+    .companion-stage.layout-side .trainer-anim-box {
       transform: translateX(-66%);
     }
     .companion-stage.layout-side .pokemon-sprite {
@@ -1346,7 +1409,13 @@
     <div class="companion-card lcd-frame">
       <div class="companion-stage layout-side" id="companion-stage">
         <div class="sprite-pair" id="sprite-pair" title="Tap to replay trainer throw animation">
-          <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
+          <div class="trainer-anim-box" id="trainer-anim-box">
+            <div class="trainer-bob-layer">
+              <div class="trainer-jitter-layer" id="trainer-jitter-layer">
+                <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
+              </div>
+            </div>
+          </div>
           <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
           <div id="pokemon-fallback" class="pokemon-fallback hidden" aria-hidden="true">
             <span id="pokemon-fallback-name">POKÉMON</span>
@@ -1395,7 +1464,7 @@
     </button>
   </div>
 
-  <!-- Fullscreen / Fit-to-Screen Card Inspect Overlay -->
+  <!-- Fullscreen / Fit-to-Screen Card Inspect Overlay (50% Black Offset) -->
   <div class="inspect-backdrop" id="inspect-backdrop">
     <button class="inspect-close-btn" id="close-inspect" type="button" aria-label="Exit Inspect">&times;</button>
   </div>
@@ -1672,8 +1741,10 @@
       companionStageEl.classList.add(`layout-${data.spriteLayout || "side"}`);
 
       // ============================================================
-      // 5-FRAME TRAINER SPRITE FRAME TIMER ("trainer sets/")
+      // 5-FRAME TRAINER SPRITE FRAME TIMER + JITTER TRANSITION
       // ============================================================
+      const trainerAnimBoxEl = document.getElementById("trainer-anim-box");
+      const trainerJitterLayerEl = document.getElementById("trainer-jitter-layer");
       const trainerSpriteEl = document.getElementById("trainer-sprite");
       const pokemonSpriteEl = document.getElementById("pokemon-sprite");
       const pokemonFallbackEl = document.getElementById("pokemon-fallback");
@@ -1687,7 +1758,6 @@
         return assetUrl(TRAINER_SETS_DIR, `${data.trainerPrefix} ${frameNum}.png`);
       });
 
-      // Preload all 5 trainer frames so transitions are instant with zero flicker
       const loadedTrainerFrames = new Array(trainerFrames.length).fill(null);
       let trainerFrameIdx = 0;
       let trainerAnimTimer = null;
@@ -1695,9 +1765,19 @@
       // Frame timing sequence (ms per frame: idle -> wind-up -> throw -> release -> follow-through)
       const FRAME_DURATIONS = [520, 260, 220, 260, 620];
 
-      function renderTrainerFrame(idx) {
+      function triggerTrainerJitter() {
+        if (!trainerJitterLayerEl) return;
+        trainerJitterLayerEl.classList.remove("is-jittering");
+        void trainerJitterLayerEl.offsetWidth;
+        trainerJitterLayerEl.classList.add("is-jittering");
+      }
+
+      function renderTrainerFrame(idx, withJitter = true) {
         const url = loadedTrainerFrames[idx] || trainerFrames[idx];
         trainerSpriteEl.src = url;
+        if (withJitter) {
+          triggerTrainerJitter();
+        }
       }
 
       function scheduleNextTrainerFrame() {
@@ -1705,7 +1785,7 @@
         const delay = FRAME_DURATIONS[trainerFrameIdx % FRAME_DURATIONS.length] || 320;
         trainerAnimTimer = setTimeout(() => {
           trainerFrameIdx = (trainerFrameIdx + 1) % trainerFrames.length;
-          renderTrainerFrame(trainerFrameIdx);
+          renderTrainerFrame(trainerFrameIdx, true);
           scheduleNextTrainerFrame();
         }, delay);
       }
@@ -1715,25 +1795,25 @@
         preloader.onload = () => {
           loadedTrainerFrames[idx] = url;
           if (idx === 0) {
-            trainerSpriteEl.classList.remove("hidden");
-            renderTrainerFrame(0);
+            trainerAnimBoxEl.classList.remove("hidden");
+            renderTrainerFrame(0, false);
           }
         };
         preloader.onerror = () => {
           if (idx === 0 && !loadedTrainerFrames.some(Boolean)) {
-            trainerSpriteEl.classList.add("hidden");
+            trainerAnimBoxEl.classList.add("hidden");
           }
         };
         preloader.src = url;
       });
 
-      renderTrainerFrame(0);
+      renderTrainerFrame(0, false);
       scheduleNextTrainerFrame();
 
-      // Restart throw sequence from Frame 01 when tapping the sprite stage
+      // Restart throw sequence with jitter when tapping the sprite stage
       spritePairEl.addEventListener("click", () => {
         trainerFrameIdx = 0;
-        renderTrainerFrame(0);
+        renderTrainerFrame(0, true);
         scheduleNextTrainerFrame();
       });
 
@@ -1824,7 +1904,7 @@
         if (playToken !== currentPlayToken) return;
         if (activePlayIsRare || activePlayHasSkippedIntro) return;
 
-        const targetOffset = 0.25;
+        const targetOffset = 1.0;
         if (Number.isFinite(cryAudio.duration) && cryAudio.duration > 0) {
           if (cryAudio.duration > targetOffset + 0.1) {
             try {
@@ -2191,7 +2271,7 @@
       }
 
       // ============================================================
-      // INSPECT / FIT-TO-SCREEN FULLSCREEN CARD VIEWER
+      // INSPECT / FIT-TO-SCREEN VIEWER (WITH 50% BLACK OFFSET)
       // ============================================================
       const inspectBtn = document.getElementById("inspect-btn");
       const inspectBackdrop = document.getElementById("inspect-backdrop");
@@ -2236,22 +2316,10 @@
         syncInspectUi();
       }
 
-      async function enterInspectMode() {
+      function enterInspectMode() {
         if (overlayInspectActive || isNativeStageFullscreen()) {
           exitInspectMode();
           return;
-        }
-
-        const reqFullscreen = stage.requestFullscreen || stage.webkitRequestFullscreen;
-        if (reqFullscreen) {
-          try {
-            stage.classList.add("is-inspecting");
-            await reqFullscreen.call(stage);
-            syncInspectUi();
-            return;
-          } catch (_) {
-            stage.classList.remove("is-inspecting");
-          }
         }
 
         overlayInspectActive = true;
