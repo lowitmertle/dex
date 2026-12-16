@@ -329,7 +329,7 @@
       filter: brightness(calc((var(--hyp) * 0.55) + 0.7)) contrast(2.3) saturate(1.4);
     }
 
-    /* Trainer Gallery / Full-Art Back Side Holo (Softer so faces stay crisp) */
+    /* Trainer Gallery / Full-Art Back Side Holo */
     .card-back .holo-shine {
       background-image:
         repeating-linear-gradient(
@@ -441,6 +441,49 @@
       background: rgba(74, 222, 128, 0.15);
       border-color: rgba(74, 222, 128, 0.4);
       color: #86efac;
+    }
+
+    /* Companion Sprite Stage (Static Trainer + Animated Pokémon GIF) */
+    .companion-stage {
+      width: 100%;
+      min-height: 120px;
+      background: linear-gradient(180deg, rgba(24, 28, 38, 0.78) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .companion-stage::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.28) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .sprite-img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      height: 94px;
+      width: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .pokemon-sprite {
+      height: 76px;
     }
 
     /* Info Panels */
@@ -731,6 +774,11 @@
       <button class="pill-btn" id="gyro-btn" type="button">Enable Gyro</button>
     </div>
 
+    <div class="companion-stage" id="companion-stage">
+      <img id="trainer-sprite" class="sprite-img trainer-sprite" src="" alt="Trainer Sprite" />
+      <img id="pokemon-sprite" class="sprite-img pokemon-sprite" src="" alt="Animated Pokémon Sprite" />
+    </div>
+
     <div class="panel">
       <div class="header-row">
         <div class="title-group">
@@ -767,6 +815,8 @@
   </div>
 
   <script>
+    const GEN5_ANI = "https://play.pokemonshowdown.com/sprites/gen5ani/";
+
     const CARDS = {
       "01": {
         cert: "CERT #2026-001",
@@ -778,6 +828,8 @@
         grade: "CERTIFIED<br>MENACE",
         gradeSingle: "CERTIFIED MENACE",
         img: "images/01.png",
+        trainerImg: "images/ARCHIE-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}amoonguss.gif`,
         brief: "Amoonguss, the Mushroom Pokémon. Camouflaged to strangers, theatrical and expressive among trusted company.",
         habitat: "Field Observation • Forest Floors & Shaded Clearings",
         field: "Amoonguss, the Mushroom Pokémon. To strangers passing through its territory, it presents a stiff, patterned exterior, remaining remarkably guarded until it determines there is no threat. Among its own kind, however, it abandons all camouflage, swaying its caps in exaggerated, theatrical displays purely to provoke a reaction from the group. Naturalists note it gravitates toward expressive, unguarded companions who see straight through its initial disguise and appreciate a well-timed performance.",
@@ -793,6 +845,8 @@
         grade: "UP-TO-DATE",
         gradeSingle: "UP-TO-DATE",
         img: "images/02.png",
+        trainerImg: "images/LUNA-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}marill.gif`,
         brief: "Marill, the Aqua Mouse Pokémon. Reads subtle shifts in fast currents while staying completely steady on course.",
         habitat: "Field Observation • Fast-Moving Rivers & Coastal Currents",
         field: "Marill, the Aqua Mouse Pokémon. Anchored by a buoyant, oil-filled tail, it reads subtle shifts in water currents long before other species notice a change in the tide, yet remains completely steady while foraging in fast-moving streams. It naturally pairs with observant, sharp-minded travelers who stay locked onto their path while effortlessly riding every passing current. Drawn to intricate patterns, shifting tides, and quiet momentum.",
@@ -808,6 +862,8 @@
         grade: "SILENTLY<br>JUDGING",
         gradeSingle: "SILENTLY JUDGING",
         img: "images/03.png",
+        trainerImg: "images/ADRIAN-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}rayquaza.gif`,
         brief: "Rayquaza, the Sky High Pokémon. Silent in the upper stratosphere until a rare, unforgettable descent.",
         habitat: "Field Observation • The Ozone Layer",
         field: "Rayquaza, the Sky High Pokémon. Spending nearly its entire existence in the quiet solitude of the upper stratosphere, it rarely descends and almost never makes a sound. On the rare occasions it breaks its silence, the sudden resonance catches every creature below completely off guard. It is drawn only to rare, unhurried observers who value stillness, carry vast awareness from above, and make every rare appearance count.",
@@ -823,6 +879,8 @@
         grade: "LEGENDARY<br>PACK LEADER",
         gradeSingle: "LEGENDARY PACK LEADER",
         img: "images/04.png",
+        trainerImg: "images/RYAN-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}arcanine.gif`,
         brief: "Arcanine, the Legendary Pokémon. Leads the pack across unfamiliar terrain with unshakable patience.",
         habitat: "Field Observation • Open Grasslands & Highland Trails",
         field: "Arcanine, the Legendary Pokémon. Admired for centuries for its endurance and steady pace, it naturally takes the lead across unfamiliar terrain while keeping the rest of its pack close behind. Despite its imposing presence, field researchers frequently observe it tolerating endless pestering from younger members of its group with a low, amused rumble rather than true aggression. Attracted to steady guides, loyal packs, and lighthearted sparring.",
@@ -838,6 +896,8 @@
         grade: "UNFILTERED<br>DIVA",
         gradeSingle: "UNFILTERED DIVA",
         img: "images/05.png",
+        trainerImg: "images/ED-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}butterfree.gif`,
         brief: "Butterfree, the Butterfly Pokémon. Bold in flight, scattering clouds of stinging powders along its path.",
         habitat: "Field Observation • Sunlit Meadows & Open Canopies",
         field: "Butterfree, the Butterfly Pokémon. Conspicuous and bold in flight, it drifts along erratic, meandering wind currents before snapping onto a single, unwavering heading when migrating. As it beats its wings, it releases clouds of fine, stinging powders that can irritate nearby creatures unaware of its harmless intent, though it shows little interest in turning back once focused on a destination. Drawn to bright airspace, unpredictable wind paths, and leading the flock.",
@@ -853,6 +913,8 @@
         grade: "SOCIAL<br>SPARK",
         gradeSingle: "SOCIAL SPARK",
         img: "images/06.png",
+        trainerImg: "images/BIANCA-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}charmander.gif`,
         brief: "Charmander, the Lizard Pokémon. Its tail flame flares brightly in lively company and warms the clearing.",
         habitat: "Field Observation • Rocky Crags & Warm Valleys",
         field: "Charmander, the Lizard Pokémon. The flame burning at the tip of its tail flares brightly in lively company, casting a warm glow that draws nearby Pokémon out of the shadows. Highly social and quick to echo the calls of its group, it thrives in noisy gatherings where stories and signals pass rapidly from one corner of the valley to the next. Attracted to bright sparks, lively company, and warmth that spreads effortlessly.",
@@ -868,6 +930,8 @@
         grade: "CHAOTIC<br>SLEEPWALKER",
         gradeSingle: "CHAOTIC SLEEPWALKER",
         img: "images/07.png",
+        trainerImg: "images/ERIN-TRAINER.PNG",
+        pokemonGif: `${GEN5_ANI}snorlax.gif`,
         brief: "Snorlax, the Sleeping Pokémon. Alternates between unbothered rest and brisk bursts of snack-seeking energy.",
         habitat: "Field Observation • Forest Clearings & Riverbanks",
         field: "Snorlax, the Sleeping Pokémon. Known for alternating between long stretches of motionless slumber and sudden, surprisingly brisk bursts of activity, it follows a rhythm entirely its own. When roused, it wanders calmly into neighboring territories in search of ripe berries, fresh water, or quiet company before drifting back toward rest. Drawn to unhurried environments, good provisions, and easygoing companions.",
@@ -915,6 +979,28 @@
       document.getElementById("field-text").textContent = data.field;
       document.getElementById("note-label").textContent = `Personal Note for ${data.recipient}`;
       document.getElementById("note-text").textContent = data.note;
+
+      // Static Trainer (with case-safe extension fallback) + Animated Gen 5 Pokémon Sprite
+      const trainerSpriteEl = document.getElementById("trainer-sprite");
+      const pokemonSpriteEl = document.getElementById("pokemon-sprite");
+      const baseTrainerPath = data.trainerImg.replace(/\.(png|jpg|jpeg)$/i, "");
+      const trainerCandidates = [
+        data.trainerImg,
+        `${baseTrainerPath}.png`,
+        `${baseTrainerPath}.jpg`,
+        `${baseTrainerPath}.jpeg`
+      ];
+
+      function loadTrainerSprite(idx) {
+        if (idx >= trainerCandidates.length) return;
+        trainerSpriteEl.onerror = () => loadTrainerSprite(idx + 1);
+        trainerSpriteEl.src = trainerCandidates[idx];
+      }
+
+      loadTrainerSprite(0);
+      trainerSpriteEl.alt = `${data.recipient} Trainer Sprite`;
+      pokemonSpriteEl.src = data.pokemonGif;
+      pokemonSpriteEl.alt = `${data.title} Animated Sprite`;
 
       if (data.holoStyle === "galaxy") {
         document.getElementById("card-front").classList.add("holo-galaxy");
@@ -999,11 +1085,9 @@
         const clampedRx = Math.max(-22, Math.min(22, rx));
         const clampedRy = Math.max(-22, Math.min(22, ry));
 
-        // Normalized 0..100 coordinates for holo gradient & spotlight tracking
         const normX = ((clampedRy / 22) + 1) * 50;
         const normY = (1 - (clampedRx / 22)) * 50;
 
-        // Hypotenuse distance from center (0 at rest -> ~1 at max tilt)
         const dx = (normX - 50) / 50;
         const dy = (normY - 50) / 50;
         const hyp = Math.min(1, Math.sqrt(dx * dx + dy * dy));
