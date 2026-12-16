@@ -1876,8 +1876,6 @@
       let cryRaf = null;
       let crySafetyTimer = null;
       let currentPlayToken = 0;
-      let activePlayIsRare = false;
-      let activePlayHasSkippedIntro = false;
 
       function ensureAnalyser() {
         if (analyserNode) return;
@@ -1897,23 +1895,6 @@
           }
         } catch (_) {
           analyserNode = null;
-        }
-      }
-
-      function skipFirstSecondIfRegular(playToken) {
-        if (playToken !== currentPlayToken) return;
-        if (activePlayIsRare || activePlayHasSkippedIntro) return;
-
-        const targetOffset = 1.0;
-        if (Number.isFinite(cryAudio.duration) && cryAudio.duration > 0) {
-          if (cryAudio.duration > targetOffset + 0.1) {
-            try {
-              cryAudio.currentTime = targetOffset;
-              activePlayHasSkippedIntro = true;
-            } catch (_) {}
-          } else {
-            activePlayHasSkippedIntro = true;
-          }
         }
       }
 
@@ -2003,7 +1984,7 @@
           if (!hasSignal) {
             const totalMs =
               Number.isFinite(cryAudio.duration) && cryAudio.duration > 0
-                ? Math.max(400, (cryAudio.duration - (isRare ? 0 : 1)) * 1000)
+                ? Math.max(400, cryAudio.duration * 1000)
                 : isRare
                   ? 5000
                   : 1800;
@@ -2035,14 +2016,6 @@
         }, 60000);
       }
 
-      cryAudio.addEventListener("loadedmetadata", () => {
-        skipFirstSecondIfRegular(currentPlayToken);
-      });
-
-      cryAudio.addEventListener("canplay", () => {
-        skipFirstSecondIfRegular(currentPlayToken);
-      });
-
       cryAudio.addEventListener("ended", () => {
         stopCryVisualizer();
       });
@@ -2064,9 +2037,6 @@
         } catch (_) {}
 
         const isRare = cryCount % 5 === 0;
-        activePlayIsRare = isRare;
-        activePlayHasSkippedIntro = false;
-
         const selectedFile = isRare ? data.rareMp3 : data.normalMp3;
 
         ensureAnalyser();
@@ -2074,12 +2044,9 @@
         cryAudio.currentTime = 0;
         cryAudio.src = mp3Url(selectedFile);
 
-        skipFirstSecondIfRegular(playToken);
         startCryVisualizer(isRare, cryCount, playToken);
 
-        cryAudio.play().then(() => {
-          skipFirstSecondIfRegular(playToken);
-        }).catch(() => {
+        cryAudio.play().catch(() => {
           if (playToken === currentPlayToken) {
             if (crySafetyTimer) clearTimeout(crySafetyTimer);
             crySafetyTimer = setTimeout(() => {
